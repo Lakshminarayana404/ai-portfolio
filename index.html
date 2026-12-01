@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakshmi Narayana Reddy · Enterprise AI Portfolio</title>
+<meta name="description" content="Lead AI Engineer and Solution Architect: Generative AI, Agentic AI, multi-agent orchestration, event-driven integration and AI governance in enterprise.">
+<meta property="og:title" content="Lakshmi Narayana Reddy · Enterprise AI Portfolio">
+<meta property="og:description" content="8 enterprise AI use cases I designed and led, with architecture and real-world UI walkthroughs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316224a'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ELN%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: confident, specific, honest engineer's portfolio
+   IDEA: one tab per system, each with problem, role, impact and its architecture
+   COLOUR and TYPE: deep ink navy, warm paper, one teal accent; system sans */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#121417);--panel:light-dark(#ffffff,#1b1e23);--ink:light-dark(#121826,#eef0f3);--muted:light-dark(#566070,#a3abb8);
+--line:light-dark(#dfe3ea,#2d323a);--navy:light-dark(#16224a,#b9c6ff);--accent:light-dark(#0e7c74,#4fd1c5);--accent-soft:light-dark(#e2f3f1,#12302d);
+--chip:light-dark(#eef1f6,#242931);--ok:light-dark(#1e7b4c,#5cc58f);--ok-soft:light-dark(#e3f2ea,#14301f);--warn:light-dark(#8a5a00,#e3b04f);--warn-soft:light-dark(#fbf0db,#33270f);--blue:light-dark(#2b4ba0,#8ea8ff);--blue-soft:light-dark(#e6ecf8,#1c2440)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(22px,4vw,40px) 0 10px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:8px 0 10px;text-wrap:balance;color:var(--navy)}
+.role{font-size:clamp(17px,2vw,20px);color:var(--ink);margin:0 0 8px;font-weight:600}
+.lead{color:var(--muted);max-width:72ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0 4px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.stat b{display:block;font-size:18px;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:32px 8px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.tabs button{flex:none;font:inherit;font-size:14.5px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--panel);border-color:var(--navy)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:14px 0 50px}
+
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.photo{width:148px;height:148px;border-radius:50%;object-fit:cover;border:4px solid var(--panel);box-shadow:0 6px 24px rgba(22,34,74,.18)}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:14px}.photo{width:112px;height:112px}}
+.cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 4px;padding:9px 16px;border-radius:12px;background:var(--navy);color:var(--panel);text-decoration:none}
+.cta b{font-size:15px}.ctasub{font-size:13.5px;opacity:.8;flex:1}
+.cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chev{flex:none;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.chev{animation:none}}
+html{scroll-behavior:smooth}
+
+@media(max-width:700px){nav{position:static}.tabs{gap:30px 6px}}
+.navrow{display:flex;align-items:center;gap:12px;padding-top:8px}
+.navlabel{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tabs button{position:relative;display:inline-flex;gap:7px;align-items:center}
+.tabs button .num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--chip);color:var(--ink)}
+.tabs button[aria-selected=true] .num{background:var(--panel);color:var(--navy)}
+.tabs button.seen:not([aria-selected=true]) .num{background:var(--ok-soft);color:var(--ok)}
+.tabs button.nextup{border-color:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.pointer{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;animation:tap 1.4s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:6}
+.pointer svg{animation:tap 1.4s ease-in-out infinite}
+.pointer span{background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;line-height:1.5;border-radius:999px;white-space:nowrap;margin-top:2px}
+@keyframes tap{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.tabs button.nextup,.pointer{animation:none}}
+.nextbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.nextbar .prog{font-size:14px;color:var(--muted)}
+.nextbtn{font:inherit;font-weight:700;border:0;background:var(--navy);color:var(--panel);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.nextbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.imp{font-size:13px;font-weight:800;color:var(--navy);background:var(--chip);padding:3px 10px;border-radius:999px}
+.mocklabel{margin:12px 0 6px !important;font-size:14px !important;text-transform:uppercase;letter-spacing:.07em;color:var(--accent) !important}
+.mockwrap{margin:0 0 6px !important}
+details.more{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--navy);padding:4px 0}
+details.more[open] summary{margin-bottom:8px}
+details.more .grid{margin-bottom:10px}
+.nextbar{margin-top:14px !important}
+.hint{margin:4px 0 12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:15.5px}
+.panel{display:none}.panel.on{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0;color:var(--navy);text-wrap:balance}
+.badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.badge.prod{background:var(--ok-soft);color:var(--ok)}.badge.pilot{background:var(--warn-soft);color:var(--warn)}.badge.design{background:var(--blue-soft);color:var(--blue)}
+.tagline{color:var(--muted);font-size:15.5px;margin:2px 0 12px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card p{margin:0}.card ul{margin:4px 0 0;padding-left:18px}.card li{margin:3px 0}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--navy);line-height:1.05}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 6px}
+.figcap{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{font-size:13px;background:var(--chip);padding:3px 9px;border-radius:6px}
+.tl{display:grid;gap:10px}.tl div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.tl b.n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--panel);display:grid;place-items:center;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px}
+
+.mockwrap{margin:6px 0 18px}.mocklabel{margin:18px 0 6px;color:var(--navy);font-size:17px;font-weight:700}
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1d1c1d;font-size:14px;line-height:1.45}
+.mock a{color:#1264a3;text-decoration:none;font-weight:600}
+/* Slack */
+.sl{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:380px}
+@media(max-width:700px){.sl{grid-template-columns:1fr}.sl .side{display:none}}
+.sl .side{background:#3f0e40;color:#cfc3cf;padding:12px 10px;font-size:13.5px}
+.sl .ws{color:#fff;font-weight:800;font-size:15px;padding:2px 6px 10px;border-bottom:1px solid #5a2d5b;margin-bottom:8px}
+.sl .ch{padding:4px 8px;border-radius:6px}.sl .ch.on{background:#1164a3;color:#fff}
+.sl .sec{font-size:12px;opacity:.8;margin:10px 6px 4px}
+.sl .main{display:flex;flex-direction:column}
+.sl .top{border-bottom:1px solid #e8e8e8;padding:10px 16px;font-weight:800;display:flex;gap:8px;align-items:center}
+.sl .top span{font-weight:400;color:#616061;font-size:13px}
+.sl .msgs{padding:12px 16px;display:grid;gap:12px;flex:1}
+.sm{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px}
+.av{width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.av.me{background:#c8371e}.av.bot{background:#0e7c74}.av.tool{background:#566070}
+.sm .nm{font-weight:800;margin-right:6px}.sm .app{font-size:10.5px;background:#e8e8e8;color:#616061;padding:1px 4px;border-radius:3px;font-weight:700;margin-right:6px}.sm .t{color:#616061;font-size:12px}
+.sm .att{border-left:4px solid #0e7c74;background:#f8f8f8;border-radius:4px;padding:8px 10px;margin-top:5px}
+.sbtn{display:inline-block;border:1px solid #bbb;border-radius:5px;padding:3px 12px;font-weight:700;font-size:13px;margin:6px 6px 0 0;color:#1d1c1d}
+.sbtn.p{background:#007a5a;border-color:#007a5a;color:#fff}
+.sl .comp{margin:0 16px 14px;border:1px solid #bbb;border-radius:8px;padding:9px 12px;color:#616061;font-size:13.5px}
+.mention{background:#e8f5fa;color:#1264a3;border-radius:3px;padding:0 2px;font-weight:600}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:13.5px}.kv dt{color:#616061}.kv dd{margin:0}
+/* GitHub */
+.gh{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.gh .bar{background:#24292f;color:#fff;padding:9px 14px;font-weight:600;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.gh .bar .dot{width:18px;height:18px;border-radius:50%;background:#fff}
+.gh .tabs2{display:flex;gap:16px;border-bottom:1px solid #d0d7de;padding:8px 14px 0;font-size:13.5px;color:#57606a;flex-wrap:wrap}
+.gh .tabs2 span{padding-bottom:7px}.gh .tabs2 .on{border-bottom:2px solid #fd8c73;color:#1f2328;font-weight:600}
+.gh .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 14px}
+@media(max-width:800px){.gh .body{grid-template-columns:1fr}}
+.gh .box{border:1px solid #d0d7de;border-radius:6px;overflow:hidden}
+.gh .bh{background:#f6f8fa;border-bottom:1px solid #d0d7de;padding:7px 10px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gh pre{margin:0;padding:8px 10px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.gh .del{background:#ffebe9;display:block}.gh .add{background:#dafbe1;display:block}
+.gh .cm{padding:9px 10px;font-size:13.5px}
+.gh .lbl{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid}
+.lbl.open{background:#1f883d;color:#fff;border-color:#1f883d}.lbl.merged{background:#8250df;color:#fff;border-color:#8250df}
+.lbl.crit{color:#cf222e;border-color:#cf222e}.lbl.hi{color:#bc4c00;border-color:#bc4c00}.lbl.ok{color:#1a7f37;border-color:#1a7f37}.lbl.agent{color:#0e7c74;border-color:#0e7c74}
+.gh table{width:100%;border-collapse:collapse;font-size:13px}.gh td,.gh th{border-top:1px solid #d0d7de;padding:5px 8px;text-align:left}.gh th{background:#f6f8fa;font-weight:600}
+.tline{display:grid;gap:8px;padding:10px}.tline div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px}
+.tline i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;background:#57606a}
+.tline i.g{background:#1a7f37}.tline i.p{background:#8250df}.tline i.t{background:#0e7c74}
+/* Actions */
+.act{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:420px}
+@media(max-width:760px){.act{grid-template-columns:1fr}}
+.act .jobs{border-right:1px solid #d0d7de;background:#f6f8fa;padding:10px}
+.act .jobs .h{font-size:12px;color:#57606a;font-weight:600;margin:4px 6px 8px}
+.act .job{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:13.5px;border:0;background:none;padding:7px 8px;border-radius:6px;cursor:pointer;color:#1f2328}
+.act .job.on{background:#fff;box-shadow:inset 3px 0 0 #fd8c73;font-weight:600}
+.act .job:focus-visible{outline:2px solid #0969da}
+.ck{width:17px;height:17px;border-radius:50%;background:#1a7f37;color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.ck.w{background:#bf8700}
+.act .det{padding:12px 14px}
+.act .det h4{margin:0 0 2px;font-size:15px}.act .det .sub{color:#57606a;font-size:12.5px;margin-bottom:10px}
+.step{border:1px solid #d0d7de;border-radius:6px;margin-bottom:6px;overflow:hidden}
+.step .sh{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:13.5px;background:#fff}
+.step .sh .d{margin-left:auto;color:#57606a;font-size:12px}
+.step pre{background:#0d1117;color:#c9d1d9;margin:0;padding:8px 10px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+/* tool + governance */
+.tool .tb{background:#16224a;color:#fff;padding:10px 14px;font-weight:700}
+.tool table{width:100%;border-collapse:collapse;font-size:13.5px}.tool td,.tool th{border-top:1px solid #e3e6ec;padding:8px 12px;text-align:left}.tool th{background:#f4f6fb;font-size:12.5px;color:#566070}
+.gv{padding:12px 14px}.gv table{width:100%;border-collapse:collapse;font-size:13.5px}.gv td,.gv th{border-top:1px solid #e3e6ec;padding:7px 10px;text-align:left;vertical-align:top}.gv th{background:#f4f6fb;color:#566070;font-size:12.5px}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}.st.y{background:#e3f2ea;color:#1e7b4c}.st.n{background:#fbf0db;color:#8a5a00}
+
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hero"><img class="photo" src="data:image/jpeg;base64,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" alt="Lakshmi Narayana Reddy" width="148" height="148"><div>
+  <div class="kicker">Enterprise AI Portfolio</div>
+  <h1>Lakshmi Narayana Reddy</h1>
+  <p class="role">Lead AI Engineer &amp; Solution Architect · Generative and Agentic AI · American Express</p>
+  <p class="lead">I design, build and take enterprise AI systems into production: GenAI assistants, agentic code fixes, multi-agent orchestration and the pipelines and governance around them.</p></div></div>
+  <div class="stats">
+    <div class="stat"><b>~4 hrs → ~15 s</b><span>dashboard creation with a natural-language assistant</span></div>
+    <div class="stat"><b>8 systems</b><span>designed and led across GenAI, agents and delivery</span></div>
+    <div class="stat"><b>Full AI governance</b><span>model risk, AI review board, architecture and security approvals</span></div>
+    <div class="stat"><b>Human-in-the-loop</b><span>every AI change reviewed and merged by a person</span></div>
+  </div>
+</header>
+</div>
+
+<div class="wrap"><a class="cta" href="#explore"><b>Explore 8 enterprise AI use cases</b><span class="ctasub">See each one in Slack, GitHub and architecture</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<nav aria-label="Projects" id="explore"><div class="wrap"><div class="navrow"><span class="navlabel">Use cases · click a tab to explore</span></div><div class="tabs" role="tablist" id="tabs" style="padding-bottom:30px"></div></div></nav>
+
+<div class="wrap"><main id="main"></main>
+<footer>Note: system, service and repository names on this page are illustrative. Internal names, endpoints and data have been replaced so no confidential information is shared outside the company. The use cases, architecture and outcomes shown are my own work.</footer>
+</div>
+
+<script>
+{
+// ---------- diagram renderer ----------
+const Z={user:["#eef1f6","#566070","#121826"],core:["#16224a","#16224a","#ffffff"],plat:["#e6ecf8","#2b4ba0","#121826"],ai:["#efe9f8","#6b4fa0","#3d2a63"],agent:["#e2f3f1","#0e7c74","#0b3f3b"],human:["#fbf0db","#b7791f","#5a3c0c"],data:["#f6f5f1","#566070","#121826"]};
+function svg(s){
+  const N=Object.fromEntries(s.nodes.map(n=>[n.id,n]));
+  const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  let o=`<svg viewBox="0 0 ${s.w} ${s.h}" width="100%" role="img" aria-label="${esc(s.title||'Architecture diagram')}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566070"/></marker></defs>`;
+  (s.groups||[]).forEach(g=>{o+=`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="12" fill="none" stroke="#c9d1e6" stroke-dasharray="5 4"/><text x="${g.x+12}" y="${g.y+18}" font-size="12" font-weight="700" fill="#566070">${esc(g.label)}</text>`});
+  const A=(n,sd)=>{const cx=n.x+n.w/2,cy=n.y+n.h/2;return{r:[n.x+n.w,cy],l:[n.x,cy],t:[cx,n.y],b:[cx,n.y+n.h]}[sd]};
+  const auto=(a,b)=>{const dx=(b.x+b.w/2)-(a.x+a.w/2),dy=(b.y+b.h/2)-(a.y+a.h/2);return Math.abs(dx)>=Math.abs(dy)?(dx>0?["r","l"]:["l","r"]):(dy>0?["b","t"]:["t","b"])};
+  (s.edges||[]).forEach(e=>{const a=N[e.f],b=N[e.t];let[fs,ts]=auto(a,b);if(e.fs)fs=e.fs;if(e.ts)ts=e.ts;
+    const[x1,y1]=A(a,fs),[x2,y2]=A(b,ts);const H=x=>x==="r"||x==="l";let d;
+    if(H(fs)&&H(ts)){const m=(x1+x2)/2;d=`M${x1},${y1} L${m},${y1} L${m},${y2} L${x2},${y2}`}
+    else if(!H(fs)&&!H(ts)){const m=(y1+y2)/2;d=`M${x1},${y1} L${x1},${m} L${x2},${m} L${x2},${y2}`}
+    else if(H(fs))d=`M${x1},${y1} L${x2},${y1} L${x2},${y2}`;else d=`M${x1},${y1} L${x1},${y2} L${x2},${y2}`;
+    o+=`<path d="${d}" fill="none" stroke="#566070" stroke-width="1.5" ${e.dash?'stroke-dasharray="5 4"':''} marker-end="url(#ah)"/>`;
+    const lx=e.lx??(x1+x2)/2,ly=e.ly??(y1+y2)/2;
+    if(e.n)o+=`<circle cx="${lx}" cy="${ly}" r="10" fill="#fff" stroke="#566070"/><text x="${lx}" y="${ly+4}" font-size="10.5" text-anchor="middle" font-weight="700" fill="#121826">${e.n}</text>`;
+    if(e.l)o+=`<text x="${lx+(e.n?13:0)}" y="${ly-8}" font-size="10.5" fill="#566070">${esc(e.l)}</text>`});
+  s.nodes.forEach(n=>{const[f,st,t]=Z[n.z||"plat"];o+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="9" fill="${f}" stroke="${st}" stroke-width="1.3" ${n.dash?'stroke-dasharray="5 4"':''}/>`;
+    const L=[n.l].concat(n.s?n.s.split("|"):[]),lh=14,y0=n.y+n.h/2-((L.length-1)*lh)/2+4;
+    L.forEach((ln,i)=>{o+=`<text x="${n.x+n.w/2}" y="${y0+i*lh}" font-size="${i?10.5:12.5}" font-weight="${i?400:700}" text-anchor="middle" fill="${t}">${esc(ln)}</text>`})});
+  return o+"</svg>";
+}
+const legend=`<div class="legend"><span><i style="background:#eef1f6;border-color:#566070"></i>User / channel</span><span><i style="background:#16224a;border-color:#16224a"></i>Service I built</span><span><i style="background:#e6ecf8;border-color:#2b4ba0"></i>Enterprise platform</span><span><i style="background:#efe9f8;border-color:#6b4fa0"></i>LLM</span><span><i style="background:#e2f3f1;border-color:#0e7c74"></i>AI coding agents</span><span><i style="background:#fbf0db;border-color:#b7791f"></i>Human approval</span></div>`;
+
+
+// ---------- UI mock builders ----------
+const BOT='<div class="av bot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#fff" opacity=".95"/><text x="12" y="16" font-size="11" font-weight="800" text-anchor="middle" fill="#0e7c74">S</text></svg></div>';
+const ME='<div class="av me" aria-hidden="true">LN</div>';
+const msg=(who,time,body)=>{const me=who==="me";const tool=who==="tool";return `<div class="sm">${me?ME:tool?'<div class="av tool" aria-hidden="true">DT</div>':BOT}<div><div><span class="nm">${me?"Lakshmi Narayana":tool?"Developer Tools":"SASHA"}</span>${me?"":'<span class="app">APP</span>'}<span class="t">${time}</span></div><div>${body}</div></div></div>`};
+const slack=(channel,sub,msgs)=>`<div class="mock sl"><div class="side"><div class="ws">Engineering</div><div class="sec">Channels</div><div class="ch"># sre-team</div><div class="ch ${channel==='sasha-bot'?'on':''}"># sasha-bot</div><div class="ch ${channel==='observability'?'on':''}"># observability</div><div class="ch"># releases</div><div class="sec">Apps</div><div class="ch">SASHA</div></div><div class="main"><div class="top"># ${channel} <span>${sub}</span></div><div class="msgs">${msgs.join("")}</div><div class="comp">Message #${channel}</div></div></div>`;
+const goto=(id,txt)=>`<a href="#" data-goto="${id}">${txt}</a>`;
+
+
+const JOBS=[
+ ["Secret scan","ok","12s",[["Checkout","2s","Checked out main @ a1b2c3d"],["Scan for hardcoded secrets","9s","Scanned 412 files\n0 secrets found ✓"]]],
+ ["Vulnerability scan","ok","48s",[["Dependency scan","31s","Critical: 0  High: 0  Medium: 2 (accepted)\nPolicy: PASS ✓"],["Container image scan","17s","Base image up to date\nPolicy: PASS ✓"]]],
+ ["Build & package","ok","1m 52s",[["Set up Python 3.11","6s","python 3.11.9"],["Install dependencies","38s","Resolved 64 packages"],["Build image","1m 8s","Image built and pushed: sasha:1.8.0"]]],
+ ["Unit tests","ok","1m 21s",[["Run tests","1m 18s","985 passed, 0 failed\nCoverage 84%"]]],
+ ["Deploy · E1 (dev)","ok","2m 05s",[["Render config","4s","Environment: E1 · secrets from vault"],["Rolling deploy","1m 50s","3/3 pods ready\nHealth check: 200 OK ✓"],["Notify Slack","2s","#releases: E1 deployed ✓"]]],
+ ["Regression tests","ok","3m 40s",[["API regression suite","3m 12s","142 passed, 0 failed ✓"],["Smoke tests","24s","Health · auth · key endpoints OK ✓"]]],
+ ["Deploy · E2 (test)","ok","2m 11s",[["Rolling deploy","1m 58s","3/3 pods ready\nHealth check: 200 OK ✓"],["Notify Slack","2s","#releases: E2 deployed ✓"]]],
+ ["Further tests","ok","4m 02s",[["End-to-end flows","3m 30s","28 passed ✓"],["Performance check","29s","p95 within budget ✓"]]],
+ ["Change approval","wait","-",[["Standard change","-","Change ticket created automatically\nWaiting for approver sign-off"]]],
+ ["Deploy · E3 (prod)","pend","-",[["Deploy after approval","-","Runs automatically once the change is approved"]]]];
+function actions(){
+  const ico=k=>k==="ok"?'<span class="ck">✓</span>':k==="wait"?'<span class="ck w">●</span>':'<span class="ck" style="background:#8c959f">○</span>';
+  return `<div class="mock gh"><div class="bar"><span class="dot"></span> Actions · one-touch-delivery.yml · run #312 · triggered by merge to main</div><div class="act"><div class="jobs"><div class="h">Jobs</div>${JOBS.map((j,i)=>`<button class="job${i===4?' on':''}" data-job="${i}">${ico(j[1])}<span>${j[0]}</span></button>`).join("")}</div><div class="det" data-det></div></div></div>`;
+}
+function jobDetail(i){const j=JOBS[i];return `<h4>${j[0]}</h4><div class="sub">${j[1]==="ok"?"Succeeded in "+j[2]:j[1]==="wait"?"Waiting for approval":"Pending"}</div>${j[3].map(st=>`<div class="step"><div class="sh">${j[1]==="ok"?'<span class="ck">✓</span>':'<span class="ck" style="background:#8c959f">○</span>'}<span>${st[0]}</span><span class="d">${st[1]}</span></div><pre>${st[2]}</pre></div>`).join("")}`}
+
+// ---------- content ----------
+const P=[
+{id:"elf",mock:()=>slack("observability","Ask for a dashboard in plain English",[
+ msg("me","9:02 AM",'<span class="mention">@SASHA</span> create a dashboard for payments-api in production: errors, latency and traffic for the last 24 hours'),
+ msg("bot","9:02 AM",'⏳ Creating your dashboard for tenant <b>payments-platform</b>, index <b>payments-api-logs-*</b> in environment <b>E3 (production)</b>…'),
+ msg("bot","9:02 AM",'<div class="att"><b>✅ Dashboard created successfully</b> · in 15 seconds<dl class="kv"><dt>Dashboard</dt><dd>payments-api · Service Health (24h)</dd><dt>Service</dt><dd>payments-api</dd><dt>Tenant ID</dt><dd>payments-platform</dd><dt>Environment</dt><dd>E3 · production</dd><dt>Panels created</dt><dd>9</dd></dl><a href="#">Open dashboard in ELF →</a><div style="margin-top:8px"><b>What\'s inside your dashboard</b><br>📈 Error rate · ⏱ p95 latency · 🔁 Requests per minute · 🧾 Status codes · 🔥 Top errors · 🐢 Slowest endpoints · 🖥 Hosts · 📦 Log volume · ⚠️ Recent exceptions</div></div>'),
+ msg("me","9:03 AM",'That used to take hours. Thanks!')]),tab:"ELF Copilot",title:"ELF Copilot - natural-language observability assistant",badge:["prod","Production"],
+ tag:"Engineers describe the dashboard they need in plain English in Slack; the assistant builds a complete monitoring dashboard in seconds.",
+ impact:["~4 hrs → ~15 s","per dashboard, for supported requests"],
+ problem:"Creating a service monitoring dashboard meant many manual configuration steps and specialist knowledge of the logging platform. It was slow, repetitive and inconsistent across teams.",
+ role:["Identified the manual process and proposed the GenAI solution","Architecture, Python/FastAPI backend, LLM integration","Structured-output validation, deployment on Kubernetes, CI/CD, monitoring","Drove adoption with engineering teams"],
+ decisions:["Slack as the interface: no new tool to learn","LLM turns intent into a structured config; the dashboard is built deterministically from a validated template","Secrets in a vault; environment-specific bot configuration"],
+ stack:["Python","FastAPI","Enterprise LLM","Slack API","OpenSearch APIs","Kubernetes","GitHub Actions"],
+ diag:{w:1000,h:240,nodes:[
+  {id:"u",x:10,y:90,w:150,h:60,l:"Engineer",s:"plain-English request",z:"user"},
+  {id:"s",x:195,y:90,w:140,h:60,l:"Slack",s:"bot conversation",z:"user"},
+  {id:"api",x:370,y:90,w:170,h:60,l:"Assistant service",s:"Python · FastAPI",z:"core"},
+  {id:"llm",x:370,y:10,w:170,h:52,l:"Enterprise LLM",s:"intent → structured config",z:"ai"},
+  {id:"v",x:575,y:90,w:170,h:60,l:"Validate + build",s:"9-panel template",z:"core"},
+  {id:"os",x:780,y:90,w:210,h:60,l:"Observability platform",s:"index pattern · panels · dashboard",z:"plat"},
+  {id:"back",x:575,y:180,w:415,h:48,l:"Dashboard link returned in the Slack thread",s:"~15 seconds end to end",z:"user"}],
+  edges:[{f:"u",t:"s",n:1},{f:"s",t:"api",n:2},{f:"api",t:"llm",n:3},{f:"api",t:"v",n:4},{f:"v",t:"os",n:5},{f:"os",t:"back",fs:"b",ts:"t",lx:885,ly:165}]}},
+
+{id:"sasha",mock:()=>`<div class="mock gh"><div class="bar"><span class="dot"></span> payments-api / Pull request #241: Add retry to card lookup</div>
+<div class="tabs2"><span>Conversation</span><span>Commits</span><span>Checks</span><span class="on">Files changed</span></div>
+<div class="body">
+ <div class="box"><div class="bh">.github/workflows/sasha.yml <span class="lbl ok">onboarding: one file</span></div><pre>name: SASHA review
+on: [pull_request]
+jobs:
+  sasha:
+    uses: org/sasha/.github/workflows/review.yml@main
+    with:
+      checks: vulnerability, health, resiliency, observability
+      raise_fix_pr: true</pre></div>
+ <div class="box"><div class="bh">🛡 SASHA <span class="lbl agent">bot</span> commented</div><div class="cm"><b>SASHA review: 2 findings, 1 fix PR raised</b>
+ <table><tr><th>Severity</th><th>Finding</th><th>Action</th></tr>
+ <tr><td><span class="lbl crit">critical</span></td><td>CVEs in <code>spring-boot 2.7</code> and <code>jackson-databind 2.15.0</code></td><td>Fix PR #242</td></tr>
+ <tr><td><span class="lbl hi">high</span></td><td>Outbound HTTP call without timeout in <code>CardClient.java</code></td><td>Fixed in PR #242</td></tr></table>
+ <p style="margin:8px 0 0;color:#57606a">Fix needs a major framework upgrade, so SASHA analyzed the impact and handed the code changes to the coding agent. A reviewer must approve; SASHA never merges.</p></div></div>
+ <div class="box" style="grid-column:1/-1"><div class="bh">Fix PR #242 · major upgrade: javax → jakarta <span class="lbl open">Open</span> <span class="lbl agent">analysis by SASHA</span> <span class="lbl agent">code changes by coding agent</span></div>
+<pre><b>pom.xml</b>
+<span class="del">-    &lt;spring-boot.version&gt;2.7.18&lt;/spring-boot.version&gt;</span><span class="add">+    &lt;spring-boot.version&gt;3.2.5&lt;/spring-boot.version&gt;</span><span class="del">-    &lt;jackson.version&gt;2.15.0&lt;/jackson.version&gt;</span><span class="add">+    &lt;jackson.version&gt;2.15.4&lt;/jackson.version&gt;</span>
+<b>src/main/java/com/example/payments/CardController.java</b>
+<span class="del">-import javax.servlet.http.HttpServletRequest;</span><span class="add">+import jakarta.servlet.http.HttpServletRequest;</span><span class="del">-import javax.validation.Valid;</span><span class="add">+import jakarta.validation.Valid;</span>
+<b>src/main/java/com/example/payments/CardClient.java</b>
+<span class="del">-    return restTemplate.getForObject(url, Card.class);</span><span class="add">+    return webClient.get().uri(url).retrieve()</span><span class="add">+        .bodyToMono(Card.class)</span><span class="add">+        .timeout(Duration.ofSeconds(3))   // fixes "call without timeout" finding</span><span class="add">+        .block();</span></pre>
+<div class="cm" style="border-top:1px solid #d0d7de;color:#57606a">12 files changed · build ✓ · unit tests ✓ · review agent approved · waiting for a human reviewer</div></div></div></div>`,tab:"SASHA review & fix",title:"SASHA - agentic PR review and vulnerability remediation",badge:["pilot","Pre-production"],
+ tag:"An SRE agent that reviews every pull request for non-functional requirements and raises fix PRs for safe dependency upgrades, with a human merging every change.",
+ impact:["1 combined review","per PR: vulnerability, health, resiliency, observability and readiness in one comment"],
+ problem:"Vulnerabilities and reliability gaps were found late, often near release. Developers had to read several scanner reports and fix dependencies by hand.",
+ role:["Lead architect and technical lead for the platform","Designed the agent graph, shared finding schema and fix engine","Led the engineers building checks, evaluation and integrations","Took the system through enterprise AI governance"],
+ decisions:["Deterministic where rules are exact (version rules, secrets, thresholds); LLM only where reasoning helps","Sanitize every input before any LLM call; secret values never reach the model","One shared finding schema so any detector feeds any consumer","Opt-in per repository, feature flags, never auto-merge"],
+ stack:["Python","FastAPI","LangGraph","Enterprise LLM gateway","GitHub APIs","PostgreSQL","Kubernetes","promptfoo evals"],
+ diag:{w:1000,h:300,nodes:[
+  {id:"pr",x:10,y:40,w:150,h:58,l:"Developer PR",s:"onboarded repo",z:"user"},
+  {id:"wf",x:10,y:150,w:150,h:58,l:"CI workflow",s:"one onboarding file",z:"plat"},
+  {id:"sup",x:200,y:95,w:180,h:64,l:"Supervisor agent",s:"LangGraph",z:"core"},
+  {id:"chk",x:420,y:20,w:180,h:58,l:"Check engine",s:"vulnerability · health|resiliency · observability",z:"core"},
+  {id:"san",x:420,y:110,w:180,h:52,l:"Sanitizer",s:"mask before AI",z:"core"},
+  {id:"llm",x:640,y:110,w:170,h:52,l:"Enterprise LLM",s:"approved gateway",z:"ai"},
+  {id:"sc",x:640,y:20,w:170,h:58,l:"Scanners + readiness API",s:"source of truth",z:"plat"},
+  {id:"fix",x:420,y:200,w:180,h:58,l:"Fix engine",s:"safe upgrades → fix PR",z:"core"},
+  {id:"cm",x:640,y:200,w:170,h:58,l:"Combined PR comment",s:"one review",z:"core"},
+  {id:"h",x:840,y:200,w:150,h:58,l:"Human merge",s:"never auto-merge",z:"human"}],
+  edges:[{f:"pr",t:"wf",n:1},{f:"wf",t:"sup",fs:"r",ts:"b",n:2,lx:250,ly:179},{f:"sup",t:"chk",n:3},{f:"chk",t:"sc"},{f:"chk",t:"san",fs:"b",ts:"t"},{f:"san",t:"llm",n:4},{f:"san",t:"fix",fs:"b",ts:"t",n:5},{f:"fix",t:"cm"},{f:"cm",t:"h",n:6}]}},
+
+{id:"crash",mock:()=>`<div class="mock tool"><div class="tb">Developer Tools · Mobile crashes · last 24 hours</div>
+<table><tr><th>Crash</th><th>Users</th><th>Version</th><th></th></tr>
+<tr><td><b>NullPointerException</b> · DeepLinkService.handle</td><td>1,240</td><td>8.42.0</td><td><span class="sbtn p">Fix</span></td></tr>
+<tr><td><b>IllegalStateException</b> · CardView.onBind</td><td>310</td><td>8.42.0</td><td><span class="sbtn">Fix</span></td></tr>
+<tr><td><b>TimeoutException</b> · BalanceClient.fetch</td><td>95</td><td>8.41.2</td><td><span class="sbtn">Fix</span></td></tr></table>
+<div style="padding:10px 14px;border-top:1px solid #e3e6ec;background:#f4f6fb"><b>Fix requested</b> · request <code>req-7f3a</code> · Status: <b>analysis done → ticket created → agent working</b> · ${goto("orch","see the PR")} · ${goto("events","see the Slack updates")}</div></div>`,tab:"Crash-to-fix",title:"Mobile crash to fix pull request",badge:["pilot","Pilot"],
+ tag:"An engineer clicks Fix on a mobile crash; the platform finds the code responsible, masks sensitive data and hands a fix to the coding agent.",
+ impact:["1 click","from crash report to a tracked fix request with an ID"],
+ problem:"Turning a crash report into a code fix meant reading stack traces, finding the right file and commit, then writing and reviewing the change by hand.",
+ role:["Designed the fix API and its secure service-to-service authentication","Designed the crash analysis and handoff to agent orchestration","Partnered with the developer-tools team on integration"],
+ decisions:["Async API: returns a request ID immediately; status available by ID","App-to-app tokens through the enterprise gateway, matched per environment","Sensitive data masked before any AI call","Same prerequisite checks and orchestration as every other flow"],
+ stack:["REST API","Enterprise SSO gateway","App-to-app tokens","Stack-trace analysis","Orchestration API"],
+ diag:{w:1000,h:240,nodes:[
+  {id:"a",x:10,y:30,w:150,h:58,l:"Developer tool",s:"engineer clicks Fix",z:"user"},
+  {id:"b",x:195,y:30,w:150,h:58,l:"SSO gateway",s:"app-to-app token",z:"plat"},
+  {id:"c",x:380,y:30,w:160,h:58,l:"Fix API",s:"returns request ID",z:"core"},
+  {id:"d",x:575,y:30,w:180,h:58,l:"Crash analysis",s:"stack trace → file · masked",z:"core"},
+  {id:"e",x:790,y:30,w:200,h:58,l:"Prerequisite checks",s:"access · agent ready",z:"core"},
+  {id:"f",x:790,y:150,w:200,h:58,l:"Orchestrator",s:"ticket → coding agent",z:"core"},
+  {id:"g",x:540,y:150,w:215,h:58,l:"Agent PR + AI review",s:"human merge",z:"agent"},
+  {id:"h",x:10,y:150,w:495,h:58,l:"Status by request ID",s:"back to the developer tool",z:"user"}],
+  edges:[{f:"a",t:"b",n:1},{f:"b",t:"c",n:2},{f:"c",t:"d",n:3},{f:"d",t:"e",n:4},{f:"e",t:"f",n:5},{f:"f",t:"g",n:6},{f:"g",t:"h",n:7,dash:true}]}},
+
+{id:"orch",mock:()=>`<div class="mock gh"><div class="bar"><span class="dot"></span> mobile-app / Issue #88 → Pull request #245</div>
+<div class="tabs2"><span class="on">Timeline</span><span>Files changed</span><span>Checks</span></div>
+<div class="body">
+ <div class="box"><div class="bh">Issue #88 · Fix null deep link crash <span class="lbl open">Open</span></div><div class="cm"><p style="margin:0 0 6px"><b>Created by SASHA orchestrator</b></p>
+ <dl class="kv"><dt>Request</dt><dd>req-7f3a</dd><dt>Source</dt><dd>Crash report (masked)</dd><dt>File</dt><dd>DeepLinkService.kt</dd><dt>Create PR</dt><dd>Coding agent</dd><dt>Review PR</dt><dd>Review agent</dd></dl>
+ <p style="margin:8px 0 0"><span class="mention">@devin</span> please fix the null handling and add a test.</p></div></div>
+ <div class="box"><div class="bh">PR #245 timeline</div><div class="tline">
+ <div><i class="t">1</i><span><b>Coding agent</b> opened PR #245: handle empty deep link + unit test</span></div>
+ <div><i class="t">2</i><span><b>Review agent</b> requested changes: "add a test for the null intent"</span></div>
+ <div><i class="t">3</i><span><b>Coding agent</b> pushed a fix for the review comment</span></div>
+ <div><i class="g">✓</i><span><b>Review agent</b> approved · checks passed</span></div>
+ <div><i class="p">⇄</i><span><b>Lakshmi Narayana</b> approved and merged <span class="lbl merged">Merged</span></span></div></div></div>
+</div></div>`,tab:"Agent orchestration",title:"Multi-agent orchestration - issue to reviewed pull request",badge:["pilot","Pilot"],
+ tag:"One standard payload lets any source hand work to AI coding agents: a ticket is created, one agent writes the fix, a different agent reviews it, and a person merges.",
+ impact:["Creator ≠ reviewer","an independent AI reviews every agent-written PR before a human sees it"],
+ problem:"Complex fixes need real code changes, not just version bumps. AI coding agents can help, but they need clear context, the right access and an independent review.",
+ role:["Designed the standard orchestration payload used by every flow","Designed prerequisite checks: repo access, ticket access, agent readiness","Defined the agent roles and the review loop with the team"],
+ decisions:["One payload for every use case: crash, vulnerability, natural-language requests","Agent triggered through a ticket or issue mention, auditable by default","Prerequisite checks fail fast with clear messages instead of silent failures","Request tracked by ID end to end"],
+ stack:["Orchestration API","Jira","GitHub Issues","Devin","GitHub Copilot review","PostgreSQL"],
+ diag:{w:1000,h:300,nodes:[
+  {id:"src",x:10,y:30,w:170,h:58,l:"Any source",s:"crash · scan · chat request",z:"user"},
+  {id:"pay",x:10,y:130,w:170,h:130,l:"Standard payload",s:"request ID · repo · target|ticket project · base branch|issue input · create agent|review agent · requester",z:"core"},
+  {id:"pre",x:220,y:30,w:180,h:58,l:"Prerequisite checks",s:"access · agent ready",z:"core"},
+  {id:"orc",x:440,y:30,w:170,h:58,l:"Orchestrator",s:"target: ticket or issue",z:"core"},
+  {id:"j",x:650,y:10,w:150,h:48,l:"Jira ticket",s:"@agent",z:"plat"},
+  {id:"g",x:650,y:72,w:150,h:48,l:"GitHub issue",s:"@agent",z:"plat"},
+  {id:"dev",x:840,y:30,w:150,h:58,l:"Coding agent",s:"writes the fix · PR",z:"agent"},
+  {id:"rev",x:840,y:140,w:150,h:58,l:"Review agent",s:"independent review",z:"agent"},
+  {id:"loop",x:620,y:140,w:180,h:58,l:"Review loop",s:"comments back to author agent",z:"agent",dash:true},
+  {id:"h",x:840,y:240,w:150,h:50,l:"Human merge",s:"final decision",z:"human"},
+  {id:"db",x:220,y:200,w:180,h:58,l:"Request tracking",s:"status · audit",z:"data"}],
+  edges:[{f:"src",t:"pay",n:1},{f:"pay",t:"pre",fs:"r",ts:"b",n:2,lx:310,ly:140},{f:"pre",t:"orc",n:3},{f:"orc",t:"j"},{f:"orc",t:"g"},{f:"j",t:"dev",n:4},{f:"g",t:"dev",fs:"r",ts:"l",lx:820,ly:80},{f:"dev",t:"rev",n:5},{f:"rev",t:"loop",dash:true},{f:"loop",t:"dev",fs:"t",ts:"l",dash:true,lx:710,ly:110},{f:"rev",t:"h",n:6},{f:"orc",t:"db",fs:"b",ts:"r",dash:true}]}},
+
+{id:"events",mock:()=>slack("sasha-bot","Status comes back to the same thread, no polling",[
+ msg("me","10:14 AM",'<span class="mention">@SASHA</span> fix the null deep link crash in mobile-app'),
+ msg("bot","10:14 AM",'Request <b>req-7f3a</b> accepted. I\'ll post updates here.'),
+ msg("bot","10:15 AM",'<div class="att">🎫 Ticket created and assigned to the coding agent · <a href="#">Issue #88</a></div>'),
+ msg("bot","10:41 AM",'<div class="att">🔧 Pull request raised · '+goto("orch","PR #245")+' · review agent reviewing</div>'),
+ msg("bot","11:02 AM",'<div class="att">✅ Review complete, ready for your approval · '+goto("orch","PR #245")+'</div>'),
+ msg("me","11:05 AM",'Approved and merged 👍')]),tab:"Event-driven updates",title:"Event-driven status with Kafka",badge:["design","Designed"],
+ tag:"Instead of polling, every important change (ticket created, PR raised, review complete) is published once as an event, and each channel consumes only what it needs.",
+ impact:["1 connection per consumer","not per user, so it scales to many concurrent requests"],
+ problem:"Users asked for a fix and then had to keep checking whether the agent had started, raised a PR or finished review. Polling for status doesn't scale.",
+ role:["Designed the event flow and message keys with the team","Defined routing by source and thread mapping for Slack updates"],
+ decisions:["Transactional outbox: write the state change and the event together, publish reliably","Message key = request ID, so events for one request stay in order","A source field routes events to the right consumer","Chat updates posted into the original thread"],
+ stack:["Kafka","Outbox pattern","Webhooks","PostgreSQL","Slack Web API"],
+ diag:{w:1000,h:200,nodes:[
+  {id:"a",x:10,y:70,w:160,h:60,l:"Ticket / PR events",s:"webhooks",z:"plat"},
+  {id:"b",x:205,y:70,w:160,h:60,l:"Outbox table",s:"state + event together",z:"data"},
+  {id:"c",x:400,y:70,w:160,h:60,l:"Publisher",s:"key = request ID",z:"core"},
+  {id:"d",x:595,y:70,w:150,h:60,l:"Kafka topic",s:"source header",z:"plat"},
+  {id:"e",x:780,y:20,w:210,h:58,l:"Chat bot consumer",s:"posts to the same thread",z:"core"},
+  {id:"f",x:780,y:122,w:210,h:58,l:"Developer tool consumer",s:"shows fix status",z:"core"}],
+  edges:[{f:"a",t:"b",n:1},{f:"b",t:"c",n:2},{f:"c",t:"d",n:3},{f:"d",t:"e",n:4},{f:"d",t:"f"}]}},
+
+{id:"chat",mock:()=>slack("sasha-bot","Plain-English code changes",[
+ msg("me","9:30 AM",'<span class="mention">@SASHA</span> add tag <code>market_indicator</code> to the streaming service logs'),
+ msg("bot","9:30 AM",'Sure. Two quick questions: which environment, and where does the value come from (header, cookie or session)?'),
+ msg("me","9:31 AM",'Dev environment, header <code>X-Market</code>'),
+ msg("bot","9:31 AM",'<div class="att"><b>Plan</b><dl class="kv"><dt>Change</dt><dd>Add <code>market_indicator</code> to structured logs</dd><dt>Source</dt><dd>Header X-Market</dd><dt>Repo</dt><dd>streaming-service</dd></dl><span class="sbtn p">Confirm</span><span class="sbtn">Cancel</span></div>'),
+ msg("me","9:32 AM",'✅ Confirmed'),
+ msg("bot","9:58 AM",'<div class="att">Pull request ready for review · <a href="#">PR #128</a> add market_indicator log tag</div>')]),tab:"Natural-language changes",title:"Natural-language code changes from Slack",badge:["pilot","Pilot"],
+ tag:"An SRE types \"@SASHA add tag X to service Y\"; the bot asks only for what is missing, shows a plan, and after confirmation the change becomes a tracked agent PR.",
+ impact:["Plain English → PR","no ticket writing, no manual code search for routine changes"],
+ problem:"Routine changes, like adding a logging field across a service, required tickets, hand-offs and manual code edits by engineers who were already busy.",
+ role:["Designed the conversation flow and confirm-before-act pattern","Guided the team building the bot and the backend integration"],
+ decisions:["Ask only for missing details; the conversation thread is the memory","Plan and Confirm button before any change","No long dropdowns: plain English, \"Did you mean\" buttons, type-ahead","Bot stays thin; all change logic is in the shared backend"],
+ stack:["Slack Block Kit","Python","Enterprise LLM","Orchestration API"],
+ diag:{w:1000,h:200,nodes:[
+  {id:"a",x:10,y:70,w:150,h:60,l:"@SASHA request",s:"plain English",z:"user"},
+  {id:"b",x:195,y:70,w:160,h:60,l:"Ask what's missing",s:"env · repo · source",z:"core"},
+  {id:"llm",x:195,y:150,w:160,h:44,l:"Enterprise LLM",s:"understands intent",z:"ai"},
+  {id:"c",x:390,y:70,w:150,h:60,l:"Plan + Confirm",s:"button",z:"human"},
+  {id:"d",x:575,y:70,w:170,h:60,l:"Orchestrator",s:"standard payload",z:"core"},
+  {id:"e",x:780,y:70,w:210,h:60,l:"Ticket → agent PR",s:"review · human merge",z:"agent"}],
+  edges:[{f:"a",t:"b",n:1},{f:"b",t:"llm",dash:true},{f:"b",t:"c",n:2},{f:"c",t:"d",n:3},{f:"d",t:"e",n:4}]}},
+
+{id:"cicd",mock:()=>actions(),tab:"One-touch CI/CD",title:"One-touch delivery pipeline",badge:["pilot","Partially delivered"],
+ tag:"After a reviewed PR is approved and merged, a single workflow builds, scans, deploys and tests across environments, with a human gate before production.",
+ impact:["1 workflow","build → scan → deploy → test → promote, instead of manual steps"],
+ problem:"Releasing internal tools meant manual build, deploy and test steps per environment, so even small fixes took days to reach users.",
+ role:["Designed the pipeline and branching strategy","Implemented build, scan and lower-environment deployment stages","Defined the test gates and production approval step"],
+ decisions:["Merge to main is the only trigger","Unit and regression tests as gates between environments","Production deploy through a standard change with human approval","Slack notifications at each stage"],
+ stack:["GitHub Actions","Container build + scan","Kubernetes","Automated tests","Change management"],
+ diag:{w:1000,h:210,nodes:[
+  {id:"a",x:10,y:20,w:140,h:58,l:"PR approved",s:"merged to main",z:"human"},
+  {id:"b",x:185,y:20,w:140,h:58,l:"Build + scan",s:"container image",z:"core"},
+  {id:"c",x:360,y:20,w:140,h:58,l:"Unit tests",s:"gate",z:"core"},
+  {id:"d",x:535,y:20,w:140,h:58,l:"Deploy dev",s:"automated",z:"plat"},
+  {id:"e",x:710,y:20,w:140,h:58,l:"Regression",s:"gate",z:"core"},
+  {id:"f",x:710,y:130,w:140,h:58,l:"Deploy test",s:"automated",z:"plat"},
+  {id:"g",x:535,y:130,w:140,h:58,l:"Further tests",s:"gate",z:"core"},
+  {id:"h",x:360,y:130,w:140,h:58,l:"Change approval",s:"human",z:"human"},
+  {id:"i",x:185,y:130,w:140,h:58,l:"Deploy prod",s:"",z:"plat"},
+  {id:"n",x:885,y:75,w:105,h:58,l:"Slack",s:"stage updates",z:"user"}],
+  edges:[{f:"a",t:"b",n:1},{f:"b",t:"c",n:2},{f:"c",t:"d",n:3},{f:"d",t:"e",n:4},{f:"e",t:"f",n:5},{f:"f",t:"g",n:6},{f:"g",t:"h",n:7},{f:"h",t:"i",n:8},{f:"e",t:"n",dash:true}]}},
+
+{id:"gov",mock:()=>`<div class="mock gv"><table><tr><th>Approval / review</th><th>Covers</th><th>Status</th></tr>
+<tr><td>Gen AI Council use-case intake</td><td>Business case, AI use-case registration</td><td><span class="st y">✓ Approved</span></td></tr>
+<tr><td>Model Risk Management (MRM)</td><td>Model risk, evaluation evidence (golden + adversarial tests)</td><td><span class="st y">✓ Approved</span></td></tr>
+<tr><td>Business Impact Analysis (BIA)</td><td>Criticality, recovery expectations</td><td><span class="st y">✓ Completed</span></td></tr>
+<tr><td>Threat assessment</td><td>Threat model, data flows, prompt-injection and data-leak controls</td><td><span class="st y">✓ Completed</span></td></tr>
+<tr><td>GenAI Architecture Review Board</td><td>Agent design, guardrails, human-in-the-loop</td><td><span class="st y">✓ Approved with conditions</span></td></tr>
+<tr><td>Enterprise Architecture review</td><td>Integration patterns, platform fit</td><td><span class="st y">✓ Completed</span></td></tr>
+<tr><td>Security alignment</td><td>Scope with security tooling and readiness teams (no duplicate checks)</td><td><span class="st y">✓ Aligned</span></td></tr>
+<tr><td>Dev and test environment approvals</td><td>Deploy, data stores, integrations</td><td><span class="st y">✓ Approved</span></td></tr>
+<tr><td>Production security approval</td><td>Access, secrets, network controls</td><td><span class="st y">✓ Approved</span></td></tr>
+<tr><td>Final production clearance</td><td>Release sign-off</td><td><span class="st n">◐ Final step</span></td></tr></table>
+<p style="margin:10px 0 0;color:#566070;font-size:13px">About 3 months end to end. I prepared the documentation, presented to each board, produced the evaluation evidence and coordinated every review.</p></div>`,tab:"AI governance",title:"Taking GenAI through enterprise governance",badge:["prod","Key approvals obtained"],
+ tag:"I led an agentic AI system through the full enterprise approval path, and designed the controls that made it approvable.",
+ impact:["4 review gates","model risk, AI review board, architecture review and security"],
+ problem:"In a regulated financial-services company, an AI system cannot reach production on technical merit alone. It must prove it is safe, explainable, evaluated and controlled.",
+ role:["Owned the architecture and approval documentation","Presented to the AI review board and architecture reviewers","Produced the evaluation evidence for model risk review","Aligned scope with the security and readiness teams"],
+ decisions:["Approved LLM path only, behind the enterprise AI firewall","Input sanitization; secrets never sent to the model","Evaluation suite with golden and adversarial cases","Human in the loop, audit trail by request ID, least-privilege access, repo allowlist"],
+ stack:["Model risk review","AI review board","Architecture review","Security review","promptfoo evaluation","Audit logging"],
+ steps:["Use-case intake and AI council review","Model risk review with evaluation evidence","AI architecture review board: approved with conditions","Enterprise architecture review","Security review and approval","Production clearance and promotion with change control (final step)"]},
+];
+
+// ---------- render ----------
+const tabs=document.getElementById("tabs"),main=document.getElementById("main");
+P.forEach((p,i)=>{
+  const b=document.createElement("button");b.role="tab";b.id="t-"+p.id;b.innerHTML=`<span class="num">${i+1}</span>${p.tab}`;b.setAttribute("aria-selected",i===0);b.setAttribute("aria-controls","p-"+p.id);tabs.appendChild(b);
+  const s=document.createElement("section");s.className="panel"+(i===0?" on":"");s.id="p-"+p.id;s.setAttribute("role","tabpanel");s.setAttribute("aria-labelledby","t-"+p.id);
+  const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  s.innerHTML=`<div class="head"><h2>${p.title}</h2><span class="badge ${p.badge[0]}">${p.badge[1]}</span><span class="imp">${p.impact[0]}</span></div>
+  ${p.diag?`<div class="mocklabel">How it looks</div><div class="mockwrap">${p.mock()}</div>
+  <div class="mocklabel">Architecture</div>${legend}<div class="fig">${svg(p.diag)}</div>`:
+   `<div class="mocklabel">Approvals obtained</div><div class="mockwrap">${p.mock()}</div>`}
+  <details class="more"><summary>Problem, my role and key decisions</summary>
+  <p class="tagline">${p.tag}</p>
+  <div class="grid">
+    <div class="card"><h3>Problem</h3><p>${p.problem}</p></div>
+    <div class="card"><h3>My role</h3><ul>${li(p.role)}</ul></div>
+    <div class="card"><h3>Key design decisions</h3><ul>${li(p.decisions)}</ul></div>
+  </div>
+  <div class="chips">${p.stack.map(x=>`<span>${x}</span>`).join("")}</div></details>
+  <div class="nextbar"><span class="prog">Use case ${i+1} of ${P.length}</span>${i<P.length-1?`<button class="nextbtn" data-next="${i+1}">Next: ${P[i+1].tab} →</button>`:`<button class="nextbtn" data-next="0">Back to the first use case ↺</button>`}</div>`;
+  main.appendChild(s);
+});
+const all=[...tabs.children];const seen=new Set();
+guide(0);document.querySelectorAll("[data-det]").forEach(d=>d.innerHTML=jobDetail(4));
+main.addEventListener("click",e=>{const j=e.target.closest("[data-job]");if(j){const box=j.closest(".act");box.querySelectorAll(".job").forEach(b=>b.classList.toggle("on",b===j));box.querySelector("[data-det]").innerHTML=jobDetail(+j.dataset.job);}
+ const nb=e.target.closest("[data-next]");if(nb){show(+nb.dataset.next);window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});return;}
+ const g=e.target.closest("[data-goto]");if(g){e.preventDefault();const k=P.findIndex(x=>x.id===g.dataset.goto);if(k>=0){show(k);window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});}}});
+function guide(i){seen.add(i);all.forEach((b,j)=>{b.classList.toggle("seen",seen.has(j));b.classList.remove("nextup");const pt=b.querySelector(".pointer");if(pt)pt.remove();});
+  const nx=all.findIndex((b,j)=>!seen.has(j));if(nx>=0){all[nx].classList.add("nextup");all[nx].insertAdjacentHTML("beforeend",`<span class="pointer" aria-hidden="true"><span>↑ ${seen.size===1?"Click to explore":"Next use case"}</span></span>`);}}
+function show(i){guide(i);all.forEach((b,j)=>b.setAttribute("aria-selected",j===i));[...main.children].forEach((s,j)=>s.classList.toggle("on",j===i));all[i].scrollIntoView({block:"nearest",inline:"center"});}
+all.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+tabs.addEventListener("keydown",e=>{const i=all.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"){show((i+1)%all.length);all[(i+1)%all.length].focus()}if(e.key==="ArrowLeft"){const k=(i-1+all.length)%all.length;show(k);all[k].focus()}});
+}
+</script>
+</body>
+</html>
