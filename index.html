@@ -163,6 +163,49 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}.st.y{background:#e3f2ea;color:#1e7b4c}.st.n{background:#fbf0db;color:#8a5a00}
 
 svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+.phd{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14.5px;font-weight:700}
+.phd em{font-style:normal;font-weight:600;opacity:.85}
+.phd .cap{display:grid;place-items:center}
+.ctarow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+@media(max-width:760px){.ctarow{grid-template-columns:1fr}}
+.cta2{background:var(--panel);color:var(--navy);border:1.5px solid var(--navy)}
+#issues{scroll-margin-top:10px;padding:34px 0 40px;border-top:1px solid var(--line)}
+.ihead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.ihead h2{margin:0;font-size:clamp(24px,3.2vw,32px);color:var(--navy);line-height:1.15}
+.isub{color:var(--muted);margin:0 0 14px;max-width:80ch}
+.itabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.itabs button{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:42px}
+.itabs button .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--chip)}
+.itabs button[aria-selected=true]{background:var(--navy);color:var(--panel);border-color:var(--navy)}
+.itabs button[aria-selected=true] .n{background:var(--panel);color:var(--navy)}
+.ipanel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.ipanel.on{display:block}
+.ipanel h3.t{margin:0 0 8px;font-size:clamp(19px,2.2vw,23px);color:var(--navy);line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.meta span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.meta .st-ok{background:var(--ok-soft);color:var(--ok)}
+.meta .st-wip{background:var(--warn-soft);color:var(--warn)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:4px 0 16px;counter-reset:st}
+.step{position:relative;border-radius:12px;padding:12px 12px 12px;border:1.5px solid;background:var(--panel)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2.5px solid var(--muted);border-right:2.5px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.step .k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.step .k i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.step p{margin:0;font-size:13.5px;line-height:1.5}
+.s1{border-color:#c2410c;background:light-dark(#fdf1ea,#2c1a12)}.s1 .k{color:light-dark(#9a3412,#fb9b6b)}.s1 .k i{background:#c2410c}
+.s2{border-color:var(--blue);background:var(--blue-soft)}.s2 .k{color:var(--blue)}.s2 .k i{background:#2b4ba0}
+.s3{border-color:#b7791f;background:var(--warn-soft)}.s3 .k{color:var(--warn)}.s3 .k i{background:#b7791f}
+.s4{border-color:var(--accent);background:var(--accent-soft)}.s4 .k{color:var(--accent)}.s4 .k i{background:#0e7c74}
+.s5{border-color:var(--ok);background:var(--ok-soft)}.s5 .k{color:var(--ok)}.s5 .k i{background:#1e7b4c}
+@media(max-width:980px){.flow{grid-template-columns:1fr;gap:16px}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%) rotate(135deg)}}
+.evid{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:light-dark(#0f172a,#0b0d10);color:#e2e8f0;border-radius:10px;padding:10px 14px;margin:0 0 16px;overflow-x:auto;white-space:pre}
+.evid .r{color:#fca5a5}.evid .g{color:#86efac}.evid .c{color:#94a3b8}
+.icols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icol{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.icol h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.icol ul{margin:0;padding-left:18px}.icol li{font-size:14px;margin:3px 0}
+.inext{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.inext .prog{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -172,6 +215,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   <div class="kicker">Enterprise AI Portfolio</div>
   <h1>Lakshmi Narayana Reddy</h1>
   <p class="role">Lead AI Engineer &amp; Solution Architect · Generative and Agentic AI · American Express</p>
+  <p class="phd"><span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 4 1.5 9 12 14l8.5-4.05V16h2V9L12 4zM5.5 12.3v3.4c0 .8 3 3.3 6.5 3.3s6.5-2.5 6.5-3.3v-3.4L12 15.4l-6.5-3.1z" fill="currentColor"/></svg></span>PhD in Artificial Intelligence <em>· in progress</em></p>
   <p class="lead">I design, build and take enterprise AI systems into production: GenAI assistants, agentic code fixes, multi-agent orchestration and the pipelines and governance around them.</p></div></div>
   <div class="stats">
     <div class="stat"><b>~4 hrs → ~15 s</b><span>dashboard creation with a natural-language assistant</span></div>
@@ -182,10 +226,18 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 </header>
 </div>
 
-<div class="wrap"><a class="cta" href="#explore"><b>Explore 8 enterprise AI use cases</b><span class="ctasub">See each one in Slack, GitHub and architecture</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<nav aria-label="Projects" id="explore"><div class="wrap"><div class="navrow"><span class="navlabel">Use cases · click a tab to explore</span></div><div class="tabs" role="tablist" id="tabs" style="padding-bottom:30px"></div></div></nav>
+<div class="wrap"><div class="ctarow"><a class="cta" href="#explore"><b>Explore 8 enterprise AI use cases</b><span class="ctasub">See each one in Slack, GitHub and architecture</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cta cta2" href="#issues"><b>Real issues I debugged and fixed</b><span class="ctasub">4 incidents, step by step</span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<div class="ucwrap"><nav aria-label="Projects" id="explore"><div class="wrap"><div class="navrow"><span class="navlabel">Use cases · click a tab to explore</span></div><div class="tabs" role="tablist" id="tabs" style="padding-bottom:30px"></div></div></nav>
 
-<div class="wrap"><main id="main"></main>
+<div class="wrap"><main id="main"></main></div></div>
+<div class="wrap">
+
+<section id="issues" aria-labelledby="ih">
+  <div class="ihead"><h2 id="ih">Real issues I debugged and fixed</h2><span class="imp">Symptom → root cause → fix → result</span></div>
+  <p class="isub">Real incidents across environments, networks, identity and teams: how I found the root cause, what it took, and what I put in place so they don't happen again.</p>
+  <div class="itabs" role="tablist" id="itabs"></div>
+  <div id="ipanels"></div>
+</section>
 <footer>Note: system, service and repository names on this page are illustrative. Internal names, endpoints and data have been replaced so no confidential information is shared outside the company. The use cases, architecture and outcomes shown are my own work.</footer>
 </div>
 
@@ -480,6 +532,28 @@ function guide(i){seen.add(i);all.forEach((b,j)=>{b.classList.toggle("seen",seen
 function show(i){guide(i);all.forEach((b,j)=>b.setAttribute("aria-selected",j===i));[...main.children].forEach((s,j)=>s.classList.toggle("on",j===i));all[i].scrollIntoView({block:"nearest",inline:"center"});}
 all.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
 tabs.addEventListener("keydown",e=>{const i=all.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"){show((i+1)%all.length);all[(i+1)%all.length].focus()}if(e.key==="ArrowLeft"){const k=(i-1+all.length)%all.length;show(k);all[k].focus()}});
+}
+</script>
+
+<script>
+{
+const I=[{"tab": "Slack assistant in pre-prod", "t": "Slack AI assistant failing intermittently in pre-production", "meta": ["Pre-production \u00b7 2 zones", "3 teams: app, agent, network", "~2 days"], "status": ["Zone A restored \u00b7 zone C handed to network with evidence", "st-wip"], "steps": [["Symptom", "Some Slack requests worked, others hung with no reply. First error: <b>502 Bad Gateway</b> on the login-token call."], ["Investigate", "Traced the <b>same Slack thread by request ID</b> across both zones' pod logs, and tested connectivity <b>from inside the pods</b>, not laptops."], ["Root cause", "The app forced the auth call through a proxy that couldn't reach the auth service, and the new assistant-to-agent connection wasn't allowed in that environment."], ["Fix", "Allowed the agent endpoint, routed auth directly with the <b>trusted certificate (TLS checks kept on)</b>. Environment-only change; production untouched; 432 tests passed."], ["Result", "Zone A works end to end. 'Intermittent' explained: one thread hit two zones. Zone C isolated to its network path."]], "evid": "<span class=\"c\"># same Slack thread, two zones</span>\nzone A  auth <span class=\"g\">200</span> \u2192 agent <span class=\"g\">200</span>  \u2714 reply\nzone C  auth <span class=\"r\">timeout \u00d7 15</span>     \u2716 no reply", "took": ["Request-ID log tracing across pods and zones", "In-pod connectivity tests (DNS, proxy, certificate)", "Daily syncs across India and US time zones", "Clear evidence package for the network team"], "prev": ["Checklist for every new service-to-service connection, per environment", "Never disable certificate checks to make a call work", "Compare zones first when a failure is intermittent"]}, {"tab": "LLM 403 \u2192 token 502", "t": "AI ticket flow failing: 403 from the LLM, then 502 from identity", "meta": ["Dev environment", "2 engineers", "~1 day"], "status": ["Resolved", "st-ok"], "steps": [["Symptom", "The GitHub-issue flow worked, but the ticket flow failed with <b>'LLM invocation failed' (403)</b>."], ["Investigate", "Compared both flows' model, endpoint and API version <b>character by character</b> against the approved model catalog. Then followed the stack trace past the LLM step."], ["Root cause", "Two layers: an <b>outdated API version</b> vs the catalog (403), and the identity host <b>hard-coded to production</b>, so dev was calling prod (blocked \u2192 502)."], ["Fix", "Aligned the API version to the catalog. Moved the identity host from code to <b>per-environment config</b> (dev / QA / prod). Diff reviewed before applying."], ["Result", "LLM call restored. Verified each environment resolves the right host; 81 tests passed. Dev can no longer reach production identity."]], "evid": "<span class=\"c\"># before</span>\nllm.invoke(prompt)        \u2192 <span class=\"r\">403 Forbidden</span>   <span class=\"c\">api_version outdated</span>\nidentity.get_token()      \u2192 <span class=\"r\">502 Bad Gateway</span> <span class=\"c\">dev \u2192 prod host</span>\n<span class=\"c\"># after</span>\nllm.invoke(prompt)        \u2192 <span class=\"g\">200 OK</span>\nresolved host per env     \u2192 <span class=\"g\">dev \u2714  qa \u2714  prod \u2714</span>", "took": ["Side-by-side config comparison of a working vs failing flow", "Reading the full stack trace, not just the last error", "AI-assisted code analysis in read-only mode, diff first", "Unit tests plus a per-environment check"], "prev": ["No environment hosts in code, only in per-environment config", "Keep API versions in sync with the approved catalog", "Tests that assert the right host for each environment"]}, {"tab": "Partner API 404s", "t": "Partner team's crash-to-fix integration returning 404s", "meta": ["Shared dev environment", "4 teams using one environment", "Same day"], "status": ["Root cause found \u00b7 integration-branch fix agreed", "st-wip"], "steps": [["Symptom", "A partner app's 'fix this crash' button had worked, then the fix API started returning <b>404</b>. Earlier it had also failed auth."], ["Investigate", "Confirmed the exact path, checked <b>which branch was actually deployed</b>, and read the auth code to see what is really validated."], ["Root cause", "Earlier: a <b>production token used against dev</b>. Now: several feature branches were deployed to the <b>same shared environment</b>, replacing each other, so the route wasn't in the running version."], ["Fix", "Environment-matched tokens and a dedicated service account in the vault (replacing temporary credentials). One <b>integration branch</b> with each feature behind a flag, and a deploy log in the team channel."], ["Result", "Auth path proven: a job ID returned end to end. A plan agreed so four teams can test at the same time without breaking each other."]], "evid": "POST /api/v1/fix/error  <span class=\"c\"># prod token \u2192 dev</span>      \u2192 <span class=\"r\">401</span>\nPOST /api/v1/fix/error  <span class=\"c\"># dev token, right env</span>  \u2192 <span class=\"g\">202 job_id</span>\nPOST /api/v1/fix/error  <span class=\"c\"># other branch deployed</span> \u2192 <span class=\"r\">404</span>", "took": ["Checking what's running before debugging code", "Reading the auth code instead of assuming: API key plus a repo allowlist", "Agreement across four teams on one shared environment", "Moving from temporary to proper service credentials"], "prev": ["One integration branch per shared environment, features behind flags", "Announce every deploy: branch and time", "Per-environment keys stored in the vault"]}, {"tab": "Onboarding 5 engineers", "t": "Onboarding five engineers live: setup blockers and a stale test suite", "meta": ["Developer machines", "Director, staff and senior engineers", "1 live session"], "status": ["Running locally \u00b7 test fix and CI gate in progress", "st-wip"], "steps": [["Symptom", "Live session: clone timeouts, password prompts, <b>407 proxy</b> errors, internal package not found, missing modules, then <b>74 failing tests</b>."], ["Investigate", "Debugged each screen share live, reading the exact error line and fixing one blocker at a time."], ["Root cause", "SSH port blocked, proxy not bypassed for internal hosts, pip not pointed to the internal registry, two test dependencies missing, and tests not isolated from live GitHub."], ["Fix", "HTTPS plus browser login, a one-time proxy and registry setup, and the missing packages. Published a setup guide with a troubleshooting table."], ["Result", "Everyone with access was running locally with a green health check in under an hour. Plan: fix the stale tests and add a CI gate."]], "evid": "git clone (ssh)            \u2192 <span class=\"r\">port 22 timed out</span>   \u2192 use HTTPS + browser login\npip install                \u2192 <span class=\"r\">407 proxy</span>           \u2192 NO_PROXY + internal registry\npytest                     \u2192 <span class=\"r\">No module jwt</span>       \u2192 add missing test deps\nGET /health                \u2192 <span class=\"g\">200 healthy</span>", "took": ["Staying calm and fast with leadership on the call", "Reading the exact error line before changing anything", "Turning every fix into documentation the same day", "Owning the stale tests openly instead of hiding them"], "prev": ["Setup guide with every error, its cause and its fix", "CI gate: tests must pass before any merge", "Main must always run on a fresh machine"]}];
+const tb=document.getElementById("itabs"),pn=document.getElementById("ipanels");
+const K=["!","?","◎","✓","★"];
+I.forEach((x,i)=>{
+ const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.innerHTML=`<span class="n">${i+1}</span>${x.tab}`;b.onclick=()=>ish(i);tb.appendChild(b);
+ const d=document.createElement("div");d.className="ipanel"+(i===0?" on":"");d.setAttribute("role","tabpanel");
+ d.innerHTML=`<h3 class="t">${x.t}</h3>
+ <div class="meta">${x.meta.map(m=>`<span>${m}</span>`).join("")}<span class="${x.status[1]}">${x.status[0]}</span></div>
+ <div class="flow">${x.steps.map((s,j)=>`<div class="step s${j+1}"><div class="k"><i>${K[j]}</i>${s[0]}</div><p>${s[1]}</p></div>`).join("")}</div>
+ <div class="evid" aria-label="Evidence">${x.evid}</div>
+ <div class="icols"><div class="icol"><h4>What it took</h4><ul>${x.took.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+ <div class="icol"><h4>What I put in place so it doesn't repeat</h4><ul>${x.prev.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>
+ <div class="inext"><span class="prog">Issue ${i+1} of ${I.length}</span><button class="nextbtn" data-inext="${(i+1)%I.length}">${i<I.length-1?"Next: "+I[i+1].tab+" →":"Back to the first issue ↺"}</button></div>`;
+ pn.appendChild(d);});
+const B=[...tb.children],D=[...pn.children];
+function ish(i){B.forEach((b,j)=>b.setAttribute("aria-selected",j===i));D.forEach((d,j)=>d.classList.toggle("on",j===i));}
+pn.addEventListener("click",e=>{const n=e.target.closest("[data-inext]");if(n){ish(+n.dataset.inext);document.getElementById("issues").scrollIntoView({behavior:"smooth"});}});
 }
 </script>
 </body>
