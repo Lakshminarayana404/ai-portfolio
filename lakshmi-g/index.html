@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshmi G · Data Engineer · Portfolio</title>
+<meta name="description" content="Lakshmi G, Data Engineer: healthcare lakehouse on Azure, AWS data platforms, dimensional modeling, data quality and lineage.">
+<style>
+/* VOICE: calm, precise data engineer. IDEA: one tab per project; every project shows the real screen it lives in.
+   COLOUR: ink navy, warm paper, one teal accent, amber for highlights. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#121417);--panel:light-dark(#ffffff,#1b1e23);--ink:light-dark(#121826,#eef0f3);--muted:light-dark(#566070,#a3abb8);
+--line:light-dark(#dfe3ea,#2d323a);--navy:light-dark(#1b2552,#c2cbff);--accent:light-dark(#0e7c74,#4fd1c5);--accent-soft:light-dark(#e2f3f1,#12302d);
+--chip:light-dark(#eef1f6,#242931);--ok:light-dark(#1e7b4c,#5cc58f);--ok-soft:light-dark(#e3f2ea,#14301f);--amber:light-dark(#9a5b00,#f0b54f);--amber-soft:light-dark(#fbf0db,#33270f);
+--blue:light-dark(#2b4ba0,#8ea8ff);--blue-soft:light-dark(#e6ecf8,#1c2440);--red:light-dark(#b3261e,#ff8a80);--red-soft:light-dark(#fdeceb,#3a1a18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(22px,4vw,40px) 0 10px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.avatar{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;font:800 50px/1 Georgia,serif;color:#fff;
+  background:radial-gradient(circle at 30% 25%,#22a397,#0e7c74 55%,#1b2552);border:4px solid var(--panel);box-shadow:0 6px 24px rgba(22,34,74,.18);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:14px}.avatar{width:112px;height:112px;font-size:38px}}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:6px 0 8px;color:var(--navy)}
+.role{font-size:clamp(17px,2vw,20px);margin:0 0 8px;font-weight:600}
+.lead{color:var(--muted);max-width:74ch;margin:0}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.contact a{font-size:14px;font-weight:600;text-decoration:none;color:var(--navy);background:var(--chip);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.contact a:focus-visible,.tabs button:focus-visible,.nextbtn:focus-visible,.cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:18px;color:var(--navy);line-height:1.15}
+.stat span{font-size:12.5px;color:var(--muted)}
+.cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 4px;padding:10px 16px;border-radius:12px;background:var(--navy);color:var(--panel);text-decoration:none}
+.cta b{font-size:15px}.cta span{font-size:13.5px;opacity:.85;flex:1}
+.chev{animation:bob 1.8s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+@media(max-width:700px){nav{position:static}}
+.navlabel{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px}
+.tabs button{display:inline-flex;gap:7px;align-items:center;font:inherit;font-size:14.5px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px}
+.tabs button .num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--chip)}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--panel);border-color:var(--navy)}
+.tabs button[aria-selected=true] .num{background:var(--panel);color:var(--navy)}
+.tabs button.seen:not([aria-selected=true]) .num{background:var(--ok-soft);color:var(--ok)}
+main{padding:16px 0 50px}
+.panel{display:none}.panel.on{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.on,.chev,.pulse{animation:none!important}}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0;color:var(--navy);text-wrap:balance}
+.badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
+.where{font-size:14px;color:var(--muted);font-weight:600;margin:4px 0 2px}
+.tagline{color:var(--ink);font-size:16.5px;margin:6px 0 14px;max-width:84ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card p{margin:0}.card ul{margin:4px 0 0;padding-left:18px}.card li{margin:3px 0}
+.big{font-size:clamp(26px,3.6vw,36px);font-weight:800;color:var(--navy);line-height:1.05;margin-bottom:4px}
+.mocklabel{margin:20px 0 6px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.figcap{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{font-size:13px;background:var(--chip);padding:3px 9px;border-radius:6px}
+.nextbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.nextbar .prog{font-size:14px;color:var(--muted)}
+.nextbtn{font:inherit;font-weight:700;border:0;background:var(--navy);color:var(--panel);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.nextbtn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+section.block{margin-top:40px}
+section.block>h2{margin-bottom:12px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px}
+
+/* ---------- Mock app windows (always light, like real tools) ---------- */
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1f2328;font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 8px 30px rgba(20,30,60,.10)}
+.mock .chrome{display:flex;align-items:center;gap:7px;background:#eef0f3;padding:8px 12px;border-bottom:1px solid #dcdfe4}
+.mock .chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.mock .chrome i:nth-child(2){background:#febc2e}.mock .chrome i:nth-child(3){background:#28c840}
+.mock .url{margin-left:10px;flex:1;background:#fff;border:1px solid #dcdfe4;border-radius:6px;padding:2px 10px;font-size:12px;color:#57606a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar{display:flex;align-items:center;gap:10px;padding:9px 14px;color:#fff;font-weight:700;font-size:13.5px;flex-wrap:wrap}
+.appbar .crumb{font-weight:400;opacity:.85}
+.appbar .sp{flex:1}
+.appbar .pill{background:rgba(255,255,255,.18);border-radius:4px;padding:2px 8px;font-weight:600;font-size:12px}
+.az{background:#0f4c81}.aws{background:#232f3e}.gcp{background:#1a73e8}.bi{background:#2b2b2b}.ado{background:#0b5cad}.cat{background:#2d1b69}
+.body{padding:14px}
+.sample{font-size:11px;color:#8a919b;text-align:right;padding:4px 12px 8px}
+/* pipeline canvas */
+.canvas{background:#fafbfc;background-image:radial-gradient(#d8dde4 1px,transparent 1px);background-size:16px 16px;border:1px solid #e5e8ec;border-radius:8px;padding:18px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 0}
+.act{flex:1 1 0;background:#fff;border:1px solid #cfd6de;border-left:4px solid #0f6cbd;border-radius:6px;padding:7px 9px;min-width:112px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.act .k{font-size:10.5px;color:#6b7480;text-transform:uppercase;letter-spacing:.04em}
+.act .n{font-weight:700;font-size:13px;color:#1f2328}
+.act .s{font-size:11.5px;color:#1a7f37;margin-top:2px}.act .s.run{color:#9a6700}
+.arrow{width:18px;height:2px;background:#8c959f;position:relative;flex:none}
+.arrow:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #8c959f;border-right:0}
+.act.br{border-left-color:#a0522d}.act.si{border-left-color:#8a95a5}.act.go{border-left-color:#c79a00}.act.ok{border-left-color:#1a7f37}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+table.t th{text-align:left;color:#57606a;font-weight:600;border-bottom:1px solid #d0d7de;padding:6px 8px;white-space:nowrap}
+table.t td{border-bottom:1px solid #eaeef2;padding:6px 8px;white-space:nowrap}
+.tw{overflow-x:auto}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.st:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.ok{color:#1a7f37}.st.bad{color:#cf222e}.st.run{color:#9a6700}.st.q{color:#57606a}
+/* code */
+.code{background:#1e1f24;color:#e6e6e6;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:12px 14px;white-space:pre;overflow-x:auto;margin:0}
+.code .c{color:#7d8590}.code .k{color:#ff7b72}.code .s{color:#a5d6ff}.code .f{color:#d2a8ff}.code .n{color:#79c0ff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch}
+.split .mid{display:grid;place-items:center;background:#16171b;color:#7ee787;font-weight:800;font-size:18px}
+.split>div{background:#1e1f24}.split .lab{font:700 11px "Segoe UI",sans-serif;letter-spacing:.06em;color:#7ee787;background:#1e1f24;padding:8px 14px 0}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split .mid{padding:4px;transform:rotate(90deg)}}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{border:1px solid #e5e8ec;border-radius:8px;padding:9px 11px;background:#fff}
+.kpi .l{font-size:11.5px;color:#6b7480}.kpi .v{font-size:22px;font-weight:800;color:#1f2328;line-height:1.2}.kpi .d{font-size:11.5px;color:#1a7f37}
+.dash{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:760px){.dash{grid-template-columns:1fr}}
+.tile{border:1px solid #e5e8ec;border-radius:8px;padding:10px 12px}
+.tile h4{margin:0 0 8px;font-size:12.5px;color:#1f2328}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12px}
+.bar .tr{background:#eef1f5;border-radius:3px;height:12px;overflow:hidden}.bar .tr i{display:block;height:100%;background:#0e7c74;border-radius:3px}
+.cols{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:6px;border-bottom:1px solid #d0d7de}
+.cols div{flex:1;background:#4f6bed;border-radius:3px 3px 0 0;position:relative}
+.cols div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10.5px;color:#6b7480}
+.donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(#0e7c74 0 62%,#f0b54f 62% 84%,#d0d7de 84%);display:grid;place-items:center;margin:4px auto}
+.donut div{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.lg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:#57606a}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+/* catalog / lineage */
+.cat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.cat-grid{grid-template-columns:1fr}}
+.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:12.5px}
+.def dt{color:#6b7480;font-weight:600}.def dd{margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:4px}
+.tag.cert{background:#dafbe1;color:#1a7f37}.tag.phi{background:#ffebe9;color:#cf222e}.tag.gold{background:#fff8c5;color:#9a6700}
+/* release pipeline */
+.stages{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0}
+.stage{border:1px solid #d0d7de;border-radius:8px;padding:9px 12px;min-width:150px;background:#fff}
+.stage .n{font-weight:700}.stage .m{font-size:11.5px;color:#57606a}
+.stage.done{border-top:4px solid #1a7f37}.stage.wait{border-top:4px solid #9a6700}
+/* slack-like alert */
+.alert{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px 0;border-bottom:1px solid #eef0f3}
+.alert:last-child{border:0}
+.av{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.alert .nm{font-weight:800;margin-right:6px}.alert .tm{font-size:11.5px;color:#6b7480}
+.alert .box{border-left:4px solid #cf222e;background:#f8f8f8;border-radius:4px;padding:7px 10px;margin-top:4px}
+.alert .box.okb{border-left-color:#1a7f37}
+.bq{display:grid;grid-template-columns:180px minmax(0,1fr)}
+@media(max-width:760px){.bq{grid-template-columns:1fr}.bq .tree{display:none}}
+.bq .tree{background:#f8f9fa;border-right:1px solid #e5e8ec;padding:10px;font-size:12px;color:#3c4043}
+.bq .tree div{padding:2px 0}.bq .tree .on{color:#1a73e8;font-weight:700}
+.bqbtn{display:inline-block;background:#1a73e8;color:#fff;border-radius:4px;padding:3px 12px;font-weight:700;font-size:12px;margin:8px 0 0 14px}
+.recon .ok{color:#1a7f37;font-weight:700}.recon .bad{color:#cf222e;font-weight:700}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="hero">
+    <!-- To add a photo: put photo.jpg next to this file and replace "LG" with <img src="photo.jpg" alt="Lakshmi G"> -->
+    <div class="avatar" role="img" aria-label="Lakshmi G">LG</div>
+    <div>
+      <div class="kicker">Data Engineer · Portfolio</div>
+      <h1>Lakshmi G</h1>
+      <p class="role">I build reliable data pipelines, lakehouses and warehouses that teams can trust.</p>
+      <p class="lead">3+ years designing, building and supporting production data platforms across <b>healthcare</b>, <b>public sector</b> and <b>finance</b>, with Python, advanced SQL, Spark, Azure, AWS and GCP. From raw files and APIs to certified, business-ready data.</p>
+      <div class="contact">
+        <a href="mailto:glakshmi4278@gmail.com">✉️ glakshmi4278@gmail.com</a>
+        <a href="#" id="linkedin">in LinkedIn</a>
+        <a href="#skills">🧰 Skills</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>3+ years</b><span>production data engineering</span></div>
+    <div class="stat"><b>Azure · AWS · GCP</b><span>hands-on on all three clouds</span></div>
+    <div class="stat"><b>Bronze → Silver → Gold</b><span>Medallion lakehouse design</span></div>
+    <div class="stat"><b>HIPAA-aligned</b><span>governed healthcare data</span></div>
+    <div class="stat"><b>+15% sales margin</b><span>from SQL insights on 100K+ transactions</span></div>
+  </div>
+  <a class="cta" href="#projects"><b>Take the 2-minute tour</b><span>6 projects, each shown in the screen where it really runs</span>
+    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
+
+<nav id="projects" aria-label="Projects">
+  <div class="wrap">
+    <div class="navlabel">Projects</div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1"><span class="num">1</span>Healthcare Lakehouse</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="num">2</span>Certified Measures &amp; Lineage</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="num">3</span>Reliable Pipelines &amp; CI/CD</button>
+      <button role="tab" aria-selected="false" aria-controls="p4" id="t4"><span class="num">4</span>AWS Program Data Platform</button>
+      <button role="tab" aria-selected="false" aria-controls="p5" id="t5"><span class="num">5</span>Data Quality &amp; Reconciliation</button>
+      <button role="tab" aria-selected="false" aria-controls="p6" id="t6"><span class="num">6</span>Financial Analytics</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 1. HEALTHCARE LAKEHOUSE ================= -->
+<section class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="head"><h2>Healthcare Lakehouse on Azure</h2><span class="badge">In production</span></div>
+  <div class="where">LA County Department of Health Services · Data Engineer · Nov 2025 – present</div>
+  <p class="tagline">Moved enterprise healthcare workloads to a cloud lakehouse: raw X12 834/837 files come in, and clean, analytics-ready Gold tables come out for clinical analytics and quality reporting.</p>
+  <div class="grid">
+    <div class="card"><h3>The problem</h3><p>Healthcare data arrived as complex X12 834 (enrollment) and 837 (claims) files and other formats. Every recurring batch re-processed full datasets, and analysts had no single trusted layer to query.</p></div>
+    <div class="card"><h3>What I built</h3><ul><li>Reusable ingestion that turns X12 files into standard JSON in ADLS</li><li>Medallion layers: Bronze (raw), Silver (clean and conformed), Gold (business-ready)</li><li>Spark SQL transformations and feature engineering in Azure Synapse</li><li>Incremental loads: only new and changed records</li></ul></div>
+    <div class="card"><h3>Impact</h3><div class="big">Bronze → Gold</div><p>One governed path from raw files to curated datasets for clinical analytics and quality-improvement measures, with less data movement on every run.</p></div>
+  </div>
+
+  <div class="mocklabel">▶ Watch it run: the daily ingestion pipeline</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">web.azuresynapse.net › Integrate › pl_x12_healthcare_daily</div></div>
+    <div class="appbar az">Azure Synapse Analytics <span class="crumb">/ Integrate / pl_x12_healthcare_daily</span><span class="sp"></span><span class="pill">▶ Debug</span><span class="pill">⚡ Trigger: daily 02:00</span></div>
+    <div class="body">
+      <div class="canvas" aria-label="Pipeline: Get new X12 files, parse to JSON, Bronze, Silver data quality, Gold, refresh model">
+        <div class="act"><div class="k">Lookup</div><div class="n">Get new files</div><div class="s">✔ 214 new files</div></div><div class="arrow"></div>
+        <div class="act"><div class="k">Notebook · Python</div><div class="n">X12 834/837 → JSON</div><div class="s">✔ Succeeded · 6m 12s</div></div><div class="arrow"></div>
+        <div class="act br"><div class="k">Copy · ADLS Gen2</div><div class="n">🥉 Bronze (raw)</div><div class="s">✔ Landed</div></div><div class="arrow"></div>
+        <div class="act si"><div class="k">Spark SQL</div><div class="n">🥈 Silver + DQ checks</div><div class="s">✔ 12/12 rules passed</div></div><div class="arrow"></div>
+        <div class="act go"><div class="k">Spark SQL</div><div class="n">🥇 Gold star schema</div><div class="s run pulse">⟳ In progress…</div></div><div class="arrow"></div>
+        <div class="act ok"><div class="k">Stored proc</div><div class="n">Publish measures</div><div class="s" style="color:#57606a">◷ Queued</div></div>
+      </div>
+      <div class="tw"><table class="t">
+        <tr><th>Run</th><th>Trigger</th><th>Start</th><th>Duration</th><th>Files</th><th>Mode</th><th>Status</th></tr>
+        <tr><td>#1042</td><td>Schedule</td><td>Today 02:00</td><td>18m (running)</td><td>214</td><td>Incremental</td><td><span class="st run">In progress</span></td></tr>
+        <tr><td>#1041</td><td>Schedule</td><td>Yesterday 02:00</td><td>21m 40s</td><td>198</td><td>Incremental</td><td><span class="st ok">Succeeded</span></td></tr>
+        <tr><td>#1040</td><td>Schedule</td><td>2 days ago</td><td>19m 05s</td><td>203</td><td>Incremental</td><td><span class="st ok">Succeeded</span></td></tr>
+      </table></div>
+    </div>
+    <div class="sample">Illustrative recreation · sample values, no real patient data</div>
+  </div>
+
+  <div class="mocklabel">🔄 What the ingestion step does: X12 in, clean JSON out</div>
+  <div class="mock">
+    <div class="split">
+      <div><div class="lab">RAW X12 837 (CLAIM), SYNTHETIC</div><pre class="code">ISA*00*          *00*          *ZZ*SUBMITTER01...~
+GS*HC*SENDER*RECEIVER*20261201*1030*1*X*005010X222A1~
+ST*837*0001*005010X222A1~
+NM1*85*2*DEMO CLINIC*****XX*1234567893~
+NM1*IL*1*DOE*JANE****MI*MBR000123~
+CLM*CLM-9001*250.00***11:B:1*Y*A*Y*Y~
+DTP*472*D8*20261128~
+SV1*HC:99213*250.00*UN*1***1~
+SE*8*0001~</pre></div>
+      <div class="mid">→</div>
+      <div><div class="lab">STANDARD JSON IN ADLS (BRONZE)</div><pre class="code">{
+  <span class="n">"claim_id"</span>: <span class="s">"CLM-9001"</span>,
+  <span class="n">"member_id"</span>: <span class="s">"MBR000123"</span>,
+  <span class="n">"provider_npi"</span>: <span class="s">"1234567893"</span>,
+  <span class="n">"service_date"</span>: <span class="s">"2026-11-28"</span>,
+  <span class="n">"place_of_service"</span>: <span class="s">"11"</span>,
+  <span class="n">"lines"</span>: [{ <span class="n">"cpt"</span>: <span class="s">"99213"</span>, <span class="n">"amount"</span>: <span class="n">250.00</span> }],
+  <span class="n">"_source_file"</span>: <span class="s">"837_20261201_0001.x12"</span>,
+  <span class="n">"_ingested_at"</span>: <span class="s">"2026-12-01T02:04:11Z"</span>
+}</pre></div>
+    </div>
+  </div>
+  <p class="figcap">Semi-structured EDI becomes a flat, typed record with audit columns, ready for validation in Silver. All values here are made up.</p>
+
+  <div class="mocklabel">🏗️ Architecture</div>
+  <div class="fig">
+    <svg viewBox="0 0 1100 330" role="img" aria-label="Medallion architecture: sources to ADLS Bronze, Silver, Gold in Synapse, then star schema and analytics">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker></defs>
+      <g font-family="system-ui,sans-serif" font-size="13">
+        <text x="20" y="28" font-weight="700" fill="#6b7480" font-size="12">SOURCES</text>
+        <rect x="20" y="42" width="170" height="54" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="65" text-anchor="middle" font-weight="700" fill="#1b2552">X12 834 files</text><text x="105" y="83" text-anchor="middle" fill="#566070" font-size="11.5">enrollment</text>
+        <rect x="20" y="108" width="170" height="54" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="131" text-anchor="middle" font-weight="700" fill="#1b2552">X12 837 files</text><text x="105" y="149" text-anchor="middle" fill="#566070" font-size="11.5">claims</text>
+        <rect x="20" y="174" width="170" height="54" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="197" text-anchor="middle" font-weight="700" fill="#1b2552">Other formats</text><text x="105" y="215" text-anchor="middle" fill="#566070" font-size="11.5">CSV · JSON · DB extracts</text>
+        <rect x="235" y="60" width="150" height="150" rx="10" fill="#e6ecf8" stroke="#2b4ba0"/><text x="310" y="110" text-anchor="middle" font-weight="700" fill="#2b4ba0">Python ingestion</text><text x="310" y="130" text-anchor="middle" fill="#2b4ba0" font-size="11.5">parse X12 → JSON</text><text x="310" y="148" text-anchor="middle" fill="#2b4ba0" font-size="11.5">incremental: new +</text><text x="310" y="164" text-anchor="middle" fill="#2b4ba0" font-size="11.5">changed only</text>
+        <path d="M190 69L232 100M190 135L232 135M190 201L232 170" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+        <rect x="415" y="22" width="450" height="226" rx="12" fill="none" stroke="#0e7c74" stroke-dasharray="5 4"/><text x="430" y="42" font-weight="700" fill="#0e7c74" font-size="12">AZURE DATA LAKE (ADLS GEN2) + SYNAPSE SPARK</text>
+        <rect x="430" y="70" width="128" height="140" rx="10" fill="#f6e7dc" stroke="#a0522d"/><text x="494" y="102" text-anchor="middle" font-size="22">🥉</text><text x="494" y="128" text-anchor="middle" font-weight="700" fill="#7a3d1c">Bronze</text><text x="494" y="148" text-anchor="middle" fill="#7a3d1c" font-size="11.5">raw JSON,</text><text x="494" y="164" text-anchor="middle" fill="#7a3d1c" font-size="11.5">as received</text>
+        <rect x="583" y="70" width="128" height="140" rx="10" fill="#eef0f3" stroke="#8a95a5"/><text x="647" y="102" text-anchor="middle" font-size="22">🥈</text><text x="647" y="128" text-anchor="middle" font-weight="700" fill="#3d4654">Silver</text><text x="647" y="148" text-anchor="middle" fill="#3d4654" font-size="11.5">clean, typed,</text><text x="647" y="164" text-anchor="middle" fill="#3d4654" font-size="11.5">deduped, DQ</text>
+        <rect x="736" y="70" width="118" height="140" rx="10" fill="#fff6d6" stroke="#c79a00"/><text x="795" y="102" text-anchor="middle" font-size="22">🥇</text><text x="795" y="128" text-anchor="middle" font-weight="700" fill="#7a5c00">Gold</text><text x="795" y="148" text-anchor="middle" fill="#7a5c00" font-size="11.5">star schema,</text><text x="795" y="164" text-anchor="middle" fill="#7a5c00" font-size="11.5">measures</text>
+        <path d="M385 135L427 135M558 140L580 140M711 140L733 140" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+        <rect x="905" y="50" width="175" height="54" rx="8" fill="#e2f3f1" stroke="#0e7c74"/><text x="992" y="73" text-anchor="middle" font-weight="700" fill="#0e7c74">Clinical analytics</text><text x="992" y="91" text-anchor="middle" fill="#0e7c74" font-size="11.5">Power BI · SQL</text>
+        <rect x="905" y="116" width="175" height="54" rx="8" fill="#e2f3f1" stroke="#0e7c74"/><text x="992" y="139" text-anchor="middle" font-weight="700" fill="#0e7c74">Quality measures</text><text x="992" y="157" text-anchor="middle" fill="#0e7c74" font-size="11.5">certified metrics</text>
+        <rect x="905" y="182" width="175" height="54" rx="8" fill="#e2f3f1" stroke="#0e7c74"/><text x="992" y="205" text-anchor="middle" font-weight="700" fill="#0e7c74">ML / data science</text><text x="992" y="223" text-anchor="middle" fill="#0e7c74" font-size="11.5">feature tables</text>
+        <path d="M854 120L902 80M854 140L902 143M854 160L902 205" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+        <rect x="415" y="268" width="665" height="46" rx="8" fill="#fdeceb" stroke="#b3261e"/><text x="747" y="296" text-anchor="middle" fill="#b3261e" font-weight="700">🔒 HIPAA-aligned controls across every layer · Git + Azure DevOps CI/CD</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="mocklabel">⭐ The Gold layer: star schema for analytics</div>
+  <div class="fig">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="Star schema with fact table in the middle and patient, provider, facility, encounter and date dimensions">
+      <g font-family="system-ui,sans-serif" font-size="12.5">
+        <g stroke="#9aa5b4" stroke-width="2"><path d="M500 165L180 70M500 165L180 260M500 165L820 70M500 165L820 260M500 165L500 30"/></g>
+        <rect x="350" y="110" width="300" height="122" rx="10" fill="#fff6d6" stroke="#c79a00" stroke-width="2"/>
+        <text x="500" y="134" text-anchor="middle" font-weight="800" fill="#7a5c00" font-size="14">fact_quality_measure</text>
+        <g fill="#5c4a00"><text x="368" y="158">🔑 patient_key · provider_key</text><text x="368" y="177">🔑 facility_key · encounter_key · date_key</text><text x="368" y="196">numerator_flag · denominator_flag</text><text x="368" y="215">exclusion_flag · exception_flag</text></g>
+        <g>
+          <rect x="60" y="40" width="200" height="62" rx="8" fill="#e6ecf8" stroke="#2b4ba0"/><text x="160" y="64" text-anchor="middle" font-weight="800" fill="#2b4ba0">dim_patient</text><text x="160" y="84" text-anchor="middle" fill="#2b4ba0" font-size="11.5">age band · plan · region</text>
+          <rect x="60" y="230" width="200" height="62" rx="8" fill="#e6ecf8" stroke="#2b4ba0"/><text x="160" y="254" text-anchor="middle" font-weight="800" fill="#2b4ba0">dim_provider</text><text x="160" y="274" text-anchor="middle" fill="#2b4ba0" font-size="11.5">NPI · specialty</text>
+          <rect x="740" y="40" width="200" height="62" rx="8" fill="#e6ecf8" stroke="#2b4ba0"/><text x="840" y="64" text-anchor="middle" font-weight="800" fill="#2b4ba0">dim_facility</text><text x="840" y="84" text-anchor="middle" fill="#2b4ba0" font-size="11.5">site · type · county</text>
+          <rect x="740" y="230" width="200" height="62" rx="8" fill="#e6ecf8" stroke="#2b4ba0"/><text x="840" y="254" text-anchor="middle" font-weight="800" fill="#2b4ba0">dim_encounter</text><text x="840" y="274" text-anchor="middle" fill="#2b4ba0" font-size="11.5">visit type · setting</text>
+          <rect x="420" y="4" width="160" height="44" rx="8" fill="#e6ecf8" stroke="#2b4ba0"/><text x="500" y="31" text-anchor="middle" font-weight="800" fill="#2b4ba0">dim_date</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="figcap">Reusable dimensions mean every report joins the same way, so numbers match across teams.</p>
+  <div class="chips"><span>Azure Synapse Analytics</span><span>ADLS Gen2</span><span>Spark SQL</span><span>Python</span><span>X12 834/837</span><span>Medallion Architecture</span><span>Star schema</span><span>Incremental loads</span><span>HIPAA</span></div>
+  <div class="nextbar"><span class="prog">Project 1 of 6</span><button class="nextbtn" data-go="2">Next: Certified Measures &amp; Lineage →</button></div>
+</section>
+
+<!-- ================= 2. CERTIFIED MEASURES & LINEAGE ================= -->
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+  <div class="head"><h2>Certified Quality Measures &amp; End-to-End Lineage</h2><span class="badge">In production</span></div>
+  <div class="where">LA County Department of Health Services · Data Engineer</div>
+  <p class="tagline">When a clinician asks "where did this number come from?", the answer is one click away: every certified measure has a documented definition, an owner, and lineage back to the source data.</p>
+  <div class="grid">
+    <div class="card"><h3>The problem</h3><p>The same measure could be calculated in different ways by different reports. Without shared definitions and lineage, teams couldn't trust or explain the numbers.</p></div>
+    <div class="card"><h3>What I built</h3><ul><li>Certified measures with standard numerator, denominator, exclusion, exception and population rules</li><li>Source-to-target mappings, metadata and measure documentation</li><li>Lineage from Gold outputs → transformations → source data</li><li>A governed consumption layer of reusable dimensions</li></ul></div>
+    <div class="card"><h3>Impact</h3><div class="big">One definition</div><p>Consistent metric definitions across analytical outputs, validated with clinicians, analysts and governance teams.</p></div>
+  </div>
+  <div class="mocklabel">📘 The measure page in the data catalog</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">data-catalog › gold › measures › diabetes_a1c_control</div></div>
+    <div class="appbar cat">Data Catalog <span class="crumb">/ Gold / Measures / diabetes_a1c_control</span><span class="sp"></span><span class="pill">✔ Certified</span></div>
+    <div class="body">
+      <div style="font-size:17px;font-weight:800">Diabetes: HbA1c Control <span class="tag cert">CERTIFIED</span><span class="tag gold">GOLD</span><span class="tag phi">CONTAINS PHI · RESTRICTED</span></div>
+      <div style="color:#57606a;font-size:12.5px;margin:2px 0 12px">Owner: Quality Analytics · Steward: Data Engineering · Refreshed daily 02:30 · v3.2</div>
+      <div class="cat-grid">
+        <div class="tile"><h4>Business definition</h4>
+          <dl class="def">
+            <dt>Population</dt><dd>Patients 18–75 with a diabetes diagnosis in the period</dd>
+            <dt>Denominator</dt><dd>Eligible population with ≥1 qualifying encounter</dd>
+            <dt>Numerator</dt><dd>Most recent HbA1c result below the target threshold</dd>
+            <dt>Exclusions</dt><dd>Hospice, palliative care</dd>
+            <dt>Exceptions</dt><dd>Documented clinical reasons</dd>
+            <dt>Grain</dt><dd>patient × measurement period</dd>
+          </dl>
+        </div>
+        <div class="tile"><h4>Lineage (click-through from report to source)</h4>
+          <svg viewBox="0 0 420 200" width="100%" role="img" aria-label="Lineage from source files to Bronze, Silver, Gold measure and report">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker></defs>
+            <g font-family="Segoe UI,sans-serif" font-size="11">
+              <rect x="4" y="20" width="92" height="34" rx="6" fill="#eef1f6" stroke="#c9d1dc"/><text x="50" y="41" text-anchor="middle">837 claims</text>
+              <rect x="4" y="80" width="92" height="34" rx="6" fill="#eef1f6" stroke="#c9d1dc"/><text x="50" y="101" text-anchor="middle">lab results</text>
+              <rect x="4" y="140" width="92" height="34" rx="6" fill="#eef1f6" stroke="#c9d1dc"/><text x="50" y="161" text-anchor="middle">834 enrollment</text>
+              <rect x="118" y="80" width="80" height="34" rx="6" fill="#f6e7dc" stroke="#a0522d"/><text x="158" y="101" text-anchor="middle">Bronze</text>
+              <rect x="218" y="80" width="80" height="34" rx="6" fill="#eef0f3" stroke="#8a95a5"/><text x="258" y="101" text-anchor="middle">Silver</text>
+              <rect x="318" y="50" width="98" height="34" rx="6" fill="#fff6d6" stroke="#c79a00"/><text x="367" y="71" text-anchor="middle" font-weight="700">measure ✔</text>
+              <rect x="318" y="112" width="98" height="34" rx="6" fill="#e2f3f1" stroke="#0e7c74"/><text x="367" y="133" text-anchor="middle">QI dashboard</text>
+              <path d="M96 37L116 90M96 97L116 97M96 157L116 104M198 97L216 97M298 92L316 70M367 84L367 110" stroke="#8c959f" stroke-width="1.6" fill="none" marker-end="url(#a2)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="tw"><table class="t">
+        <tr><th>Target column</th><th>Source</th><th>Transformation</th><th>Rule</th></tr>
+        <tr><td>numerator_flag</td><td>silver.lab_results.hba1c_value</td><td>latest result in period</td><td>value &lt; target → 1</td></tr>
+        <tr><td>denominator_flag</td><td>silver.encounters, silver.diagnoses</td><td>age 18–75 + diabetes dx</td><td>≥1 qualifying visit</td></tr>
+        <tr><td>exclusion_flag</td><td>silver.diagnoses</td><td>hospice / palliative codes</td><td>any in period → 1</td></tr>
+      </table></div>
+    </div>
+    <div class="sample">Illustrative recreation · measure shown as a generic example</div>
+  </div>
+  <div class="chips"><span>Certified measures</span><span>Data lineage</span><span>Source-to-target mapping</span><span>Metadata management</span><span>Data dictionaries</span><span>Data governance</span><span>HIPAA</span></div>
+  <div class="nextbar"><button class="nextbtn ghost" data-go="1">← Back</button><span class="prog">Project 2 of 6</span><button class="nextbtn" data-go="3">Next: Reliable Pipelines &amp; CI/CD →</button></div>
+</section>
+
+<!-- ================= 3. RELIABLE PIPELINES & CI/CD ================= -->
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+  <div class="head"><h2>Reliable Pipelines: Incremental Loads, CI/CD &amp; Production Support</h2><span class="badge">In production</span></div>
+  <div class="where">LA County DHS · HCAI · Solware IT</div>
+  <p class="tagline">Pipelines that only process what changed, ship through a safe Dev → Test → Prod release, and get fixed before downstream users notice.</p>
+  <div class="grid">
+    <div class="card"><h3>Incremental loading</h3><p>A watermark tracks the last processed change. Each run picks up only new and changed records and merges them, instead of reloading everything.</p></div>
+    <div class="card"><h3>Safe releases</h3><p>Git-based source control, code reviews and Azure DevOps CI/CD with separate development, testing and production environments, plus deployment validation.</p></div>
+    <div class="card"><h3>Production support</h3><p>Monitoring, logging, failed-job investigation, source-to-target reconciliation and root-cause analysis, resolving issues before they reach consumers.</p></div>
+  </div>
+  <div class="mocklabel">🧠 The incremental pattern (watermark + MERGE)</div>
+  <pre class="code" style="border-radius:12px"><span class="c">-- 1. Read only rows changed since the last successful run</span>
+<span class="k">WITH</span> changed <span class="k">AS</span> (
+  <span class="k">SELECT</span> * <span class="k">FROM</span> silver.encounters
+  <span class="k">WHERE</span> updated_at &gt; (<span class="k">SELECT</span> last_watermark <span class="k">FROM</span> ops.watermarks <span class="k">WHERE</span> tbl = <span class="s">'encounters'</span>)
+)
+<span class="c">-- 2. Upsert into Gold: update what changed, insert what's new</span>
+<span class="k">MERGE INTO</span> gold.fact_encounter <span class="k">AS</span> t
+<span class="k">USING</span> changed <span class="k">AS</span> s <span class="k">ON</span> t.encounter_id = s.encounter_id
+<span class="k">WHEN MATCHED AND</span> s.row_hash &lt;&gt; t.row_hash <span class="k">THEN UPDATE SET</span> *
+<span class="k">WHEN NOT MATCHED THEN INSERT</span> *;
+<span class="c">-- 3. Move the watermark forward only after success</span>
+<span class="k">UPDATE</span> ops.watermarks <span class="k">SET</span> last_watermark = <span class="f">current_timestamp</span>() <span class="k">WHERE</span> tbl = <span class="s">'encounters'</span>;</pre>
+  <p class="figcap">Simplified illustration of the pattern, not production code.</p>
+
+  <div class="mocklabel">🚀 Release pipeline: Dev → Test → Prod</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">dev.azure.com › data-platform › Pipelines › Releases › Release-87</div></div>
+    <div class="appbar ado">Azure DevOps <span class="crumb">/ data-platform / Releases / Release-87</span><span class="sp"></span><span class="pill">PR #412 merged · 2 approvals</span></div>
+    <div class="body">
+      <div class="stages">
+        <div class="stage done"><div class="n">🔨 Build &amp; tests</div><div class="m">SQL lint · unit tests ✔</div></div><div class="arrow"></div>
+        <div class="stage done"><div class="n">🧪 Dev</div><div class="m">Deployed ✔ · smoke run ✔</div></div><div class="arrow"></div>
+        <div class="stage done"><div class="n">🔍 Test</div><div class="m">Row counts reconciled ✔</div></div><div class="arrow"></div>
+        <div class="stage wait"><div class="n">🏥 Prod</div><div class="m pulse">Waiting for approval…</div></div>
+      </div>
+      <div class="tw"><table class="t">
+        <tr><th>Check</th><th>Dev</th><th>Test</th><th>Prod</th></tr>
+        <tr><td>Notebook + SQL scripts deployed</td><td><span class="st ok">Passed</span></td><td><span class="st ok">Passed</span></td><td><span class="st q">Pending</span></td></tr>
+        <tr><td>Source vs target row counts</td><td><span class="st ok">Match</span></td><td><span class="st ok">Match</span></td><td><span class="st q">Pending</span></td></tr>
+        <tr><td>Data-quality rules (12)</td><td><span class="st ok">12/12</span></td><td><span class="st ok">12/12</span></td><td><span class="st q">Pending</span></td></tr>
+      </table></div>
+    </div>
+    <div class="sample">Illustrative recreation · sample values</div>
+  </div>
+
+  <div class="mocklabel">🚨 A failed job: from alert to fix</div>
+  <div class="mock">
+    <div class="appbar" style="background:#3f0e40">#data-pipeline-alerts</div>
+    <div class="body">
+      <div class="alert"><div class="av" style="background:#cf222e">⚠</div><div><span class="nm">Pipeline Monitor</span><span class="tm">2:19 AM</span>
+        <div class="box"><b>❌ pl_x12_healthcare_daily failed</b> at <code>Silver + DQ checks</code><br>Rule <code>member_id_not_null</code>: 37 rows failed (threshold 0). Gold load blocked, so no bad data reached reports.</div></div></div>
+      <div class="alert"><div class="av" style="background:#0e7c74">LG</div><div><span class="nm">Lakshmi G</span><span class="tm">8:05 AM</span>
+        <div>Root cause: a new source file layout moved the member ID segment. Updated the parser mapping, added a test for the new layout, re-ran for the affected files only. 🔍</div></div></div>
+      <div class="alert"><div class="av" style="background:#cf222e">⚠</div><div><span class="nm">Pipeline Monitor</span><span class="tm">9:12 AM</span>
+        <div class="box okb"><b>✅ Re-run succeeded.</b> 37 rows recovered · source and target counts match · Gold refreshed before business hours.</div></div></div>
+    </div>
+    <div class="sample">Illustrative scenario showing how a failure is handled · not a real incident</div>
+  </div>
+  <div class="chips"><span>Incremental / CDC patterns</span><span>Git</span><span>Azure DevOps CI/CD</span><span>Code review</span><span>Monitoring &amp; logging</span><span>Root-cause analysis</span><span>Reconciliation</span></div>
+  <div class="nextbar"><button class="nextbtn ghost" data-go="2">← Back</button><span class="prog">Project 3 of 6</span><button class="nextbtn" data-go="4">Next: AWS Program Data Platform →</button></div>
+</section>
+
+<!-- ================= 4. AWS PROGRAM DATA PLATFORM ================= -->
+<section class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+  <div class="head"><h2>Healthcare Workforce Data Platform on AWS</h2><span class="badge">Delivered</span></div>
+  <div class="where">State of California, HCAI · Research Data Analyst II · Dec 2024 – Oct 2025</div>
+  <p class="tagline">Brought application, award and provider data for statewide healthcare workforce programs (SLRP, CMSP, Song-Brown, Wellness Coach) into one warehouse, and built the SLRP dashboard leadership uses.</p>
+  <div class="grid">
+    <div class="card"><h3>The problem</h3><p>Program data lived in Dynamics 365 CRM, Salesforce, REST APIs and operational systems. Reporting meant stitching extracts together by hand.</p></div>
+    <div class="card"><h3>What I built</h3><ul><li>Python + SQL extraction from CRM, Salesforce and APIs into S3</li><li>AWS Glue ETL: clean, standardize, join, deduplicate</li><li>Dimensional models in Amazon Redshift</li><li>Scheduled Glue workflows with dependencies, validation and monitoring</li></ul></div>
+    <div class="card"><h3>Impact</h3><div class="big">1 warehouse</div><p>Consistent provider, program, geography and date dimensions behind Power BI and Tableau reporting, and the SLRP dashboard for recurring program and leadership reporting.</p></div>
+  </div>
+  <div class="mocklabel">⚙️ The scheduled AWS Glue workflow</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">console.aws.amazon.com › glue › workflows › wf_workforce_programs_nightly</div></div>
+    <div class="appbar aws">AWS Glue <span class="crumb">/ Workflows / wf_workforce_programs_nightly</span><span class="sp"></span><span class="pill">Last run: Completed</span></div>
+    <div class="body">
+      <div class="canvas">
+        <div class="act" style="border-left-color:#ff9900"><div class="k">Trigger</div><div class="n">⏰ Nightly 01:00</div><div class="s">✔ Fired</div></div><div class="arrow"></div>
+        <div class="act" style="border-left-color:#ff9900"><div class="k">Job · Python</div><div class="n">Extract CRM / SF / API</div><div class="s">✔ → s3://raw/</div></div><div class="arrow"></div>
+        <div class="act" style="border-left-color:#ff9900"><div class="k">Job · Glue ETL</div><div class="n">Clean · join · dedup</div><div class="s">✔ → s3://curated/</div></div><div class="arrow"></div>
+        <div class="act" style="border-left-color:#ff9900"><div class="k">Job · Validation</div><div class="n">Counts + rules</div><div class="s">✔ 9/9 checks</div></div><div class="arrow"></div>
+        <div class="act ok"><div class="k">Job · Load</div><div class="n">Amazon Redshift</div><div class="s">✔ Facts + dims</div></div>
+      </div>
+      <div class="tw"><table class="t">
+        <tr><th>Job</th><th>Source</th><th>Records</th><th>Duration</th><th>Status</th></tr>
+        <tr><td>extract_dynamics_applications</td><td>Dynamics 365 CRM</td><td>4,812</td><td>3m 10s</td><td><span class="st ok">Succeeded</span></td></tr>
+        <tr><td>extract_salesforce_awards</td><td>Salesforce</td><td>1,206</td><td>1m 44s</td><td><span class="st ok">Succeeded</span></td></tr>
+        <tr><td>etl_standardize_providers</td><td>s3://raw/providers/</td><td>9,530</td><td>5m 02s</td><td><span class="st ok">Succeeded</span></td></tr>
+        <tr><td>load_redshift_program_mart</td><td>s3://curated/</td><td>15,548</td><td>2m 37s</td><td><span class="st ok">Succeeded</span></td></tr>
+      </table></div>
+    </div>
+    <div class="sample">Illustrative recreation · sample values</div>
+  </div>
+
+  <div class="mocklabel">📊 The SLRP program dashboard</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">app.powerbi.com › SLRP Program Dashboard</div></div>
+    <div class="appbar bi">SLRP · State Loan Repayment Program <span class="crumb">· Program participation &amp; coverage</span><span class="sp"></span><span class="pill">Refreshed 6:00 AM</span></div>
+    <div class="body">
+      <div class="kpis">
+        <div class="kpi"><div class="l">Applications</div><div class="v">1,248</div><div class="d">▲ 12% vs last cycle</div></div>
+        <div class="kpi"><div class="l">Awards made</div><div class="v">386</div><div class="d">▲ 8%</div></div>
+        <div class="kpi"><div class="l">Funding awarded</div><div class="v">$18.4M</div><div class="d">▲ 5%</div></div>
+        <div class="kpi"><div class="l">Providers placed</div><div class="v">352</div><div class="d">in shortage areas</div></div>
+      </div>
+      <div class="dash">
+        <div class="tile"><h4>Awards by region</h4>
+          <div class="bars">
+            <div class="bar"><span>Central Valley</span><div class="tr"><i style="width:88%"></i></div><b>102</b></div>
+            <div class="bar"><span>Southern CA</span><div class="tr"><i style="width:74%"></i></div><b>86</b></div>
+            <div class="bar"><span>Northern CA</span><div class="tr"><i style="width:58%"></i></div><b>67</b></div>
+            <div class="bar"><span>Inland Empire</span><div class="tr"><i style="width:47%"></i></div><b>54</b></div>
+            <div class="bar"><span>Bay Area</span><div class="tr"><i style="width:39%"></i></div><b>45</b></div>
+            <div class="bar"><span>Sierra / rural</span><div class="tr"><i style="width:28%"></i></div><b>32</b></div>
+          </div>
+        </div>
+        <div class="tile"><h4>Placements in underserved areas</h4>
+          <div class="donut"><div>84%</div></div>
+          <div class="lg"><span><i style="background:#0e7c74"></i>Shortage area</span><span><i style="background:#f0b54f"></i>Partial</span><span><i style="background:#d0d7de"></i>Other</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sample">Illustrative recreation · sample numbers, not real program results</div>
+  </div>
+
+  <div class="mocklabel">🏗️ Architecture</div>
+  <div class="fig">
+    <svg viewBox="0 0 1100 250" role="img" aria-label="Sources to S3 raw, Glue ETL, S3 curated, Redshift, Power BI and Tableau">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker></defs>
+      <g font-family="system-ui,sans-serif" font-size="13">
+        <rect x="20" y="20" width="170" height="44" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="47" text-anchor="middle" font-weight="700" fill="#1b2552">Dynamics 365 CRM</text>
+        <rect x="20" y="76" width="170" height="44" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="103" text-anchor="middle" font-weight="700" fill="#1b2552">Salesforce</text>
+        <rect x="20" y="132" width="170" height="44" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="159" text-anchor="middle" font-weight="700" fill="#1b2552">REST APIs</text>
+        <rect x="20" y="188" width="170" height="44" rx="8" fill="#eef1f6" stroke="#c9d1dc"/><text x="105" y="215" text-anchor="middle" font-weight="700" fill="#1b2552">Operational systems</text>
+        <rect x="240" y="80" width="140" height="90" rx="10" fill="#fff1dc" stroke="#ff9900"/><text x="310" y="118" text-anchor="middle" font-weight="700" fill="#8a4b00">Amazon S3</text><text x="310" y="138" text-anchor="middle" fill="#8a4b00" font-size="11.5">raw landing / staging</text>
+        <rect x="420" y="80" width="150" height="90" rx="10" fill="#fff1dc" stroke="#ff9900"/><text x="495" y="112" text-anchor="middle" font-weight="700" fill="#8a4b00">AWS Glue ETL</text><text x="495" y="132" text-anchor="middle" fill="#8a4b00" font-size="11.5">clean · join · dedup</text><text x="495" y="150" text-anchor="middle" fill="#8a4b00" font-size="11.5">validate · schedule</text>
+        <rect x="610" y="80" width="150" height="90" rx="10" fill="#e6ecf8" stroke="#2b4ba0"/><text x="685" y="112" text-anchor="middle" font-weight="700" fill="#2b4ba0">Amazon Redshift</text><text x="685" y="132" text-anchor="middle" fill="#2b4ba0" font-size="11.5">facts + provider, program,</text><text x="685" y="150" text-anchor="middle" fill="#2b4ba0" font-size="11.5">geography, date dims</text>
+        <rect x="810" y="50" width="160" height="50" rx="8" fill="#e2f3f1" stroke="#0e7c74"/><text x="890" y="80" text-anchor="middle" font-weight="700" fill="#0e7c74">Power BI</text>
+        <rect x="810" y="150" width="160" height="50" rx="8" fill="#e2f3f1" stroke="#0e7c74"/><text x="890" y="180" text-anchor="middle" font-weight="700" fill="#0e7c74">Tableau</text>
+        <path d="M190 42L238 100M190 98L238 115M190 154L238 135M190 210L238 150M380 125L418 125M570 125L608 125M760 115L808 78M760 135L808 172" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#a3)"/>
+        <text x="990" y="128" fill="#566070" font-size="12">SLRP dashboard,</text><text x="990" y="146" fill="#566070" font-size="12">leadership reports</text>
+      </g>
+    </svg>
+  </div>
+  <div class="chips"><span>Python</span><span>SQL</span><span>Amazon S3</span><span>AWS Glue</span><span>Amazon Redshift</span><span>Dynamics 365</span><span>Salesforce</span><span>REST APIs</span><span>Power BI</span><span>Tableau</span></div>
+  <div class="nextbar"><button class="nextbtn ghost" data-go="3">← Back</button><span class="prog">Project 4 of 6</span><button class="nextbtn" data-go="5">Next: Data Quality &amp; Reconciliation →</button></div>
+</section>
+
+<!-- ================= 5. DATA QUALITY & RECONCILIATION ================= -->
+<section class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
+  <div class="head"><h2>Wellness Coach: Data Consolidation, Quality &amp; Reconciliation</h2><span class="badge">Delivered</span></div>
+  <div class="where">State of California, HCAI · Research Data Analyst II</div>
+  <p class="tagline">Merged program data from many files and systems into one master dataset, and proved it was right before release with source-to-target reconciliation and UAT.</p>
+  <div class="grid">
+    <div class="card"><h3>The problem</h3><p>Multiple source files and systems meant duplicate people, inconsistent values, missing fields and reports that didn't agree.</p></div>
+    <div class="card"><h3>What I did</h3><ul><li>SQL deduplication and business-rule validation</li><li>Source-to-target reconciliation of counts, joins and calculated fields</li><li>UAT with program teams before every release</li><li>Data dictionaries, mappings, metric definitions and SOPs</li></ul></div>
+    <div class="card"><h3>Impact</h3><div class="big">Trusted master data</div><p>Discrepancies investigated and resolved before reports were released, with documentation for audits and handoff.</p></div>
+  </div>
+  <div class="mocklabel">🧹 Deduplication: from five messy records to one person</div>
+  <div class="mock">
+    <div class="body">
+      <div class="tw"><table class="t" style="margin-top:0">
+        <tr><th>Source</th><th>Name</th><th>Email</th><th>County</th><th>Cohort</th><th>Result</th></tr>
+        <tr><td>intake_form.xlsx</td><td>Maria Lopez</td><td>m.lopez@example.org</td><td>Fresno</td><td>2025-A</td><td><span class="st ok">Kept (golden)</span></td></tr>
+        <tr><td>crm_export.csv</td><td>MARIA LOPEZ</td><td>M.Lopez@Example.org</td><td>fresno</td><td>2025-A</td><td><span class="st q">Merged</span></td></tr>
+        <tr><td>training_roster.csv</td><td>Maria  Lopez</td><td>m.lopez@example.org</td><td>(missing)</td><td>2025-A</td><td><span class="st q">Merged · county filled</span></td></tr>
+        <tr><td>survey.csv</td><td>M. Lopez</td><td>m.lopez@example.org</td><td>Fresno</td><td>2025-A</td><td><span class="st q">Merged</span></td></tr>
+        <tr><td>legacy.csv</td><td>Maria Lopez</td><td>(missing)</td><td>Fresno</td><td>2024-B</td><td><span class="st bad">Flagged for review</span></td></tr>
+      </table></div>
+    </div>
+    <div class="sample">Synthetic example · fictional person</div>
+  </div>
+  <pre class="code" style="border-radius:12px;margin-top:10px"><span class="c">-- Keep one golden record per person: normalize keys, rank by completeness and recency</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> (
+  <span class="k">SELECT</span> *, <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (
+           <span class="k">PARTITION BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)), cohort
+           <span class="k">ORDER BY</span> completeness_score <span class="k">DESC</span>, updated_at <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> staging.wellness_coach_all_sources
+) <span class="k">WHERE</span> rn = <span class="n">1</span>;</pre>
+
+  <div class="mocklabel">✅ Reconciliation report before release</div>
+  <div class="mock">
+    <div class="appbar" style="background:#1e7b4c">Source-to-Target Reconciliation <span class="crumb">· Wellness Coach master · UAT</span><span class="sp"></span><span class="pill">7 / 8 passed → 1 investigated</span></div>
+    <div class="body recon">
+      <div class="tw"><table class="t" style="margin-top:0">
+        <tr><th>Check</th><th>Source</th><th>Target (Redshift)</th><th>Diff</th><th>Result</th></tr>
+        <tr><td>Total participants</td><td>3,214</td><td>3,214</td><td>0</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Unique after dedup</td><td>2,871</td><td>2,871</td><td>0</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Completed training</td><td>1,940</td><td>1,940</td><td>0</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Placements by county (58)</td><td>58 rows</td><td>58 rows</td><td>0</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Required fields not null</td><td>n/a</td><td>100%</td><td>n/a</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Stipend total (calculated)</td><td>$412,300</td><td>$409,800</td><td>$2,500</td><td class="bad">✖ Investigate</td></tr>
+        <tr><td>Join: participant → site</td><td>2,871</td><td>2,871</td><td>0</td><td class="ok">✔ Pass</td></tr>
+        <tr><td>Cohort dates in range</td><td>n/a</td><td>100%</td><td>n/a</td><td class="ok">✔ Pass</td></tr>
+      </table></div>
+      <div style="margin-top:10px;font-size:12.5px;background:#fff8c5;border-left:4px solid #9a6700;padding:8px 10px;border-radius:4px"><b>Finding:</b> 5 duplicate stipend rows in one source file. Confirmed with the program team, fixed the rule and re-ran. Totals now match. ✔</div>
+    </div>
+    <div class="sample">Illustrative recreation · sample values</div>
+  </div>
+  <div class="chips"><span>SQL deduplication</span><span>Business-rule validation</span><span>Source-to-target reconciliation</span><span>UAT</span><span>Data dictionaries</span><span>SOPs</span></div>
+  <div class="nextbar"><button class="nextbtn ghost" data-go="4">← Back</button><span class="prog">Project 5 of 6</span><button class="nextbtn" data-go="6">Next: Financial Analytics →</button></div>
+</section>
+
+<!-- ================= 6. FINANCIAL ANALYTICS ================= -->
+<section class="panel" id="p6" role="tabpanel" aria-labelledby="t6">
+  <div class="head"><h2>Financial &amp; Operational Analytics on BigQuery and Redshift</h2><span class="badge">Delivered</span></div>
+  <div class="where">Solware IT, India · Data Engineer · May 2020 – Jul 2022</div>
+  <p class="tagline">Built ETL pipelines for financial and operational data, and used SQL on 100K+ transactions to find insights that increased sales margin by 15%.</p>
+  <div class="grid">
+    <div class="card"><h3>What I built</h3><ul><li>Python and SQL ETL for structured and unstructured data</li><li>S3 staging that separates raw data from transformed layers</li><li>Dimensional models in Amazon Redshift and Google BigQuery</li><li>Salesforce and Tableau dashboards on curated models</li></ul></div>
+    <div class="card"><h3>Impact</h3><div class="big">+15% sales margin</div><p>Complex BigQuery SQL across 100K+ financial transactions, which also improved forecasting accuracy for business planning.</p></div>
+    <div class="card"><h3>Who I worked with</h3><p>Sales, finance and service teams: turning their questions into reusable pipelines and models for performance tracking and compliance reporting.</p></div>
+  </div>
+  <div class="mocklabel">🔎 The analysis in the BigQuery console</div>
+  <div class="mock">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">console.cloud.google.com › bigquery › sales_analytics</div></div>
+    <div class="appbar gcp">BigQuery <span class="crumb">/ Untitled query: margin_by_product_region</span><span class="sp"></span><span class="pill">This query will process 1.2 GB</span></div>
+    <div class="bq">
+      <div class="tree"><div>📁 sales_analytics</div><div>&nbsp;&nbsp;▦ fact_transactions</div><div>&nbsp;&nbsp;▦ dim_product</div><div>&nbsp;&nbsp;▦ dim_region</div><div>&nbsp;&nbsp;▦ dim_date</div><div class="on">&nbsp;&nbsp;🔍 margin query</div></div>
+      <div>
+        <pre class="code" style="border-radius:0"><span class="k">SELECT</span> p.category, r.region,
+       <span class="f">COUNT</span>(*)                                     <span class="k">AS</span> orders,
+       <span class="f">SUM</span>(f.revenue)                               <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SAFE_DIVIDE</span>(<span class="f">SUM</span>(f.revenue - f.cost), <span class="f">SUM</span>(f.revenue)) * <span class="n">100</span>, <span class="n">1</span>) <span class="k">AS</span> margin_pct,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(f.discount_pct), <span class="n">1</span>)                 <span class="k">AS</span> avg_discount
+<span class="k">FROM</span> sales_analytics.fact_transactions f
+<span class="k">JOIN</span> sales_analytics.dim_product p <span class="k">USING</span> (product_key)
+<span class="k">JOIN</span> sales_analytics.dim_region  r <span class="k">USING</span> (region_key)
+<span class="k">GROUP BY</span> <span class="n">1</span>, <span class="n">2</span>
+<span class="k">ORDER BY</span> margin_pct <span class="k">ASC</span>;</pre>
+        <span class="bqbtn">▶ Run</span>
+        <div class="body" style="padding-top:6px"><div style="font-size:12px;color:#57606a">Query results · 1.8 s elapsed · 104,382 rows scanned</div>
+        <div class="tw"><table class="t">
+          <tr><th>category</th><th>region</th><th>orders</th><th>revenue</th><th>margin_pct</th><th>avg_discount</th></tr>
+          <tr style="background:#fff5f5"><td>Accessories</td><td>South</td><td>8,214</td><td>$412,880</td><td><b style="color:#cf222e">6.2</b></td><td><b style="color:#cf222e">18.4</b></td></tr>
+          <tr><td>Hardware</td><td>West</td><td>12,903</td><td>$1,904,220</td><td>14.8</td><td>7.1</td></tr>
+          <tr><td>Services</td><td>North</td><td>5,116</td><td>$988,410</td><td>27.5</td><td>3.2</td></tr>
+        </table></div>
+        <div style="margin-top:8px;font-size:12.5px;background:#e6f4ea;border-left:4px solid #1a7f37;padding:8px 10px;border-radius:4px">💡 <b>Insight:</b> queries like this show which product and region combinations lose margin, so the business knows where to act.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sample">Illustrative recreation · sample values, not company data</div>
+  </div>
+  <div class="mocklabel">📈 KPI dashboard on the curated model</div>
+  <div class="mock">
+    <div class="appbar bi">Sales &amp; Operations KPIs <span class="crumb">· Tableau</span></div>
+    <div class="body">
+      <div class="kpis">
+        <div class="kpi"><div class="l">Sales margin</div><div class="v">+15%</div><div class="d">driven by SQL insights</div></div>
+        <div class="kpi"><div class="l">Transactions analyzed</div><div class="v">100K+</div><div class="d">multi-source</div></div>
+        <div class="kpi"><div class="l">Forecast accuracy</div><div class="v">Improved</div><div class="d">for planning</div></div>
+      </div>
+      <div class="tile" style="margin-top:12px"><h4>Monthly margin trend (sample)</h4>
+        <div class="cols" style="margin-bottom:20px"><div style="height:42%"><span>Jan</span></div><div style="height:45%"><span>Feb</span></div><div style="height:44%"><span>Mar</span></div><div style="height:50%"><span>Apr</span></div><div style="height:56%"><span>May</span></div><div style="height:61%"><span>Jun</span></div><div style="height:66%;background:#0e7c74"><span>Jul</span></div><div style="height:70%;background:#0e7c74"><span>Aug</span></div></div>
+      </div>
+    </div>
+    <div class="sample">Illustrative recreation · sample trend</div>
+  </div>
+  <div class="chips"><span>Google BigQuery</span><span>Amazon Redshift</span><span>Amazon S3</span><span>Python</span><span>Advanced SQL</span><span>Dimensional modeling</span><span>Tableau</span><span>Salesforce</span></div>
+  <div class="nextbar"><button class="nextbtn ghost" data-go="5">← Back</button><span class="prog">Project 6 of 6 · you've seen it all 🎉</span><a class="nextbtn" href="#skills" style="text-decoration:none">See skills &amp; certifications ↓</a></div>
+</section>
+
+<!-- ================= HOW I WORK ================= -->
+<section class="block" aria-labelledby="hw">
+  <h2 id="hw">How I work</h2>
+  <div class="grid">
+    <div class="card"><h3>🎯 Start from the question</h3><p>I sit with clinicians, analysts, program managers and governance teams to turn their questions into clear requirements and metric definitions.</p></div>
+    <div class="card"><h3>🧱 Build in layers</h3><p>Raw → clean → business-ready. Each layer has one job, so problems are easy to find and fix.</p></div>
+    <div class="card"><h3>✅ Prove it's right</h3><p>Validation rules, reconciliation and UAT before release. I don't ship numbers I can't trace.</p></div>
+    <div class="card"><h3>📝 Leave it documented</h3><p>Data dictionaries, source-to-target mappings, lineage and SOPs, so the next person can run it.</p></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="block" id="skills" aria-labelledby="sk">
+  <h2 id="sk">Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Languages</h3><div class="chips"><span>Python</span><span>Advanced SQL</span><span>Spark SQL</span><span>Oracle PL/SQL</span><span>R</span><span>Scala</span><span>VBA</span></div></div>
+    <div class="card"><h3>Cloud</h3><div class="chips"><span>AWS: S3, Glue, EMR, Lambda, Athena, EC2, IAM, Redshift</span><span>Azure: Synapse, ADLS Gen2, Data Factory, DevOps</span><span>GCP: BigQuery, Pub/Sub, Dataflow</span></div></div>
+    <div class="card"><h3>Big data &amp; streaming</h3><div class="chips"><span>Apache Spark</span><span>Kafka</span><span>Pub/Sub</span><span>Databricks</span><span>Delta Lake</span><span>Hadoop</span><span>Hive</span><span>Airflow</span><span>Microsoft Fabric</span></div></div>
+    <div class="card"><h3>Warehousing &amp; modeling</h3><div class="chips"><span>Azure Synapse</span><span>Snowflake</span><span>Redshift</span><span>BigQuery</span><span>Teradata</span><span>Star schema</span><span>Fact &amp; dimension tables</span><span>Medallion</span></div></div>
+    <div class="card"><h3>Data quality &amp; governance</h3><div class="chips"><span>Validation</span><span>Reconciliation</span><span>Certified measures</span><span>Lineage</span><span>Metadata</span><span>Monitoring</span><span>HIPAA</span></div></div>
+    <div class="card"><h3>Databases</h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span></div></div>
+    <div class="card"><h3>BI &amp; analytics</h3><div class="chips"><span>Power BI</span><span>Tableau</span><span>Looker</span><span>Cognos</span><span>SSRS</span><span>QlikView</span><span>Google Analytics</span></div></div>
+    <div class="card"><h3>DevOps &amp; tools</h3><div class="chips"><span>Git</span><span>Azure DevOps</span><span>CI/CD</span><span>Docker</span><span>Jenkins</span><span>Informatica</span><span>Alteryx</span><span>Jupyter</span><span>Agile / Scrum</span></div></div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ce">
+  <h2 id="ce">Certifications &amp; education</h2>
+  <div class="grid">
+    <div class="card"><h3>Certifications</h3><ul>
+      <li>AWS Certified Solutions Architect – Associate</li>
+      <li>AWS Certified Cloud Practitioner</li>
+      <li>Databricks Lakehouse Fundamentals (accreditation)</li>
+      <li>Microsoft: Data Analytics and Data Visualization</li>
+      <li>SAS: Enterprise Guide, Querying, Reporting and Analytics</li></ul></div>
+    <div class="card"><h3>Education</h3><ul>
+      <li><b>M.S. Computer Science</b>, California State University, Northridge · GPA 3.89</li>
+      <li><b>B.E. Computer Science and Engineering</b>, Anna University, India</li></ul></div>
+    <div class="card"><h3>Let's talk</h3><p>Open to Data Engineer roles.</p><div class="contact"><a href="mailto:glakshmi4278@gmail.com">✉️ Email me</a><a href="#" class="li2">in LinkedIn</a></div></div>
+  </div>
+</section>
+</main>
+<footer class="wrap">© Lakshmi G · Screens on this page are illustrative recreations with sample or synthetic data; no real patient, program or company data is shown.</footer>
+
+<script>
+{
+  // Set her LinkedIn URL here:
+  const LINKEDIN = "";
+  document.querySelectorAll("#linkedin,.li2").forEach(a => { if (LINKEDIN) { a.href = LINKEDIN; a.target = "_blank"; a.rel = "noopener"; } else a.style.display = "none"; });
+
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const show = (n, scroll) => {
+    tabs.forEach((t, i) => {
+      const on = i + 1 === n;
+      if (t.getAttribute('aria-selected') === 'true' && !on) t.classList.add('seen');
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('p' + (i + 1)).classList.toggle('on', on);
+    });
+    if (scroll) document.getElementById('projects').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    try { history.replaceState(null, '', '#project-' + n); } catch (e) {}
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i + 1));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = (i + d + tabs.length) % tabs.length; show(n + 1); tabs[n].focus(); }
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(+b.dataset.go, true)));
+  const m = location.hash.match(/project-(\d)/);
+  if (m) show(+m[1]);
+}
+</script>
+</body>
+</html>
