@@ -255,6 +255,27 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 .callout span{font-size:13px;color:#dbeafe}
 .callout i{font-style:normal;font-size:24px}
 @media(max-width:700px){.callout{width:42vw}.callout span{display:none}}
+
+.pkt{position:absolute;left:0;top:0;z-index:5;font:800 12px Inter,sans-serif;color:#7c2d12;background:#fde68a;border:2px solid #f59e0b;border-radius:999px;padding:5px 10px;box-shadow:0 0 18px rgba(245,158,11,.8);opacity:0;pointer-events:none;white-space:nowrap}
+.happy{position:absolute;right:clamp(12px,4vw,60px);top:31%;width:min(400px,88vw);z-index:6;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.happy.on{opacity:1;transform:none}
+.hcard{background:#fff;border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.25);overflow:hidden;font:14px/1.45 -apple-system,"Segoe UI",Inter,sans-serif;color:#1d1c1d}
+.hcard .hh{background:#4a154b;color:#fff;font-weight:800;padding:8px 12px;font-size:13px}
+.hcard .hm{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;padding:10px 12px 4px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.hcard .hm.on{opacity:1;transform:none}
+.hcard .av{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;overflow:hidden}
+.hcard .nm{font-weight:800}.hcard .ap{font-size:10px;background:#e8e8e8;color:#616061;padding:1px 4px;border-radius:3px;font-weight:700;margin:0 4px}
+.hcard .gb{display:inline-block;margin-top:6px;border-radius:6px;padding:3px 10px;font-weight:700;font-size:12.5px;background:#007a5a;color:#fff}
+.hcard .rx{display:flex;gap:6px;padding:4px 12px 12px 57px}
+.hcard .rx span{border:1px solid #1d9bd1;background:#e8f5fa;border-radius:999px;padding:1px 8px;font-size:13px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.hcard .rx span.on{transform:scale(1)}
+.hguy{display:flex;align-items:center;gap:12px;margin-top:14px;justify-content:flex-end}
+.hguy .face{width:96px;height:96px;border-radius:50%;background:#fde7d6;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:grid;place-items:center}
+.happy.on .hguy .face{animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12px) rotate(4deg)}}
+.hguy .say{background:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+canvas.conf{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+@media(max-width:700px){.happy{top:30%}.hguy .face{width:70px;height:70px}}
 /* ---------- bot playground ---------- */
 .slk{display:grid;grid-template-columns:220px minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(40,20,60,.45);background:#fff;height:min(640px,82vh);font:14.5px/1.45 -apple-system,"Segoe UI",Inter,sans-serif;color:#1d1c1d}
 @media(max-width:760px){.slk{grid-template-columns:1fr}.slk .sb{display:none}}
@@ -499,6 +520,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
         <div class="toast" id="t4"><i style="background:#7c3aed">🧑‍💻</i><div><b>Devin</b><span>Working on issue #318…</span></div></div>
         <div class="toast" id="t5"><i style="background:#f59e0b">📡</i><div><b>Kafka → Slack</b><span>pr.created · PR #242 ready for review</span></div></div>
       </div>
+      <div class="pkt" id="pk1">📨 pr.created</div><div class="pkt" id="pk2">📨 pr.created</div><div class="pkt" id="pk3">📨 pr.created</div>
+      <div class="happy" id="happy" aria-hidden="true">
+        <div class="hcard"><div class="hh"># sasha-alerts</div>
+          <div class="hm" id="hm1"><div class="av" style="background:#0e7c74">🛡️</div><div><span class="nm">SASHA bot</span><span class="ap">APP</span><div>✅ <b>PR #242 is open</b> · fix for the payments crash · checks passing</div><span class="gb">Review PR #242</span></div></div>
+          <div class="hm" id="hm2"><div class="av" id="hav"></div><div><span class="nm">Engineer</span><div>Wait… I only asked a few minutes ago 😮 Reviewing now!</div></div></div>
+          <div class="rx" id="hrx"><span>🎉 3</span><span>🚀 2</span><span>👏 4</span><span>🙌 1</span></div>
+        </div>
+        <div class="hguy"><div class="say" id="hsay">Best. Teammate. Ever. 🙌</div><div class="face" id="hface"></div></div>
+      </div>
+      <canvas class="conf" id="conf" aria-hidden="true"></canvas>
       <div class="callout" id="co1" style="left:6%;top:46%"><i>👀</i><b>Human in the loop</b><span>Every AI change is reviewed and merged by a person.</span></div>
       <div class="callout" id="co2" style="right:6%;top:46%;text-align:right"><i>🛡️</i><b>Governed</b><span>Model risk, AI review board, architecture and security approvals.</span></div>
       <div class="callout" id="co3" style="left:6%;top:72%"><i>📡</i><b>Live status</b><span>Kafka events update Slack and the UI; Postgres keeps the audit trail.</span></div>
@@ -1119,7 +1150,7 @@ const LCAP = [
   ['Step 3 · Think', 'LangGraph decides', 'SASHA’s LangGraph workflow plans, reads the crash and the code, and decides if it can be fixed safely.'],
   ['Step 4 · Plan', 'An issue is created', 'The issue orchestrator turns the request into a tracked GitHub issue with everything the coding agent needs.'],
   ['Step 5 · Build', 'Devin writes the fix', 'The coding agent works the issue: the red crash goes in, and a green pull request comes out.'],
-  ['Step 6 · Broadcast', 'Kafka tells everyone', 'A pr.created event flows through Kafka: Slack and the UI update live, and Postgres keeps the audit trail.'],
+  ['Step 6 · Broadcast', 'Kafka brings the good news', 'A pr.created event flies back through Kafka to Slack. The engineer who asked gets the PR link, without chasing anyone.'],
   ['Step 7 · Review & ship', 'A human merges', 'SASHA and Copilot review, checks pass, a person approves, and one-touch delivery ships it to production.'],
 ];
 let lsc = -1;
@@ -1144,13 +1175,38 @@ function drawOcean(t, q){
   c.restore();
 }
 // truck path: stop at the API gate, LangGraph and the orchestrator, then the port
+
+/* Kafka → Slack: packets fly back, the engineer is happy */
+const happyFace = face.replace('width="46" height="46"', 'width="92" height="92"').replace('<path d="M130 178q10 8 20 0" stroke="#9c3d3d" stroke-width="2.6" fill="none" stroke-linecap="round"/>', '<path d="M126 174q14 18 28 0z" fill="#7a2b2b"/><g fill="none" stroke="#1f2937" stroke-width="2.4"><rect x="114" y="143" width="24" height="20" rx="6"/><rect x="142" y="143" width="24" height="20" rx="6"/><path d="M138 151h4"/></g>');
+$('hface').innerHTML = happyFace; $('hav').innerHTML = happyFace.replace('width="92" height="92"', 'width="36" height="36"'); $('hav').style.background = '#fde7d6';
+const conf = $('conf'); let confP = [], confRaf = null, confShot = false;
+function confetti(){ fit(conf); const r = $('happy').getBoundingClientRect(), sr = $('lstage').getBoundingClientRect(); const ox = r.left - sr.left + r.width*.6, oy = r.top - sr.top + 40;
+  for (let i = 0; i < 140; i++) confP.push({x:ox, y:oy, vx:(Math.random() - .5)*12, vy:-Math.random()*11 - 3, r:4 + Math.random()*5, c:['#f43f5e','#f59e0b','#22c55e','#3b82f6','#a855f7','#14b8a6'][i % 6], s:Math.random()*6, life:90 + Math.random()*50});
+  if (!confRaf) confLoop(); }
+function confLoop(){ const [c, w, h] = fit(conf); c.clearRect(0, 0, w, h); confP = confP.filter(p => p.life-- > 0);
+  for (const p of confP){ p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.s += .2; c.save(); c.translate(p.x, p.y); c.rotate(p.s); c.fillStyle = p.c; c.globalAlpha = Math.min(1, p.life/30); c.fillRect(-p.r/2, -p.r/4, p.r, p.r/2); c.restore(); }
+  confRaf = confP.length ? requestAnimationFrame(confLoop) : null; }
+function kafkaReturn(q){
+  const sr = $('lstage').getBoundingClientRect(), m = W.getScreenCTM();
+  const src = m ? new DOMPoint(KX, 400).matrixTransform(m) : {x:0, y:0};
+  const hr = $('happy').getBoundingClientRect(), dst = {x: hr.left + 30, y: hr.top + 60};
+  ['pk1','pk2','pk3'].forEach((id, i) => { const k = seg(q, .8 + i*.012, .835 + i*.012), e_ = $(id);
+    if (k <= 0 || k >= 1){ e_.style.opacity = 0; return; }
+    const sx_ = src.x - sr.left, sy_ = src.y - sr.top, dx_ = dst.x - sr.left, dy_ = dst.y - sr.top, cx_ = (sx_ + dx_)/2, cy_ = Math.min(sy_, dy_) - 160;
+    const x = (1-k)*(1-k)*sx_ + 2*(1-k)*k*cx_ + k*k*dx_, y = (1-k)*(1-k)*sy_ + 2*(1-k)*k*cy_ + k*k*dy_;
+    e_.style.opacity = 1; e_.style.transform = `translate(${x - 50}px, ${y - 14}px) scale(${1 + Math.sin(k*Math.PI)*.25})`; });
+  const on = q > .832 && q < .875; $('happy').classList.toggle('on', on);
+  $('hm1').classList.toggle('on', q > .838); $('hm2').classList.toggle('on', q > .848);
+  $('hrx').querySelectorAll('span').forEach((s_, i) => s_.classList.toggle('on', q > .852 + i*.003));
+  if (q > .856 && q < .875 && !confShot){ confShot = true; if (!RM) confetti(); } if (q < .85) confShot = false;
+}
 const TK = [[.2,800],[.26,1020],[.3,1020],[.35,1960],[.41,1960],[.46,2580],[.53,2580],[.6,2960]];
 function truckX(q){ if (q <= TK[0][0]) return TK[0][1]; for (let i = 1; i < TK.length; i++) if (q <= TK[i][0]) return lerp(TK[i-1][1], TK[i][1], ease(seg(q, TK[i-1][0], TK[i][0]))); return TK[TK.length-1][1]; }
 const CSTATE = [[0,'#dc2626','PAYMENTS CRASH'],[.29,'#ea580c','FX-1042'],[.53,'#2563eb','ISSUE #318'],[.69,'#16a34a','PR #242 · FIX ✓']];
 function logiFrame(t){
   const r = LOGI.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
   const q = clamp(-r.top/(r.height - innerHeight), 0, 1);
-  const a = ease(seg(q, 0, .08)), b = seg(q, .08, .2), d = seg(q, .6, .76), e = ease(seg(q, .76, .86)), o = seg(q, .86, .91);
+  const a = ease(seg(q, 0, .08)), b = seg(q, .08, .2), d = seg(q, .6, .76), e = ease(seg(q, .76, .86)), o = seg(q, .875, .915);
   const sx = lerp(-700, 160, a) + ease(b)*120;
   $('lst').setAttribute('transform', `translate(${sx} 0)`);
   const tx = truckX(q), shipX = 3400 + e*1400;
@@ -1177,21 +1233,22 @@ function logiFrame(t){
   const showC = q >= .6 && q <= .76; CB1.style.display = CB2.style.display = showC ? '' : 'none';
   if (showC){ CB1.setAttribute('x1', trolX + 15); CB1.setAttribute('y1', 280); CB1.setAttribute('x2', x + 40); CB1.setAttribute('y2', y); CB2.setAttribute('x1', trolX + 55); CB2.setAttribute('y1', 280); CB2.setAttribute('x2', x + 180); CB2.setAttribute('y2', y); }
   SPARK.setAttribute('opacity', q > .66 && q < .7 ? 1 : 0); SPARK.setAttribute('transform', `translate(${x + 110} ${y + 50}) rotate(${(t/5) % 360})`);
-  const kOn = q > .8 && q < .9; rings.forEach((c, i) => { const k = ((t/1200) + i/3) % 1; c.setAttribute('r', 20 + k*160); c.setAttribute('opacity', kOn ? (1 - k) : 0); });
-  KB.setAttribute('opacity', q > .82 ? 1 : 0);
+  kafkaReturn(q);
+  const kOn = q > .78 && q < .86; rings.forEach((c, i) => { const k = ((t/1200) + i/3) % 1; c.setAttribute('r', 20 + k*160); c.setAttribute('opacity', kOn ? (1 - k) : 0); });
+  KB.setAttribute('opacity', 0);
   // camera
   const camX = q > .78 ? lerp(x + 110 - 800, KX - 700, ease(seg(q, .78, .82))) : x + 110 - 800;
   W.setAttribute('transform', `translate(${-clamp(camX, -900, 6000)} 0)`);
   dash.setAttribute('transform', `translate(${(RM ? 0 : -(t*.2) % 80)} 0)`);
   const oc = $('ocean'); oc.style.opacity = o; oc.style.visibility = o > 0 ? 'visible' : 'hidden';
   if (o > 0) drawOcean(t, q);
-  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .91 + i*.02));
-  const step = q < .2 ? 0 : q < .3 ? 1 : q < .43 ? 2 : q < .6 ? 3 : q < .77 ? 4 : q < .87 ? 5 : 6; setLCap(step, o > .5);
+  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .92 + i*.018));
+  const step = q < .2 ? 0 : q < .3 ? 1 : q < .43 ? 2 : q < .6 ? 3 : q < .77 ? 4 : q < .88 ? 5 : 6; setLCap(step, o > .5);
   const ST_ = ['ASKED IN SLACK','ACCEPTED · 202','ANALYZING','ISSUE #318','CODING','PR #242 OPEN','MERGED ✓'], SC_ = ['#4a154b','#0e7c74','#4338ca','#ea580c','#7c3aed','#f59e0b','#16a34a'];
   $('lsv').textContent = ST_[step]; $('lsv').style.color = o > .5 ? '#bbf7d0' : SC_[step]; $('lspeed').style.color = o > .5 ? '#dbeafe' : '';
   $('lsl').textContent = 'FIX REQUEST FX-1042'; $('lsu').textContent = step < 6 ? 'live status via Kafka' : 'reviewed & merged by a human';
-  const narrow = innerWidth < 700, TS = [.27, .37, .48, .64, .8];
-  TS.forEach((ts, i) => { const id = 't' + (i + 1), on = q > ts && o < .5, last = !TS.some((u, j) => j > i && q > u); $(id).classList.toggle('on', on && (!narrow || last)); $(id).style.display = narrow && !(on && last) ? 'none' : ''; });
+  const narrow = innerWidth < 700, TS = [.27, .37, .48, .64, .79];
+  TS.forEach((ts, i) => { const id = 't' + (i + 1), on = q > ts && o < .5 && q < .83, last = !TS.some((u, j) => j > i && q > u); $(id).classList.toggle('on', on && (!narrow || last)); $(id).style.display = narrow && !(on && last) ? 'none' : ''; });
 }
 (function loop2(t){ logiFrame(t); requestAnimationFrame(loop2); })(0);
 
