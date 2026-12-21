@@ -227,6 +227,12 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 .railnav .now{font-weight:800;white-space:nowrap}
 @media(max-width:700px){.hangs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;min-height:400px}.hang{scroll-snap-align:center}.lspeed{display:none}}
 .railnav .explore{width:auto;border-radius:999px;padding:0 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+
+.rv{overflow:hidden;margin-top:-7px;padding:0 0 6px;cursor:ew-resize}
+.rv .hangs{justify-content:flex-start;width:max-content;margin:0;padding:0 14vw 0 6vw;transition:none;will-change:transform}
+.rv .hang{animation:none;width:250px;transition:opacity .4s,filter .4s;will-change:transform}
+.rv .hang.center{width:250px}.rv .hang .tag{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.rv .hang.center .tag{transform:scale(1.07)}
+@media(max-width:700px){.rv{overflow-x:auto;cursor:auto;scroll-snap-type:x mandatory}.rv .hangs{padding:0 20vw}.rv .hang{width:210px;scroll-snap-align:center}}
 /* ---------- data logistics ---------- */
 #logi{height:900vh;position:relative}
 .lstage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f4f1ec}
@@ -430,9 +436,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   </div>
 
   <section class="railsec" id="rail-sec" aria-label="My projects on the rail">
-    <div class="sec-h"><div><div class="kick">The collection</div><h2>My AI systems, on the rail</h2></div><p>Six systems I designed and built. Slide the rail, then step inside one.</p></div>
+    <div class="sec-h"><div><div class="kick">The collection</div><h2>My AI systems, on the rail</h2></div><p>Move your mouse along the rail: the cards slide and swing. Tap one to step inside.</p></div>
     <div class="rod"></div>
-    <div class="hangs" id="hangs"></div>
+    <div class="rv" id="rv"><div class="hangs" id="hangs"></div></div>
     <div class="railnav"><button id="rPrev" aria-label="Previous project">‹</button><span class="now" id="rNow">01 / 06</span><button id="rNext" aria-label="Next project">›</button><button class="explore" id="rGo">Explore this floor →</button></div>
   </section>
   <!-- ================= JOURNEY ================= -->
@@ -977,16 +983,44 @@ let rc = 0;
 const BULLETS = {elf:['Dashboards in ~15 s','Lives in Slack','In production'], sasha:['5 checks in 1 review','Auto fix PRs','Human merges'], crash:['1 click to a fix','Tracked by ID','LLM analysis'], orch:['Creator ≠ reviewer','Devin + Copilot','Audit in Postgres'], nl:['Talk to change code','2 journeys live','No tickets'], cicd:['Build → scan → deploy','Blue/green + rollback','Human gate']};
 $('hangs').innerHTML = P.map((q, i) => `<button class="hang" data-i="${i}" aria-label="${q.org}, ${q.role}"><span class="hook"></span><span class="thread"></span>
   <span class="tag" style="background:linear-gradient(160deg,${q.c1},${q.c2})"><div class="yr">${q.year}</div><div class="co">${q.org}</div><div class="ro">${q.role}</div><ul>${BULLETS[q.id].map(b => `<li>${b}</li>`).join('')}</ul></span><span class="shadow"></span></button>`).join('');
-const hangs = [...$('hangs').children];
+const hangs = [...$('hangs').children], RV = $('rv'), HG = $('hangs'), RS = $('rail-sec');
+const sw = hangs.map(() => ({a:0, v:0}));
+let rTarget = 0, rCur = 0, rPrevX = 0, mouseIn = false, lastPX = null;
+const narrowRail = () => innerWidth <= 700;
+const maxShift = () => Math.max(0, HG.scrollWidth - RV.clientWidth);
+function centerOf(i){ return hangs[i].offsetLeft + hangs[i].offsetWidth/2; }
 function railTo(i){
   rc = (i + P.length) % P.length;
-  hangs.forEach((h, k) => h.classList.toggle('center', k === rc));
-  $('rNow').textContent = `0${rc+1} / 0${P.length}`;
+  if (narrowRail()) RV.scrollTo({left: centerOf(rc) - RV.clientWidth/2, behavior:'smooth'});
+  else rTarget = -clamp(centerOf(rc) - RV.clientWidth/2, 0, maxShift());
 }
-hangs.forEach((h, k) => h.addEventListener('click', () => k === rc ? pickFloor(rc, true, true) : railTo(k)));
+RS.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const r = RV.getBoundingClientRect(); mouseIn = true;
+  if (!narrowRail()) rTarget = -clamp((e.clientX - r.left)/r.width, 0, 1)*maxShift();
+  // a flick of the mouse near a card pushes it, like brushing past hanging clothes
+  const dx = lastPX === null ? 0 : e.clientX - lastPX; lastPX = e.clientX;
+  hangs.forEach((h, i) => { const hr = h.getBoundingClientRect(); const d = Math.abs(e.clientX - (hr.left + hr.width/2)); if (d < 220 && e.clientY > hr.top - 60 && e.clientY < hr.bottom + 40) sw[i].v += dx*.09*(1 - d/220); });
+}, {passive:true});
+RS.addEventListener('pointerleave', () => { mouseIn = false; lastPX = null; });
+let lastScroll = 0;
+function railFrame(t){
+  if (!narrowRail()){ rCur += (rTarget - rCur)*.07; HG.style.transform = `translateX(${rCur}px)`; }
+  const pos = narrowRail() ? RV.scrollLeft : -rCur, motion = pos - rPrevX; rPrevX = pos;
+  const mid = pos + RV.clientWidth/2; let best = 0, bd = 1e9;
+  hangs.forEach((h, i) => { const s_ = sw[i];
+    s_.v += motion*.06;                                  // rail moves → cards lag behind and swing
+    if (!RM) s_.v += Math.sin(t/900 + i*1.7)*.004;       // gentle idle breeze
+    s_.v = (s_.v - s_.a*.03)*.93; s_.a = clamp(s_.a + s_.v, -22, 22);
+    h.style.transform = `rotate(${RM ? 0 : s_.a.toFixed(2)}deg)`;
+    const d = Math.abs(centerOf(i) - mid); if (d < bd){ bd = d; best = i; } });
+  if (best !== rc || !hangs[best].classList.contains('center')){ rc = best; hangs.forEach((h, k) => h.classList.toggle('center', k === rc)); $('rNow').textContent = `0${rc+1} / 0${P.length}`; }
+  requestAnimationFrame(railFrame);
+}
+hangs.forEach((h, k) => h.addEventListener('click', () => pickFloor(k, true, true)));
 $('rPrev').addEventListener('click', () => railTo(rc - 1)); $('rNext').addEventListener('click', () => railTo(rc + 1));
 $('rGo').addEventListener('click', () => pickFloor(rc, true, true));
-railTo(0); addEventListener('resize', () => railTo(rc));
+requestAnimationFrame(railFrame);
 
 /* ---------- data logistics (side view → ocean) ---------- */
 const LS = $('lside');
