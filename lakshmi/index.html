@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshmi Narayana Reddy · AI Engineer</title>
+<meta name="description" content="Lakshmi Narayana Reddy, Lead AI Engineer: agentic AI that reviews, fixes and ships code, with humans in charge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a living portfolio. A character talks to you, a calendar rewinds her career,
+   pull-cords switch on the lights, and her work rises out of smoke as a city of data towers. */
+:root{--bg:#f5efe6;--paper:#fffdf8;--ink:#1d1a24;--muted:#6b6472;--line:#e4dccf;--rose:#c2416b;--rose-soft:#f8e1e8;
+--teal:#0f766e;--teal-soft:#dff3ef;--gold:#e3a23b;--night:#14122b;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+/* ---------- nav ---------- */
+.nav{display:flex;align-items:center;gap:22px;padding:18px 0;font-size:13.5px;color:var(--muted)}
+.nav .logo{font:800 18px var(--serif);color:var(--ink);text-decoration:none;margin-right:auto}
+.nav .logo span{color:var(--rose)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.nav .time{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.nav .hide-sm{display:none}}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:min(86vh,760px);padding-bottom:20px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--teal);background:var(--teal-soft);padding:5px 12px;border-radius:999px}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(15,118,110,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+h1{font:800 clamp(44px,6.4vw,82px)/1 var(--serif);margin:18px 0 6px;letter-spacing:-1.5px}
+h1 .soft{color:#a9a1ad}
+.iam{font:700 clamp(30px,4vw,48px)/1 var(--serif);color:#a9a1ad;margin:0 0 14px}
+/* flip calendar */
+.cal{position:relative;display:inline-block;margin:8px 0 4px;perspective:900px;cursor:pointer;user-select:none}
+.cal .rings{position:absolute;left:18px;right:18px;top:-11px;display:flex;justify-content:space-between;z-index:4}
+.cal .rings i{width:9px;height:22px;border:3px solid #8b8494;border-radius:6px;background:var(--bg)}
+.cal .stack{position:relative}
+.cal .stack:before,.cal .stack:after{content:"";position:absolute;left:6px;right:-6px;top:6px;bottom:-6px;background:#fbf8f2;border:1px solid var(--line);border-radius:14px;z-index:0}
+.cal .stack:after{left:12px;right:-12px;top:12px;bottom:-12px;background:#f4efe6;z-index:-1}
+.cal .page{position:relative;z-index:2;min-width:min(520px,86vw);background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 28px 16px;box-shadow:0 14px 30px rgba(40,30,60,.12);transform-origin:50% 0;transition:transform .32s ease-in}
+.cal .page.down{transform:rotateX(-92deg)}
+.cal .page.up{transform:rotateX(92deg);transition:none}
+.cal .role{font:800 clamp(28px,3.6vw,44px)/1.1 var(--sans);letter-spacing:-.8px}
+.cal .org{margin-top:6px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cal .org b{color:var(--rose)}
+.cal .pg{position:absolute;right:14px;bottom:10px;font-size:11px;color:#b4acb8;font-variant-numeric:tabular-nums}
+.calhint{font-size:13px;color:var(--muted);margin:16px 0 0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.btn.dark{background:var(--ink);color:#fff}.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-1px)}
+/* scene */
+.scene{position:relative;overflow-x:clip;height:min(600px,70vh);min-height:470px}
+.scene svg.person{position:absolute;inset:auto 0 0 0;width:100%;height:92%}
+.bubble{position:absolute;left:2%;top:4%;max-width:270px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15px;font-weight:600;box-shadow:0 10px 24px rgba(40,30,60,.1);z-index:3;min-height:48px}
+.bubble .caret{display:inline-block;width:2px;height:16px;background:var(--rose);vertical-align:-3px;margin-left:2px;animation:blinkc 1s steps(2) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.voice{position:absolute;left:2%;top:calc(4% + 78px);z-index:3;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--muted)}
+.voice[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+/* lamp + cord */
+.lamp{position:absolute;right:16%;top:-18px;width:80px;z-index:2;pointer-events:none}
+.lamp .wire{width:2px;height:70px;background:#5b5563;margin:0 auto}
+.lamp .shade{width:80px;height:40px;background:#2b2735;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);border-radius:4px}
+.lamp .bulb{width:22px;height:22px;border-radius:50%;background:#e7e1d6;margin:-6px auto 0;transition:.3s}
+.lamp .glow{position:absolute;left:50%;top:90px;width:520px;height:520px;transform:translateX(-50%);background:radial-gradient(circle at 50% 10%,rgba(255,206,110,.55),rgba(255,206,110,0) 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.lit .lamp .bulb{background:#ffd56b;box-shadow:0 0 24px 10px rgba(255,200,90,.65)}
+.lit .lamp .glow{opacity:1}
+.cord{position:absolute;top:0;z-index:5;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;touch-action:none}
+.cord .str{width:2px;background:#6b6472;height:var(--len,140px);transition:height .55s cubic-bezier(.3,1.9,.45,1)}
+.cord .knob{width:22px;height:30px;border-radius:11px 11px 13px 13px;background:linear-gradient(#f2c14e,#d4892a);box-shadow:0 3px 8px rgba(0,0,0,.25);position:relative}
+.cord .knob:after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#b8741f}
+.cord .tag{margin-top:6px;font-size:11.5px;font-weight:800;color:var(--rose);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.cord.dragging .str{transition:none}
+.cord:hover .knob{filter:brightness(1.08)}
+.hero .cord{right:calc(16% - 26px)}
+/* svg character animation */
+.armWave{transform-origin:104px 228px;transform:rotate(-168deg);transition:transform .5s}
+.waving .armWave{animation:wave 1.6s ease-in-out}
+@keyframes wave{0%{transform:rotate(-168deg)}18%{transform:rotate(-4deg)}30%{transform:rotate(14deg)}42%{transform:rotate(-8deg)}54%{transform:rotate(14deg)}66%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}100%{transform:rotate(-168deg)}}
+.armPoint{transform-origin:176px 226px;animation:explain 3.2s ease-in-out infinite}
+@keyframes explain{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}60%{transform:rotate(3deg)}}
+.head{transform-origin:140px 190px;transition:transform .25s ease-out}
+.lids ellipse{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.mOpen{display:none;transform-box:fill-box;transform-origin:50% 50%}
+.talking .mClosed{display:none}.talking .mOpen{display:inline;animation:talk .18s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.pupils{transition:transform .12s ease-out}
+.person .screenDot{filter:drop-shadow(0 0 3px #5eead4)}
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 0}
+.band div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.band b{display:block;font:800 28px/1 var(--serif);color:var(--ink)}
+.band span{font-size:12.5px;color:var(--muted)}
+/* ---------- city ---------- */
+section{scroll-margin-top:10px}
+.sec-h{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:70px 0 18px}
+.sec-h h2{font:800 clamp(30px,4vw,48px)/1.05 var(--serif);margin:0;letter-spacing:-1px}
+.sec-h p{margin:0;color:var(--muted);max-width:56ch}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.city{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#14122b 0%,#2a1f4d 55%,#5b3a6e 100%);height:440px;isolation:isolate}
+.city .stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 20%,#fff9,transparent),radial-gradient(1.2px 1.2px at 30% 12%,#fff8,transparent),radial-gradient(1.6px 1.6px at 55% 25%,#fffa,transparent),radial-gradient(1.2px 1.2px at 72% 9%,#fff8,transparent),radial-gradient(1.4px 1.4px at 88% 22%,#fff9,transparent),radial-gradient(1px 1px at 44% 6%,#fff7,transparent),radial-gradient(1.2px 1.2px at 6% 38%,#fff6,transparent);opacity:.9}
+.city .moon{position:absolute;right:7%;top:9%;width:54px;height:54px;border-radius:50%;background:#fde9c8;box-shadow:0 0 40px 10px rgba(253,233,200,.25)}
+.city .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:#0d0b1e}
+.skyline{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,4vw,54px);padding:0 4%}
+.tower{position:relative;width:clamp(84px,13vw,150px);border:0;padding:0;background:none;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.9,.25,1.12),filter .3s}
+.revealed .tower{transform:translateY(0)}
+.revealed .tower:nth-child(2){transition-delay:.15s}.revealed .tower:nth-child(3){transition-delay:.3s}.revealed .tower:nth-child(4){transition-delay:.45s}
+.tower .body{height:var(--h);border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--c1),var(--c2));position:relative;overflow:hidden;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.tower .win{position:absolute;inset:16px 12px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px 8px;align-content:start}
+.tower .win i{height:10px;border-radius:2px;background:rgba(255,236,170,.15);transition:background .4s}
+.tower .win i.on{background:#ffe7a3;box-shadow:0 0 8px rgba(255,220,130,.7)}
+.tower .ant{position:absolute;left:50%;top:-26px;width:3px;height:26px;margin-left:-1.5px;background:#cfc7dd}
+.tower .ant:after{content:"";position:absolute;left:-4px;top:-6px;width:11px;height:11px;border-radius:50%;background:#ff5d73;animation:beacon 1.6s infinite}
+@keyframes beacon{50%{opacity:.25}}
+.tower .plaque{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,8,25,.65);color:#fff;border-radius:6px;padding:4px 6px;font-size:11.5px;line-height:1.25;text-align:center}
+.tower .plaque b{display:block;font-size:12.5px}
+.tower[aria-pressed=true] .body{outline:3px solid #ffd56b;outline-offset:3px}
+.tower[aria-pressed=true]{filter:drop-shadow(0 0 18px rgba(255,213,107,.45))}
+.tower:hover .body{filter:brightness(1.12)}
+.city-hint{position:absolute;left:0;right:0;top:18px;text-align:center;color:#e9e3f5;font-weight:700;font-size:14px;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.city .cord{right:5%;top:0}
+.city .cord .str{background:#cfc7dd}
+.city .cord .tag{color:#fff;background:var(--rose);border-color:var(--rose)}
+@media(max-width:700px){.city{height:400px}.tower .plaque{font-size:10px}.city .cord{display:none}}
+/* project detail */
+.detail{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);opacity:0;transform:translateY(-30px);transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.detail.in{opacity:1;transform:none}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.dhead h3{font:800 clamp(24px,3vw,34px)/1.1 var(--serif);margin:0}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rose-soft);color:var(--rose)}
+.chip.t{background:var(--teal-soft);color:var(--teal)}
+.dwhen{color:var(--muted);font-size:14px;margin:4px 0 0}
+.say{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px}
+.say .av{flex:none;width:46px;height:46px;border-radius:50%;background:#f3d9c9;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.say .txt{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:600;font-size:15px}
+.diagram{margin:16px 0 6px;background:#16142c;border-radius:16px;padding:10px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto}
+.dcap{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.wins{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.wins li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 40px;position:relative;font-size:15px}
+.wins li:before{content:"✦";position:absolute;left:14px;top:9px;color:var(--rose)}
+.dstats{display:grid;gap:10px}
+.dstats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dstats b{display:block;font:800 30px/1 var(--serif);color:var(--rose)}
+.dstats span{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12.5px;background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* ---------- journey (scroll-driven flight) ---------- */
+#journey{height:720vh;position:relative;margin-top:50px}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#0b0a1f}
+.layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;will-change:opacity,transform}
+.plane-wrap{display:grid;place-items:center;pointer-events:none}
+#plane{width:min(560px,80vw);overflow:visible;filter:drop-shadow(0 18px 30px rgba(60,20,40,.35))}
+#cityL svg,#towerL svg{width:100%;height:100%;display:block}
+.twin{animation:twk 3s infinite}.twin:nth-child(3n){animation-delay:1s}.twin:nth-child(4n){animation-delay:2s}
+@keyframes twk{50%{opacity:.35}}
+.picker{position:absolute;left:clamp(16px,5vw,70px);top:50%;transform:translateY(-50%);width:min(300px,42vw);color:#fff;z-index:2}
+.picker .pk{font:800 clamp(26px,3.4vw,42px)/1.05 var(--serif)}
+.picker .pks{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:6px 0 16px}
+.floorbtn{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:9px 12px;margin:0 0 8px;transition:background .25s,transform .25s}
+.floorbtn b{display:block;font-size:14.5px}.floorbtn span{font-size:12px;opacity:.75}
+.floorbtn.on{background:rgba(255,213,107,.22);border-color:#ffd56b;transform:translateX(6px)}
+@media(max-width:700px){#towerSvg .fllab{display:none}.picker{top:64px;bottom:auto;transform:none;width:auto;right:16px}.picker .pk{font-size:24px}.picker .pks,.floorbtn span{display:none}.floorbtn{display:inline-block;width:auto;margin-right:6px;padding:6px 10px}.floorbtn b{font-size:12px}}
+.room{background:linear-gradient(180deg,#f3e3cf 0%,#ead2b6 74%,#c69a6c 74%,#b8895b 100%)}
+.rfloor{position:absolute;left:0;right:0;bottom:0;height:26%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 120px,transparent 120px 240px)}
+.rwin{position:absolute;right:4%;top:9%;width:22%;height:34%;border:10px solid #fff7ec;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 2px #d8c3a5}
+.rwin svg{width:100%;height:100%;display:block}
+.screen{position:absolute;left:30%;right:28%;top:12%;bottom:31%;background:#16142c;border:10px solid #23202f;border-radius:14px;box-shadow:0 20px 50px rgba(60,30,20,.35);display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;gap:6px;padding:8px 12px;color:#cfc7dd;font-size:12.5px;font-weight:700;border-bottom:1px solid #2c2850}
+.sbar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.sbar i:nth-child(2){background:#febc2e}.sbar i:nth-child(3){background:#28c840}.sbar span{margin-left:8px}
+#sdiag{flex:1;display:grid;place-items:center;padding:8px}
+#sdiag svg{width:100%;height:auto;max-height:100%}
+.rchar{position:absolute;left:5%;bottom:6%;height:72%;aspect-ratio:260/540}
+.rchar svg{width:100%;height:100%;overflow:visible}
+.rbubble{position:absolute;left:6%;top:7%;width:min(330px,24%);background:#fff;border-radius:18px 18px 18px 4px;padding:12px 15px;font-weight:600;font-size:14.5px;box-shadow:0 10px 24px rgba(60,30,20,.15);z-index:2}
+.rtabs{position:absolute;left:30%;right:28%;top:3%;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:2}
+.rtabs button{border:1px solid #d8c3a5;background:#fff7ec;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:#5b4636}
+.rtabs button[aria-selected=true]{background:#2a2536;color:#fff;border-color:#2a2536}
+.rstats{position:absolute;left:30%;right:28%;bottom:9%;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;z-index:2}
+.rstats div{background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 6px 14px rgba(60,30,20,.12);text-align:center;min-width:110px}
+.rstats b{display:block;font:800 22px/1 var(--serif);color:var(--rose)}.rstats span{font-size:11.5px;color:var(--muted)}
+@media(max-width:900px){.screen{left:4%;right:4%;top:15%;bottom:40%}.rchar{height:38%;left:2%;bottom:3%}.rbubble{left:40%;top:auto;bottom:24%;width:auto;right:4%}.rwin{display:none}.rtabs{left:4%;right:4%}.rstats{left:30%;right:2%;bottom:4%}.rstats{display:none}.rbubble{bottom:6%}}
+.narr{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(640px,90vw);background:rgba(12,10,30,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:14px 22px;border-radius:18px;text-align:center;color:#fff;z-index:5;text-shadow:0 2px 14px rgba(0,0,0,.45);transition:opacity .35s;pointer-events:none}
+.narr .nk{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffd56b}
+.narr .nt{font:800 clamp(24px,3.4vw,42px)/1.1 var(--serif);margin:6px 0}
+.narr .nx{font-size:15px;opacity:.92}
+.narr.hide{opacity:0}
+.narr.dark{color:var(--ink);text-shadow:none}.narr.dark .nk{color:var(--rose)}
+.rail{position:absolute;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:6}
+.rail button{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-size:12px;font-weight:700;padding:0;opacity:.6}
+.rail button i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+.rail button.on{opacity:1}.rail button.on i{background:#ffd56b;border-color:#ffd56b}
+.rail button span{opacity:0;transition:opacity .2s}.rail:hover button span,.rail button.on span{opacity:1}
+.rail.dark button{color:var(--ink)}
+@media(max-width:700px){.rail{display:none}}
+.scrollcue{position:absolute;left:50%;top:5%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:13px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:999px;z-index:6;animation:nudge 1.8s infinite;transition:opacity .4s}
+/* ---------- hanging rail ---------- */
+.railsec{position:relative;padding:20px 0 10px;overflow:hidden}
+.rod{position:relative;height:14px;margin:30px 0 0;background:linear-gradient(#e5e7eb,#9ca3af);border-radius:7px;box-shadow:0 4px 8px rgba(0,0,0,.12)}
+.rod:before,.rod:after{content:"";position:absolute;top:-30px;width:3px;height:30px;background:#9ca3af}.rod:before{left:8%}.rod:after{right:8%}
+.hangs{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,28px);margin-top:-7px;min-height:430px;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.hang{flex:none;width:clamp(170px,19vw,230px);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite;cursor:pointer;transition:width .5s,opacity .5s,filter .5s;filter:saturate(.7);opacity:.75;background:none;border:0;padding:0;font:inherit;color:inherit}
+.hang:nth-child(2n){animation-delay:-1.2s}.hang:nth-child(3n){animation-delay:-2.1s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.hang.center{width:clamp(220px,26vw,310px);opacity:1;filter:none;animation-duration:4.5s}
+.hang .hook{width:26px;height:30px;border:4px solid #6b7280;border-bottom:none;border-radius:14px 14px 0 0;margin-bottom:-2px}
+.hang .thread{width:2px;height:40px;background:#6b7280}
+.hang .tag{width:100%;border-radius:18px;padding:18px 18px 16px;color:#fff;text-align:left;box-shadow:0 26px 40px -18px rgba(30,20,50,.45);position:relative}
+.hang .tag:before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f5efe6;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.hang .tag .yr{font:800 46px/1 var(--serif);opacity:.95;margin-top:14px}
+.hang .tag .co{font-weight:800;font-size:18px;margin-top:8px}.hang .tag .ro{font-size:13px;opacity:.85}
+.hang .tag ul{margin:12px 0 0;padding:0 0 0 16px;font-size:12.5px;opacity:.92}
+.hang .shadow{width:60%;height:12px;border-radius:50%;background:rgba(30,20,50,.18);filter:blur(4px);margin-top:24px}
+.railnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+.railnav .now{font-weight:800;white-space:nowrap}
+@media(max-width:700px){.hangs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;min-height:400px}.hang{scroll-snap-align:center}.lspeed{display:none}}
+.railnav .explore{width:auto;border-radius:999px;padding:0 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+/* ---------- data logistics ---------- */
+#logi{height:620vh;position:relative}
+.lstage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f4f1ec}
+.lstage svg.side,.lstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lcap{position:absolute;left:clamp(16px,5vw,70px);top:8%;max-width:min(460px,82vw);z-index:3;transition:opacity .3s;background:rgba(244,241,236,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px 20px;border-radius:18px}
+.lcap .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.lcap .t{font:800 clamp(28px,4vw,52px)/1.02 var(--sans);letter-spacing:-1px;margin:6px 0 8px;text-transform:uppercase}
+.lcap .x{color:var(--muted);font-size:15px}
+.lcap.light{background:rgba(8,30,90,.4)}.lcap.light .t{color:#fff}.lcap.light .x{color:#dbeafe}.lcap.light .k{color:#fde68a}
+.lcap.hide{opacity:0}
+.lspeed{position:absolute;right:clamp(16px,4vw,60px);top:9%;font:700 12px ui-monospace,Menlo,monospace;color:#6b7280;z-index:3;text-align:right}
+.lspeed b{display:block;font:800 30px var(--sans);color:var(--ink)}
+.toasts{position:absolute;right:clamp(16px,4vw,60px);top:calc(9% + 80px);width:min(330px,40vw);display:grid;gap:10px;z-index:4}
+.toast{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px 12px;box-shadow:0 12px 24px rgba(0,0,0,.12);opacity:0;transform:translateX(40px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.toast.on{opacity:1;transform:none}.toast i{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-style:normal;color:#fff}.toast b{display:block;font-size:13px}.toast span{font-size:12.5px;color:#4b5563}
+@media(max-width:700px){.toasts{top:auto;bottom:3%;width:auto;left:16px}.toast span{font-size:11px}}
+.callout{position:absolute;width:min(260px,40vw);color:#fff;z-index:3;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.callout.on{opacity:1;transform:none}
+.callout b{display:block;font-size:clamp(15px,1.8vw,20px);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 4px}
+.callout span{font-size:13px;color:#dbeafe}
+.callout i{font-style:normal;font-size:24px}
+@media(max-width:700px){.callout{width:42vw}.callout span{display:none}}
+/* ---------- toolbox ---------- */
+.tool{position:relative;border-radius:26px;background:#2a2536;padding:112px clamp(16px,3vw,34px) 34px;overflow:hidden;transition:background .6s}
+.tool .tbulb{position:absolute;left:50%;top:-10px;transform:translateX(-50%);text-align:center;pointer-events:none}
+.tool .tbulb .w{width:2px;height:28px;background:#8b8494;margin:0 auto}
+.tool .tbulb .b{width:30px;height:30px;border-radius:50%;background:#5b5563;transition:.4s}
+.tool.lit{background:linear-gradient(180deg,#fff3d6,#fffdf8 60%)}
+.tool.lit .tbulb .b{background:#ffd56b;box-shadow:0 0 40px 18px rgba(255,200,90,.6)}
+.tool .cord{left:calc(50% + 34px);top:0}
+.tool .cord .str{background:#8b8494}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;color:#d9d3e2;transition:background .5s,color .5s,border-color .5s}
+.tool.lit .tcard{background:#fff;color:var(--ink);border-color:var(--line)}
+.tcard h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f2a7bd}
+.tool.lit .tcard h4{color:var(--rose)}
+.tcard .chips{margin-top:0}.tcard .chips span{background:transparent;border-color:rgba(255,255,255,.2)}
+.tool.lit .tcard .chips span{background:#fff;border-color:var(--line)}
+.tool.drop .tcard{animation:drop .8s cubic-bezier(.3,1.6,.5,1) both}
+.tool.drop .tcard:nth-child(2){animation-delay:.08s}.tool.drop .tcard:nth-child(3){animation-delay:.16s}.tool.drop .tcard:nth-child(4){animation-delay:.24s}.tool.drop .tcard:nth-child(5){animation-delay:.32s}.tool.drop .tcard:nth-child(6){animation-delay:.4s}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+.tool .ttl{position:absolute;left:clamp(16px,3vw,34px);top:24px;color:#d9d3e2;font-weight:700;font-size:14px;transition:color .5s}
+.tool.lit .ttl{color:var(--muted)}
+/* ---------- edu + contact ---------- */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.card h3{margin:0 0 6px;font:800 22px var(--serif)}
+.contact{text-align:center;padding:60px 0 30px}
+.contact h2{font:800 clamp(34px,5vw,60px)/1.05 var(--serif);margin:10px 0 12px}
+.contact p{color:var(--muted);margin:0 0 22px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.tower{transform:none}.detail{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Lakshmi<span>.</span></a>
+    <a href="#journey">Journey</a><a href="#rail-sec" class="hide-sm">Projects</a><a href="#logi" class="hide-sm">Pipeline</a><a href="#contact">Contact</a>
+    <span class="time hide-sm" id="clock">Phoenix</span>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div>
+      <span class="avail"><i></i>Building agentic AI in production</span>
+      <h1>Hi, I'm <span>Lakshmi.</span></h1>
+      <p class="iam">I am a</p>
+      <div class="cal" id="cal" role="button" tabindex="0" aria-label="Career calendar. Press to flip back in time.">
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="stack"><div class="page" id="calPage">
+          <div class="role" id="calRole">Lead AI Engineer</div>
+          <div class="org" id="calOrg"><b>American Express</b><span>now</span></div>
+          <div class="pg" id="calPg">01 / 06</div>
+        </div></div>
+      </div>
+      <p class="calhint">🗓️ Tap the calendar to flip through what I do · agents that review, fix and ship code</p>
+      <div class="ctas">
+        <a class="btn dark" href="#journey">Take the flight ✈️</a>
+        <a class="btn light" href="../">Full enterprise portfolio →</a>
+      </div>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="lamp" aria-hidden="true"><div class="wire"></div><div class="shade"></div><div class="bulb"></div><div class="glow"></div></div>
+      <button class="cord" id="heroCord" aria-label="Pull the cord to start the journey"><span class="str" style="--len:150px"></span><span class="knob"></span><span class="tag">Pull me!</span></button>
+      <div class="bubble" id="bubble" aria-live="polite"><span id="btext"></span><span class="caret"></span></div>
+      <button class="voice" id="voice" aria-pressed="false">🔊 Hear my intro</button>
+
+      <svg class="person" id="person" viewBox="0 0 440 540" role="img" aria-label="Illustration of Lakshmi standing at his desk and waving">
+        <ellipse cx="200" cy="514" rx="190" ry="12" fill="rgba(40,30,60,.08)"/>
+        <g class="desk">
+        <rect x="226" y="332" width="10" height="180" fill="#8a6a48"/><rect x="394" y="332" width="10" height="180" fill="#8a6a48"/>
+        <rect x="236" y="450" width="158" height="6" fill="#a7835c"/>
+        <rect x="210" y="318" width="210" height="14" rx="4" fill="#c99d6b"/>
+        <!-- monitor -->
+        <rect x="322" y="286" width="16" height="32" fill="#2a3142"/><rect x="300" y="312" width="60" height="7" rx="3" fill="#2a3142"/>
+        <rect x="248" y="176" width="164" height="112" rx="9" fill="#1d2333"/>
+        <rect x="256" y="184" width="148" height="92" rx="4" fill="#0e1424"/>
+        <g font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#94a3b8">
+          <rect x="264" y="196" width="36" height="20" rx="4" fill="#1e3a5f"/><text x="282" y="209" text-anchor="middle" fill="#bfdbfe">Slack</text>
+          <rect x="312" y="196" width="36" height="20" rx="4" fill="#3b2f63"/><text x="330" y="209" text-anchor="middle" fill="#ddd6fe">SASHA</text>
+          <rect x="360" y="196" width="36" height="20" rx="4" fill="#14532d"/><text x="378" y="209" text-anchor="middle" fill="#bbf7d0">PR ✓</text>
+          <path d="M300 206H312M348 206H360" stroke="#5eead4" stroke-width="1.5"/>
+          <rect x="264" y="230" width="132" height="5" rx="2" fill="#1f2a44"/><rect x="264" y="230" width="90" height="5" rx="2" fill="#5eead4"><animate attributeName="width" values="20;132;20" dur="4s" repeatCount="indefinite"/></rect>
+          <rect x="264" y="244" width="8" height="20" fill="#f472b6"/><rect x="276" y="250" width="8" height="14" fill="#60a5fa"/><rect x="288" y="240" width="8" height="24" fill="#5eead4"/><rect x="300" y="246" width="8" height="18" fill="#fbbf24"/>
+          <text x="318" y="262" fill="#64748b">4h → 15s</text>
+        </g>
+        <circle class="screenDot" r="3" fill="#5eead4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M282 206H330H378"/></circle>
+        <rect x="262" y="311" width="86" height="7" rx="2" fill="#e5e7eb"/>
+        <rect x="372" y="296" width="16" height="22" rx="3" fill="#e76f51"/><path d="M388 301q8 0 8 7t-8 6" stroke="#e76f51" stroke-width="3" fill="none"/>
+        <path d="M376 290q3-6 0-12M382 290q3-6 0-12" stroke="#cbd5e1" stroke-width="1.5" fill="none" opacity=".7"/>
+        </g>
+        <!-- person: long hair behind -->
+        
+        <!-- legs -->
+        <rect x="112" y="330" width="26" height="162" rx="12" fill="#34405a"/><rect x="142" y="330" width="26" height="162" rx="12" fill="#34405a"/>
+        <ellipse cx="124" cy="495" rx="19" ry="8" fill="#f8fafc" stroke="#cbd5e1"/><ellipse cx="158" cy="495" rx="19" ry="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <!-- torso -->
+        <path d="M100 224Q140 202 180 224L187 342Q140 352 93 342Z" fill="#dbeafe" stroke="#bfd3ee" stroke-width="2"/>
+        <path d="M128 212L140 232L152 212" fill="none" stroke="#e2ddd3" stroke-width="2"/>
+        <path d="M140 234V330" stroke="#efeae2" stroke-width="2"/>
+        <circle cx="140" cy="246" r="2" fill="#d6cfc4"/><circle cx="140" cy="270" r="2" fill="#d6cfc4"/><circle cx="140" cy="294" r="2" fill="#d6cfc4"/>
+        <!-- id badge -->
+        <rect x="156" y="250" width="16" height="22" rx="3" fill="#0e7c74"/><rect x="159" y="255" width="10" height="6" rx="1" fill="#fff"/>
+        <!-- pointing arm -->
+        <g class="armPoint"><path d="M176 228Q204 246 236 236" stroke="#dbeafe" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M176 228Q204 246 236 236" stroke="#e2ddd3" stroke-width="1" fill="none"/><circle cx="242" cy="235" r="9" fill="#d9a07f"/><path d="M248 232l9-3" stroke="#d9a07f" stroke-width="5" stroke-linecap="round"/></g>
+        <!-- neck -->
+        <rect x="131" y="186" width="18" height="28" rx="7" fill="#c98e6e"/>
+        <!-- head -->
+        <g class="head">
+          <path d="M100 150C96 104 184 104 180 150L180 156L100 156Z" fill="#1f1512"/>
+          <ellipse cx="103" cy="158" rx="6" ry="9" fill="#d9a07f"/><ellipse cx="177" cy="158" rx="6" ry="9" fill="#d9a07f"/>
+          
+          <ellipse cx="140" cy="153" rx="37" ry="43" fill="#e0a985"/>
+          <path d="M100 146C98 100 182 98 181 146C176 126 160 112 132 118C118 122 106 130 100 146Z" fill="#1f1512"/><path d="M112 122q20-18 50-8" stroke="#3a2a24" stroke-width="3" fill="none"/>
+          
+          
+          <path d="M117 139q9-6 18 0M145 139q9-6 18 0" stroke="#2b1b17" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="126" cy="153" rx="7.5" ry="8.5" fill="#fff"/><ellipse cx="154" cy="153" rx="7.5" ry="8.5" fill="#fff"/>
+          <g class="pupils"><circle cx="126" cy="154" r="4.4" fill="#2b1b17"/><circle cx="154" cy="154" r="4.4" fill="#2b1b17"/><circle cx="127.6" cy="152.4" r="1.4" fill="#fff"/><circle cx="155.6" cy="152.4" r="1.4" fill="#fff"/></g>
+          <g class="lids"><ellipse cx="126" cy="153" rx="8.5" ry="9.5" fill="#e0a985"/><ellipse cx="154" cy="153" rx="8.5" ry="9.5" fill="#e0a985"/></g>
+          <path d="M118 147q8-4 16 0M146 147q8-4 16 0" stroke="#2b1b17" stroke-width="1.6" fill="none"/>
+          <path d="M140 160q-4 8 2 10" stroke="#b97b5e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="117" cy="171" r="6" fill="#f29b9b" opacity=".35"/><circle cx="163" cy="171" r="6" fill="#f29b9b" opacity=".35"/>
+          <path d="M108 166q32 34 64 0q-6 26-32 28q-26-2-32-28z" fill="#3a2a24" opacity=".18"/>
+          <g fill="none" stroke="#1f2937" stroke-width="2.4"><rect x="114" y="143" width="24" height="20" rx="6"/><rect x="142" y="143" width="24" height="20" rx="6"/><path d="M138 151h4M114 150l-9-3M166 150l9-3"/></g>
+          <path class="mClosed" d="M130 178q10 8 20 0" stroke="#9c3d3d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <ellipse class="mOpen" cx="140" cy="180" rx="7" ry="5.5" fill="#7a2b2b"/>
+        </g>
+        <!-- waving arm (front) -->
+        <g class="armWave"><path d="M104 228Q88 190 86 152" stroke="#dbeafe" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M104 228Q88 190 86 152" stroke="#e2ddd3" stroke-width="1" fill="none"/>
+          <ellipse cx="85" cy="136" rx="11" ry="13" fill="#d9a07f"/>
+          <path d="M77 128v-12M82 125v-15M88 125v-14M93 128v-11" stroke="#d9a07f" stroke-width="4.5" stroke-linecap="round"/><path d="M96 140l8-5" stroke="#d9a07f" stroke-width="4.5" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="band" id="band">
+    <div><b>~4h → 15s</b><span>dashboards from one Slack message</span></div>
+    <div><b data-count="8" data-suffix="">8</b><span>enterprise AI systems designed &amp; led</span></div>
+    <div><b data-count="100" data-suffix="%">100%</b><span>AI changes merged by a human</span></div>
+    <div><b data-count="4" data-suffix="">4</b><span>governance gates passed</span></div>
+    <div><b>PhD · AI</b><span>in progress</span></div>
+  </div>
+
+  <section class="railsec" id="rail-sec" aria-label="My projects on the rail">
+    <div class="sec-h"><div><div class="kick">The collection</div><h2>My AI systems, on the rail</h2></div><p>Six systems I designed and built. Slide the rail, then step inside one.</p></div>
+    <div class="rod"></div>
+    <div class="hangs" id="hangs"></div>
+    <div class="railnav"><button id="rPrev" aria-label="Previous project">‹</button><span class="now" id="rNow">01 / 06</span><button id="rNext" aria-label="Next project">›</button><button class="explore" id="rGo">Explore this floor →</button></div>
+  </section>
+  <!-- ================= JOURNEY ================= -->
+  </div>
+  <section id="journey" aria-label="My career journey, told as a flight">
+    <div class="stage" id="stage">
+      <canvas id="skyCv" class="layer" aria-hidden="true"></canvas>
+      <div class="layer plane-wrap" id="planeL" aria-hidden="true">
+        <svg id="plane" viewBox="0 0 520 200">
+          <path d="M8 100h70" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" opacity=".7"/>
+          <g id="banner"><path d="M-170 74h160l10 14-10 14h-160z" fill="#c2416b"/><text x="-90" y="93" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="#fff">PR ✓ merged</text><path d="M0 88L92 96" stroke="#fff" stroke-width="1.5"/></g>
+          <path d="M92 92C92 78 120 70 160 70H400C450 70 500 84 512 98C500 112 450 122 400 122H160C120 122 92 108 92 92Z" fill="#f8fafc"/>
+          <path d="M400 70C450 70 500 84 512 98H430Z" fill="#dbe4f0"/>
+          <path d="M470 84c14 2 28 7 36 12h-30z" fill="#1e293b"/>
+          <path d="M120 72L96 22h34l52 50z" fill="#0e7c74"/><text x="122" y="56" font-family="Fraunces,Georgia" font-weight="800" font-size="18" fill="#fff">LN</text>
+          <path d="M240 104L190 170h40l90-66z" fill="#cbd5e1"/><path d="M250 80L220 40h28l60 40z" fill="#e2e8f0"/>
+          <rect x="230" y="150" width="46" height="16" rx="8" fill="#94a3b8"/>
+          <g fill="#93c5fd"><circle cx="200" cy="88" r="5"/><circle cx="222" cy="88" r="5"/><circle cx="244" cy="88" r="5"/><circle cx="266" cy="88" r="5"/><circle cx="334" cy="88" r="5"/><circle cx="356" cy="88" r="5"/><circle cx="378" cy="88" r="5"/><circle cx="400" cy="88" r="5"/></g>
+          <circle cx="300" cy="90" r="15" fill="#bfdbfe" stroke="#fff" stroke-width="3"/>
+          <g transform="translate(288 76) scale(.27)" id="planeFace"></g>
+          <path d="M92 104h420" stroke="#c2416b" stroke-width="5"/>
+        </svg>
+      </div>
+      <canvas id="globeCv" class="layer" aria-hidden="true"></canvas>
+      <div class="layer" id="cityL"><svg id="citySvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div class="layer" id="towerL">
+        <svg id="towerSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="picker" id="picker"><div class="pk">Pick your floor</div><div class="pks">Each floor is a project I built</div><div id="floors"></div></div>
+      </div>
+      <div class="layer room" id="roomL">
+        <div class="rwin" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMax slice"><rect width="300" height="220" fill="#1b1640"/><g id="rwinCity"></g></svg></div>
+        <div class="rtabs" id="rtabs" role="tablist" aria-label="Floors"></div>
+        <div class="rchar" id="rchar"></div>
+        <div class="rbubble" id="rbubble"></div>
+        <div class="screen"><div class="sbar"><i></i><i></i><i></i><span id="stitle"></span></div><div id="sdiag"></div></div>
+        <div class="rstats" id="rstats"></div>
+        <div class="rfloor" aria-hidden="true"></div>
+      </div>
+      <div class="narr" id="narr" aria-live="polite"><div class="nk" id="nk"></div><div class="nt" id="nt"></div><div class="nx" id="nx"></div></div>
+      <nav class="rail" id="rail" aria-label="Journey steps"></nav>
+      <div class="scrollcue" id="cue">Scroll to fly ✈️</div>
+    </div>
+  </section>
+  <div class="wrap">
+  <section id="work"><article class="detail" id="detail" aria-live="polite"></article></section>
+
+  </div>
+  <section id="logi" aria-label="The Fix Factory: how a crash becomes a reviewed fix">
+    <div class="lstage" id="lstage">
+      <svg class="side" id="lside" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <canvas id="ocean" aria-hidden="true"></canvas>
+      <div class="lcap" id="lcap"><div class="k" id="lk"></div><div class="t" id="lt"></div><div class="x" id="lx"></div></div>
+      <div class="lspeed" id="lspeed"><span id="lsl">FIX REQUEST</span><b id="lsv">DETECTED</b><span id="lsu">live status</span></div>
+      <div class="toasts" aria-hidden="true">
+        <div class="toast" id="t1"><i style="background:#0e7c74">🤖</i><div><b>SASHA</b><span>Fix request FX-1042 received</span></div></div>
+        <div class="toast" id="t2"><i style="background:#2563eb">🔍</i><div><b>Analysis</b><span>Fixable · null check missing in CardClient</span></div></div>
+        <div class="toast" id="t3"><i style="background:#7c3aed">🧑‍💻</i><div><b>Coding agent</b><span>Working on the fix…</span></div></div>
+        <div class="toast" id="t4"><i style="background:#16a34a">✅</i><div><b>GitHub</b><span>PR #242 opened · checks passing · awaiting review</span></div></div>
+      </div>
+      <div class="callout" id="co1" style="left:6%;top:46%"><i>👀</i><b>Human in the loop</b><span>Every AI change is reviewed and merged by a person.</span></div>
+      <div class="callout" id="co2" style="right:6%;top:46%;text-align:right"><i>🛡️</i><b>Governed</b><span>Model risk, AI review board, architecture and security approvals.</span></div>
+      <div class="callout" id="co3" style="left:6%;top:72%"><i>📡</i><b>Live status</b><span>Kafka events update Slack and the UI; Postgres keeps the audit trail.</span></div>
+      <div class="callout" id="co4" style="right:6%;top:72%;text-align:right"><i>🚀</i><b>One-touch delivery</b><span>Build → scan → deploy → test → promote, in one workflow.</span></div>
+    </div>
+  </section>
+  <div class="wrap">
+  <!-- ================= TOOLBOX ================= -->
+  <section id="toolbox">
+    <div class="sec-h"><div><div class="kick">Toolbox</div><h2>Switch on my skills</h2></div><p>What I use to design, build and govern AI systems in production.</p></div>
+    <div class="tool" id="tool">
+      <div class="ttl" id="tttl">💡 It's dark in here… pull the cord</div>
+      <div class="tbulb" aria-hidden="true"><div class="w"></div><div class="b"></div></div>
+      <button class="cord" id="toolCord" aria-label="Pull the cord to light up my skills"><span class="str" style="--len:60px"></span><span class="knob"></span></button>
+      <div class="tgrid">
+        <div class="tcard"><h4>🤖 Agents &amp; LLMs</h4><div class="chips"><span>LangGraph</span><span>LangChain</span><span>GPT models via AI gateway</span><span>RAG</span><span>Structured outputs</span><span>promptfoo evals</span></div></div>
+        <div class="tcard"><h4>🧑‍💻 Coding agents</h4><div class="chips"><span>Devin</span><span>GitHub Copilot review</span><span>Multi-agent orchestration</span><span>Human-in-the-loop</span></div></div>
+        <div class="tcard"><h4>⚙️ Backend</h4><div class="chips"><span>Python</span><span>FastAPI</span><span>REST APIs</span><span>Slack Bolt + Block Kit</span><span>GitHub APIs</span><span>Webhooks</span></div></div>
+        <div class="tcard"><h4>📡 Data &amp; events</h4><div class="chips"><span>Kafka</span><span>Outbox pattern</span><span>PostgreSQL</span><span>OpenSearch</span><span>Audit logging</span></div></div>
+        <div class="tcard"><h4>☁️ Platform &amp; delivery</h4><div class="chips"><span>Kubernetes</span><span>Helm</span><span>Docker</span><span>GitHub Actions</span><span>Vault</span><span>Google Cloud (Vertex AI, Cloud Run)</span></div></div>
+        <div class="tcard"><h4>🛡️ Governance</h4><div class="chips"><span>Model risk review</span><span>AI review board</span><span>Architecture review</span><span>Security review</span><span>AI firewall</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div><div class="kick">Education</div><h2>Always learning</h2></div></div>
+    <div class="two">
+      <div class="card"><h3>🎓 PhD, Artificial Intelligence</h3><p style="margin:0;color:var(--muted)">In progress</p></div>
+      <div class="card"><h3>🎓 M.S. Information Systems</h3><p style="margin:0;color:var(--muted)">Central Michigan University · 2022</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="kick">Contact</div>
+    <h2>Let's build AI that ships, safely.</h2>
+    <p>Phoenix, Arizona · Lead AI Engineer · agentic AI, LLM systems and AI governance</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn dark" href="../">📂 Full enterprise AI portfolio</a>
+      <a class="btn light" href="https://github.com/Lakshminarayana404" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</div>
+<footer>© Lakshmi Narayana Reddy · System and repository names are illustrative; no confidential information is shared. Diagrams are simplified.</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+/* ---------- clock ---------- */
+const tick = () => { try { $('clock').textContent = 'Phoenix · ' + new Date().toLocaleTimeString('en-US', {timeZone:'America/Phoenix', hour:'numeric', minute:'2-digit'}); } catch(e){} };
+tick(); setInterval(tick, 30000);
+
+/* ---------- projects data ---------- */
+const P = [
+ { id:'elf', org:'ELF Copilot', role:'Slack AI assistant', when:'In production', year:'15 s', cloud:'Production', c1:'#0ea5e9', c2:'#0c4a6e',
+   title:'Natural-language observability assistant',
+   say:"ELF Copilot: engineers ask for a monitoring dashboard in plain English in Slack, and it's built in about 15 seconds instead of 4 hours.",
+   nodes:[['u','Engineer','plain-English ask',90,70],['s','Slack','bot thread',270,70],['api','Assistant API','Python · FastAPI',450,70],['v','Validate + build','9-panel template',630,70],['os','Observability','dashboard created',820,70],
+          ['llm','Enterprise LLM','intent → config',450,230],['back','Link in Slack','~15 s end to end',820,230]],
+   edges:[['u','s'],['s','api'],['api','llm',1],['api','v'],['v','os'],['os','back']],
+   stats:[['~4 h → 15 s','per dashboard, for supported requests'],['9','panels built from one sentence'],['0','new tools to learn: it lives in Slack']],
+   wins:['Spotted a slow, manual process and proposed the GenAI solution','Built the architecture, Python/FastAPI backend and LLM integration','The LLM turns intent into a structured config; the dashboard is built from a validated template','Deployed on Kubernetes with CI/CD and monitoring, and drove adoption with engineering teams'],
+   chips:['Python','FastAPI','Enterprise LLM','Slack API','OpenSearch APIs','Kubernetes','GitHub Actions'] },
+ { id:'sasha', org:'SASHA', role:'Agentic PR review', when:'Pre-production', year:'1 PR', cloud:'Pre-production', c1:'#14b8a6', c2:'#134e4a',
+   title:'Agentic PR review & vulnerability remediation',
+   say:"SASHA is my SRE agent. It reviews every pull request for security and health, and raises fix PRs for safe upgrades. A human always merges.",
+   nodes:[['dev','Developer','opens a PR',90,70],['gh','GitHub','workflow trigger',270,70],['sa','SASHA agent','LangGraph',450,70],['rev','Review comment','5 checks in one',630,70],['fix','Fix PR','safe upgrades',820,70],
+          ['llm','Enterprise LLM','via AI gateway',270,230],['ca','Coding agent','major upgrades',630,230],['hu','Human merges','always',820,230]],
+   edges:[['dev','gh'],['gh','sa'],['sa','llm',1],['sa','rev'],['rev','fix'],['sa','ca'],['fix','hu']],
+   stats:[['1','combined review comment per PR'],['5','checks: vulnerability, health, resiliency, observability, readiness'],['100%','of changes merged by a human']],
+   wins:['One review per PR covering vulnerability, health, resiliency, observability and readiness','Raises fix PRs for safe dependency upgrades automatically','Hands major upgrades to a coding agent after analyzing the impact','Onboarding a repo takes one workflow file; SASHA never merges on its own'],
+   chips:['Python','FastAPI','LangGraph','Enterprise LLM gateway','GitHub APIs','PostgreSQL','Kubernetes','promptfoo evals'] },
+ { id:'crash', org:'Crash → Fix', role:'Mobile crash to PR', when:'Pilot', year:'1 click', cloud:'Pilot', c1:'#f43f5e', c2:'#881337',
+   title:'Mobile crash to fix pull request',
+   say:"An engineer clicks Fix on a mobile crash. My analysis workflow decides if it's fixable, and a coding agent prepares the fix as a pull request.",
+   nodes:[['app','Mobile app','crash report',90,70],['tool','Mobile tools UI','engineer clicks Fix',270,70],['sso','SSO gateway','app-to-app token',450,70],['an','Analysis workflow','fixable? (LLM)',630,70],['orc','Orchestration API','fix request ID',820,70],
+          ['pr','Pull request','human review',630,230],['ag','Coding agent','prepares the fix',820,230]],
+   edges:[['app','tool'],['tool','sso'],['sso','an'],['an','orc'],['orc','ag'],['ag','pr']],
+   stats:[['1 click','from crash report to a tracked fix request'],['1 ID','follows the fix from click to merge'],['Human','review on every fix PR']],
+   wins:['Secure app-to-app calls through the enterprise SSO gateway','An LLM analysis workflow decides whether a crash is safely fixable','Every fix request gets an ID that is tracked end to end','The coding agent prepares the PR; people review and merge'],
+   chips:['REST API','Enterprise SSO gateway','App-to-app tokens','LLM analysis workflow','Orchestration API'] },
+ { id:'orch', org:'Multi-agent', role:'Issue → reviewed PR', when:'Pilot', year:'2 AIs', cloud:'Pilot', c1:'#8b5cf6', c2:'#3b0764',
+   title:'Multi-agent orchestration: issue to reviewed pull request',
+   say:"Here one AI writes the code and a different AI reviews it, before a human ever looks. The creator is never the reviewer.",
+   nodes:[['iss','Jira / GitHub issue','work item',90,70],['orch','Orchestrator','routes the work',270,70],['dev','Devin','writes the code',450,70],['pr','Pull request','agent-written',630,70],['rv','Copilot review','independent AI',820,70],
+          ['db','PostgreSQL','state + audit',270,230],['hu','Human reviewer','final merge',820,230]],
+   edges:[['iss','orch'],['orch','dev'],['dev','pr'],['pr','rv'],['rv','hu'],['orch','db',1]],
+   stats:[['Creator ≠ reviewer','an independent AI reviews every agent PR'],['2','AI agents with separate roles'],['1','human makes the final call']],
+   wins:['Issues from Jira or GitHub become tracked work for a coding agent','A separate AI reviewer checks every agent-written PR','State and audit trail kept in PostgreSQL','A person always makes the final merge decision'],
+   chips:['Orchestration API','Jira','GitHub Issues','Devin','GitHub Copilot review','PostgreSQL'] },
+ { id:'nl', org:'Talk to code', role:'Code changes from Slack', when:'Pilot', year:'2 live', cloud:'Pilot', c1:'#f59e0b', c2:'#78350f',
+   title:'Natural-language code changes from Slack',
+   say:"Engineers just tell the bot what they need in Slack, like add this tag, and it becomes a tracked code change. No ticket writing, no code search.",
+   nodes:[['en','Engineer','"add this tag"',90,70],['bot','Slack bot','Bolt + Block Kit',270,70],['api','Assistant API','FastAPI + LLM',450,70],['gi','GitHub issue','structured task',630,70],['orc','Orchestrator','coding agent',820,70],
+          ['j','Journeys','add tag · OTel migration',450,230],['pr','Pull request','human review',820,230]],
+   edges:[['en','bot'],['bot','api'],['api','gi'],['gi','orc'],['orc','pr'],['api','j',1]],
+   stats:[['2','journeys live in pilot'],['0','tickets written by hand'],['0','manual code searches']],
+   wins:['Slack Bolt + Block Kit conversation that asks only what it needs','LLM turns the request into a structured, reviewable task','Two journeys live in pilot: add tag and OpenTelemetry migration','The orchestrator hands the task to a coding agent and tracks the PR'],
+   chips:['Slack Bolt + Block Kit','Python','FastAPI','Enterprise LLM','Orchestration API','GitHub Issues'] },
+ { id:'cicd', org:'One-touch', role:'Delivery pipeline', when:'Design', year:'1 flow', cloud:'Design', c1:'#22c55e', c2:'#14532d',
+   title:'One-touch delivery pipeline',
+   say:"After a reviewed PR is merged, one workflow builds, scans, deploys and tests across environments, with a human gate before production.",
+   nodes:[['m','PR merged','approved',90,70],['b','Build','container image',270,70],['sc','Scan','secrets · image · quality',450,70],['d','Deploy','dev → test',630,70],['t','Tests','automated',820,70],
+          ['p','Production','change evidence',630,230],['g','Human gate','before prod',820,230]],
+   edges:[['m','b'],['b','sc'],['sc','d'],['d','t'],['t','g'],['g','p']],
+   stats:[['1','workflow instead of manual steps'],['5','stages: build, scan, deploy, test, promote'],['Human','approval gate before production']],
+   wins:['Build, scan, deploy and test in a single workflow','Secret scan, image scan and code quality on every change','Blue/green in test with automatic rollback','Pipeline evidence attached to the production change request'],
+   chips:['GitHub Actions','Container build + scan','Kubernetes','Automated tests','Change management'] }
+];
+const CAL = [
+ {role:'Lead AI Engineer', org:'American Express', when:'now'},
+ {role:'Agent Builder', org:'LangGraph · multi-agent', when:'SASHA'},
+ {role:'Solution Architect', org:'Enterprise GenAI', when:'4 governance gates'},
+ {role:'Full-Stack Engineer', org:'Python · FastAPI · React', when:'end to end'},
+ {role:'PhD Researcher', org:'Artificial Intelligence', when:'in progress'},
+ {role:'M.S. Information Systems', org:'Central Michigan University', when:'2022'}
+];
+
+
+/* ---------- speech bubble + talking ---------- */
+const person = $('person'), btext = $('btext');
+let typeTimer = null, speaking = false;
+function say(text){
+  clearInterval(typeTimer); let i = 0; btext.textContent = '';
+  if (RM) { btext.textContent = text; return; }
+  person.classList.add('talking');
+  typeTimer = setInterval(() => { btext.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(typeTimer); if (!speaking) person.classList.remove('talking'); } }, 32);
+}
+const lines = ["Hi, I'm Lakshmi! 👋","I build AI agents that review, fix and ship code.","My Slack bot builds dashboards in 15 seconds ⚡","But every AI change still gets a human review ✅","Pull the cord, let's take a flight ✈️"];
+let li = 0, idle = null;
+function nextLine(){ say(lines[li % lines.length]); li++; }
+function wave(){ person.classList.remove('waving'); void person.getBoundingClientRect(); person.classList.add('waving'); }
+setTimeout(() => { wave(); nextLine(); }, 400);
+idle = setInterval(nextLine, 4200);
+person.addEventListener('click', () => { wave(); say("Hello there! 😊 Nice to meet you."); });
+
+/* eyes + head follow the cursor */
+const head = person.querySelector('.head'), pupils = person.querySelector('.pupils');
+let side = 0;
+addEventListener('pointermove', e => {
+  if (RM) return;
+  const r = person.getBoundingClientRect();
+  const cx = r.left + r.width * .32, cy = r.top + r.height * .28;
+  const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth / 2)));
+  const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight / 2)));
+  pupils.setAttribute('transform', `translate(${dx*3.2} ${dy*2.6})`);
+  head.style.transform = `rotate(${dx*7}deg) translateX(${dx*2}px)`;
+  const s = e.clientX < innerWidth * .12 ? -1 : 0;
+  if (s !== side) { side = s; if (s === -1 && !speaking) say("Anyone here on the left? 👀"); }
+}, {passive:true});
+
+/* voice intro (browser speech) */
+const vbtn = $('voice');
+const intro = "Hi, I'm Lakshmi Narayana, a lead AI engineer. I design and build enterprise AI systems: a Slack assistant that creates monitoring dashboards in seconds, an agent called SASHA that reviews pull requests and raises fixes, and multi-agent workflows where one AI writes code and another reviews it, always with a human making the final call. I'm also pursuing a PhD in artificial intelligence. Pull the cord to take the tour!";
+if (!('speechSynthesis' in window)) vbtn.hidden = true;
+vbtn.addEventListener('click', () => {
+  if (speaking) { speechSynthesis.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(intro); u.rate = 1; u.pitch = 1.1;
+  const v = speechSynthesis.getVoices().find(v => /en-(US|GB|IN)/.test(v.lang) && /female|samantha|zira|aria|jenny|google us english/i.test(v.name));
+  if (v) u.voice = v;
+  u.onstart = () => { speaking = true; clearInterval(idle); vbtn.setAttribute('aria-pressed','true'); vbtn.textContent = '⏹ Stop'; person.classList.add('talking'); wave(); say("Listen 🎧 let me introduce myself…"); };
+  u.onend = u.onerror = () => { speaking = false; vbtn.setAttribute('aria-pressed','false'); vbtn.textContent = '🔊 Hear my intro'; person.classList.remove('talking'); idle = setInterval(nextLine, 4200); };
+  speechSynthesis.speak(u);
+});
+
+/* ---------- flip calendar ---------- */
+let ci = 0;
+const page = $('calPage');
+function setCal(i){ const p = CAL[i]; $('calRole').textContent = p.role; $('calOrg').innerHTML = `<b>${p.org}</b><span>${p.when}</span>`; $('calPg').textContent = `0${i+1} / 0${CAL.length}`; }
+function flip(){
+  const next = (ci + 1) % CAL.length;
+  if (RM) { ci = next; setCal(ci); return; }
+  page.classList.add('down');
+  setTimeout(() => { ci = next; setCal(ci); page.classList.remove('down'); page.classList.add('up'); void page.offsetWidth; page.classList.remove('up'); }, 320);
+  clearInterval(idle); idle = setInterval(nextLine, 4200);
+  const p = CAL[next];
+  say(next === 0 ? "Back to today! ⏩ " + p.role + " at " + p.org + "." : "🗓️ " + p.role + " · " + p.org);
+}
+$('cal').addEventListener('click', flip);
+$('cal').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+
+/* ---------- pull cords ---------- */
+function makeCord(btn, onPull){
+  const str = btn.querySelector('.str'); const base = parseFloat(getComputedStyle(str).getPropertyValue('--len')) || 120;
+  let startY = null, pulled = 0;
+  const fire = () => { onPull(); };
+  btn.addEventListener('pointerdown', e => { startY = e.clientY; pulled = 0; btn.classList.add('dragging'); btn.setPointerCapture(e.pointerId); });
+  btn.addEventListener('pointermove', e => { if (startY === null) return; pulled = Math.max(0, Math.min(90, e.clientY - startY)); str.style.height = (base + pulled) + 'px'; });
+  const end = () => { if (startY === null) return; btn.classList.remove('dragging'); str.style.height = base + 'px'; if (pulled > 30) fire(); else if (pulled <= 4) { str.style.height = (base + 46) + 'px'; setTimeout(() => str.style.height = base + 'px', 160); fire(); } startY = null; };
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', () => { startY = null; btn.classList.remove('dragging'); str.style.height = base + 'px'; });
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); str.style.height = (base + 46) + 'px'; setTimeout(() => str.style.height = base + 'px', 160); fire(); } });
+}
+makeCord($('heroCord'), () => {
+  $('scene').classList.toggle('lit');
+  if ($('scene').classList.contains('lit')) { wave(); say("Lights on! 💡 Fasten your seatbelt, we're taking off ✈️"); setTimeout(() => $('journey').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}), 900); }
+});
+
+/* ---------- diagram ---------- */
+const NW = 150, NH = 58;
+function diagram(p){
+  const pos = Object.fromEntries(p.nodes.map(n => [n[0], {x:n[3], y:n[4], l:n[1], s:n[2]}]));
+  const anchor = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y;
+    if (Math.abs(dx) >= Math.abs(dy)) return [[a.x + Math.sign(dx)*NW/2, a.y],[b.x - Math.sign(dx)*NW/2, b.y]];
+    return [[a.x, a.y + Math.sign(dy)*NH/2],[b.x, b.y - Math.sign(dy)*NH/2]]; };
+  let paths = '', dots = '';
+  p.edges.forEach(([f,t,dash], i) => { const [s,e] = anchor(pos[f], pos[t]);
+    const horiz = Math.abs(e[0]-s[0]) >= Math.abs(e[1]-s[1]);
+    const d = horiz ? `M${s[0]} ${s[1]}C${(s[0]+e[0])/2} ${s[1]} ${(s[0]+e[0])/2} ${e[1]} ${e[0]} ${e[1]}` : `M${s[0]} ${s[1]}C${s[0]} ${(s[1]+e[1])/2} ${e[0]} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}`;
+    paths += `<path d="${d}" stroke="${dash ? '#8b86a8' : p.c1}" stroke-width="2.4" fill="none" ${dash ? 'stroke-dasharray="6 6"' : ''} marker-end="url(#ah-${p.id})"/>`;
+    if (!dash && !RM) for (let k = 0; k < 2; k++) dots += `<circle r="4.5" fill="#fde68a" filter="url(#gl)"><animateMotion dur="2.2s" begin="-${(i*.35 + k*1.1 + .05).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`; });
+  const boxes = p.nodes.map(([id,l,s,x,y]) => `<g><rect x="${x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" rx="12" fill="#221f40" stroke="${p.c1}" stroke-width="1.8"/><text x="${x}" y="${y-3}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${l}</text><text x="${x}" y="${y+15}" text-anchor="middle" fill="#b8b2d6" font-size="11.5">${s}</text></g>`).join('');
+  const extra = p.extra ? `<text x="455" y="155" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">⚙️ ${p.extra}</text>` : '';
+  return `<svg viewBox="0 0 910 300" role="img" aria-label="Architecture diagram for ${p.org}" font-family="Inter,sans-serif">
+    <defs><marker id="ah-${p.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${p.c1}"/></marker>
+    <filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${paths}${boxes}${dots}${extra}</svg>`;
+}
+
+/* ---------- detail ---------- */
+const face = `<svg viewBox="96 96 90 106" width="46" height="46"><path d="M100 150C96 104 184 104 180 150L180 156L100 156Z" fill="#1f1512"/><ellipse cx="140" cy="153" rx="37" ry="43" fill="#e0a985"/><path d="M100 146C98 100 182 98 181 146C176 126 160 112 132 118C118 122 106 130 100 146Z" fill="#1f1512"/><path d="M112 122q20-18 50-8" stroke="#3a2a24" stroke-width="3" fill="none"/><circle cx="126" cy="154" r="4.4" fill="#2b1b17"/><circle cx="154" cy="154" r="4.4" fill="#2b1b17"/><path d="M130 178q10 8 20 0" stroke="#9c3d3d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+let cur = null;
+function countUp(root){ root.querySelectorAll('[data-to]').forEach(el => { const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || ''; if (RM) { el.textContent = pre + to + suf; return; } let t0 = null; const step = ts => { t0 ??= ts; const k = Math.min(1, (ts - t0)/900); el.textContent = pre + Math.round(to*k*k*(3-2*k)) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
+function statHTML(v){ const m = v.match(/^([^0-9]*)(\d+)(.*)$/); return m && !v.includes('→') ? `<b data-to="${m[2]}" data-pre="${m[1]}" data-suf="${m[3]}">${v}</b>` : `<b>${v}</b>`; }
+function select(id, fromClick){
+  const p = P.find(x => x.id === id); if (!p) return;
+  const d = $('detail'); d.classList.remove('in');
+  const i = P.indexOf(p), prev = P[(i+P.length-1)%P.length], next = P[(i+1)%P.length];
+  setTimeout(() => {
+    d.innerHTML = `<div class="kick" style="margin-bottom:6px">Floor ${P.indexOf(p)+1} · details</div><div class="dhead"><h3>${p.role} · ${p.org}</h3><span class="chip">${p.cloud}</span><span class="chip t">${p.year}</span></div>
+      <p class="dwhen">${p.title} · ${p.when}</p>
+      <div class="say"><div class="av">${face}</div><div class="txt">${p.say}</div></div>
+      <div class="dgrid"><ul class="wins">${p.wins.map(w => `<li>${w}</li>`).join('')}</ul>
+      <div class="dstats">${p.stats.map(([v,l]) => `<div>${statHTML(v)}<span>${l}</span></div>`).join('')}</div></div>
+      <div class="chips">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
+      <div class="dnav"><button class="btn light" data-go="${prev.id}">← ${prev.org}</button><button class="btn dark" data-go="${next.id}">${next.org} →</button></div>`;
+    d.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pickFloor(P.findIndex(x => x.id === b.dataset.go), true); }));
+    d.classList.add('in'); countUp(d);
+  }, cur ? 220 : 0);
+  cur = id;
+}
+
+/* ---------- journey: sky → globe → city → tower → inside ---------- */
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const seg = (p,a,b) => clamp((p-a)/(b-a), 0, 1);
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+const lerp = (a,b,t) => a + (b-a)*t;
+const NS = 'http://www.w3.org/2000/svg';
+const J = $('journey');
+const L = {sky:$('skyCv'), plane:$('planeL'), globe:$('globeCv'), city:$('cityL'), tower:$('towerL'), room:$('roomL')};
+const setL = (el, o) => { el.style.opacity = o; el.style.visibility = o > .002 ? 'visible' : 'hidden'; };
+const DPR = Math.min(2, devicePixelRatio || 1);
+function fit(cv){ const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w*DPR)) { cv.width = Math.round(w*DPR); cv.height = Math.round(h*DPR); } const c = cv.getContext('2d'); c.setTransform(DPR,0,0,DPR,0,0); return [c, w, h]; }
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+
+/* plane face */
+$('planeFace').outerHTML = face.replace('width="46" height="46"', 'x="287" y="76" width="26" height="29"');
+
+/* sky clouds */
+const puffs = Array.from({length: 110}, () => ({x:(rnd()-.5)*7, y:.15 + rnd()*1.1, z:rnd()*10, r:.5 + rnd()*.9, w:rnd()}));
+for (let i = 0; i < 25; i++) puffs.push({x:(rnd()-.5)*8, y:-.9 + rnd()*.6, z:rnd()*10, r:.4 + rnd()*.6, w:rnd()});
+function drawSky(t, p){
+  const [c, w, h] = fit(L.sky);
+  const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#2d3a78'); g.addColorStop(.45,'#c4778a'); g.addColorStop(.72,'#f6a56f'); g.addColorStop(1,'#fcd9ad');
+  c.fillStyle = g; c.fillRect(0,0,w,h);
+  const sun = c.createRadialGradient(w*.72,h*.5,0,w*.72,h*.5,h*.5); sun.addColorStop(0,'rgba(255,226,170,.95)'); sun.addColorStop(.12,'rgba(255,210,150,.6)'); sun.addColorStop(1,'rgba(255,200,140,0)');
+  c.fillStyle = sun; c.fillRect(0,0,w,h);
+  const cam = (RM ? 0 : t*.00045) + p*45, f = h*.55, cx = w/2, cy = h*.45;
+  const list = puffs.map(q => { const z = ((q.z - cam) % 10 + 10) % 10 + .25; return {q, z}; }).sort((a,b) => b.z - a.z);
+  for (const {q, z} of list){
+    const sx = cx + q.x/z*f, sy = cy + q.y/z*f, r = q.r/z*f;
+    if (sx < -r || sx > w + r || sy < -r || sy > h + r) continue;
+    const a = Math.min(1, (10 - z)/3) * Math.min(1, z/.7) * .8;
+    const gr = c.createRadialGradient(sx, sy - r*.2, 0, sx, sy, r);
+    const warm = q.w > .5 ? '255,236,222' : '255,222,206';
+    gr.addColorStop(0, `rgba(${warm},${a})`); gr.addColorStop(.6, `rgba(${warm},${a*.55})`); gr.addColorStop(1, `rgba(${warm},0)`);
+    c.fillStyle = gr; c.beginPath(); c.ellipse(sx, sy, r*1.5, r, 0, 0, 7); c.fill();
+  }
+}
+
+/* globe */
+const gpts = []; for (let lat = -78; lat <= 78; lat += 3.4) { const n = Math.max(6, Math.round(360*Math.cos(lat*Math.PI/180)/3.4)); for (let i = 0; i < n; i++) gpts.push([lat, i*360/n]); }
+const stars = Array.from({length: 160}, () => [rnd(), rnd(), rnd()]);
+const PINS = [{n:'Tirupati, India', s:'Where it all started', ll:[13.63, 79.42]}, {n:'Michigan', s:'M.S. Information Systems · 2022', ll:[43.6, -84.77]}, {n:'Phoenix', s:'Lead AI Engineer · American Express', ll:[33.45, -112.07]}];
+const R2D = Math.PI/180;
+const vec = ([lat, lon]) => [Math.cos(lat*R2D)*Math.sin(lon*R2D), Math.sin(lat*R2D), Math.cos(lat*R2D)*Math.cos(lon*R2D)];
+function projV(v, lonC, latC, R, cx, cy, alt = 1){
+  const cl = Math.cos(-lonC*R2D), sl = Math.sin(-lonC*R2D);
+  let x = v[0]*cl + v[2]*sl, z = -v[0]*sl + v[2]*cl, y = v[1];
+  const ct = Math.cos(latC*R2D), st = Math.sin(latC*R2D);
+  const y2 = y*ct - z*st, z2 = y*st + z*ct;
+  return [cx + x*R*alt, cy - y2*R*alt, z2];
+}
+function slerp(a, b, s){ const d = Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2], -1, 1)); const k1 = Math.sin((1-s)*d)/Math.sin(d), k2 = Math.sin(s*d)/Math.sin(d); return [a[0]*k1+b[0]*k2, a[1]*k1+b[1]*k2, a[2]*k1+b[2]*k2]; }
+function drawGlobe(t, p){
+  const [c, w, h] = fit(L.globe);
+  c.fillStyle = '#05061a'; c.fillRect(0,0,w,h);
+  for (const [x,y,b] of stars){ c.fillStyle = `rgba(255,255,255,${.25 + b*.6})`; c.fillRect(x*w, y*h, 1.3, 1.3); }
+  const k = ease(seg(p, .17, .37)), dive = ease(seg(p, .34, .42));
+  const lonC = k < .45 ? lerp(100, 79, k/.45) : k < .7 ? lerp(79, -85, (k-.45)/.25) : lerp(-85, -112, (k-.7)/.3);
+  const latC = lerp(12, 33, k) + (RM ? 0 : Math.sin(t/2600)*1.5);
+  const R = Math.min(w, h)*.33*(1 + dive*6), cx = w/2, cy = h*.46 + dive*h*.04;
+  const at = c.createRadialGradient(cx, cy, R*.9, cx, cy, R*1.25); at.addColorStop(0,'rgba(90,170,255,.35)'); at.addColorStop(1,'rgba(90,170,255,0)');
+  c.fillStyle = at; c.beginPath(); c.arc(cx, cy, R*1.25, 0, 7); c.fill();
+  const body = c.createRadialGradient(cx - R*.3, cy - R*.35, R*.1, cx, cy, R); body.addColorStop(0,'#1d3a7a'); body.addColorStop(1,'#08123a');
+  c.fillStyle = body; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+  const ds = Math.max(1.2, R/220);
+  for (const ll of gpts){ const [x, y, z] = projV(vec(ll), lonC, latC, R, cx, cy); if (z <= 0 || x < -5 || x > w+5 || y < -5 || y > h+5) continue; c.fillStyle = `rgba(125,211,252,${.12 + z*.7})`; c.fillRect(x, y, ds*(.6+z), ds*(.6+z)); }
+  const A = PINS.map(q => vec(q.ll));
+  [[0, 1, seg(p, .245, .31)], [1, 2, seg(p, .31, .355)]].forEach(([i, j, pr]) => {
+    if (pr <= 0) return; c.lineWidth = 2.5; c.strokeStyle = '#fbbf24'; c.shadowColor = '#fbbf24'; c.shadowBlur = 12; c.beginPath();
+    let last = null; const N = 60;
+    for (let s = 0; s <= pr*N; s++){ const u = s/N, v = slerp(A[i], A[j], u); const [x, y, z] = projV(v, lonC, latC, R, cx, cy, 1 + .16*Math.sin(Math.PI*u)); if (z < 0) { last = null; continue; } if (!last) c.moveTo(x, y); else c.lineTo(x, y); last = [x, y]; }
+    c.stroke(); if (last && pr < 1){ c.fillStyle = '#fff'; c.beginPath(); c.arc(last[0], last[1], 5, 0, 7); c.fill(); } c.shadowBlur = 0;
+  });
+  c.textAlign = 'left';
+  PINS.forEach((q, i) => { const [x, y, z] = projV(A[i], lonC, latC, R, cx, cy); if (z <= .05) return;
+    const pulse = RM ? 0 : (t/900 + i*.3) % 1;
+    c.strokeStyle = `rgba(251,113,133,${1 - pulse})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 6 + pulse*16, 0, 7); c.stroke();
+    c.fillStyle = '#fb7185'; c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill();
+    if (dive < .5){ c.globalAlpha = 1 - dive*2; c.fillStyle = 'rgba(10,10,30,.72)'; const t1 = q.n, t2 = q.s; c.font = '700 14px Inter,sans-serif'; const tw = Math.max(c.measureText(t1).width, (c.font = '12px Inter,sans-serif', c.measureText(t2).width)) + 20;
+      c.beginPath(); c.roundRect ? c.roundRect(x + 12, y - 34, tw, 42, 8) : c.rect(x + 12, y - 34, tw, 42); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 14px Inter,sans-serif'; c.fillText(t1, x + 22, y - 15); c.fillStyle = '#fcd34d'; c.font = '12px Inter,sans-serif'; c.fillText(t2, x + 22, y); c.globalAlpha = 1; }
+  });
+}
+
+/* city (Los Angeles at dusk) */
+const city = $('citySvg');
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+(function buildCity(){
+  city.innerHTML = `<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".45" stop-color="#7c2d5a"/><stop offset=".72" stop-color="#f97316"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+    <linearGradient id="ctw" x1="0" x2="1"><stop offset="0" stop-color="#3b2d6b"/><stop offset=".5" stop-color="#5b46a0"/><stop offset="1" stop-color="#2a2050"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#csky)"/><circle cx="800" cy="640" r="110" fill="#ffd9a0" opacity=".85"/>
+    <path d="M0 650L120 600L220 520L300 560L380 500L470 590L640 610L760 560L880 600L1040 470L1120 520L1180 500L1300 590L1460 540L1600 600V900H0Z" fill="#7c3a4a" opacity=".6"/>`;
+  const far = el('g', {id:'cFar'}, city), mid = el('g', {id:'cMid'}, city), hero = el('g', {id:'cHero'}, city), near = el('g', {id:'cNear'}, city);
+  for (let x = -40; x < 1640; x += 30 + rnd()*40){ const w = 40 + rnd()*60, hh = 110 + rnd()*170; el('rect', {x, y:720-hh, width:w, height:hh, fill:'#4a3366'}, far); }
+  for (let x = -60; x < 1660; x += 70 + rnd()*60){ if (x > 700 && x < 900) continue; const w = 60 + rnd()*60, hh = 170 + rnd()*200; el('rect', {x, y:740-hh, width:w, height:hh, fill:'#2b1f4e'}, mid);
+    for (let yy = 740-hh+14; yy < 720; yy += 18) for (let xx = x+8; xx < x+w-10; xx += 14) if (rnd() < .3) el('rect', {x:xx, y:yy, width:7, height:9, fill:'#ffd58a', class:'twin'}, mid); }
+  el('rect', {x:730, y:250, width:140, height:500, fill:'url(#ctw)'}, hero);
+  el('path', {d:'M770 250V200A30 30 0 0 1 830 200V250', fill:'none', stroke:'#e8c37a', 'stroke-width':10}, hero);
+  el('rect', {x:797, y:150, width:6, height:50, fill:'#cfc7dd'}, hero); el('circle', {cx:800, cy:148, r:7, fill:'#ff5d73', class:'twin'}, hero);
+  for (let yy = 270; yy < 730; yy += 20) for (let xx = 742; xx < 860; xx += 16) el('rect', {x:xx, y:yy, width:9, height:11, fill: rnd() < .6 ? '#ffe2a0' : '#4a3a7a', class: rnd() < .3 ? 'twin' : ''}, hero);
+  const tl = el('text', {x:800, y:240, 'text-anchor':'middle', fill:'#ffe2a0', 'font-family':'Inter,sans-serif', 'font-weight':800, 'font-size':14, 'letter-spacing':3}, hero); tl.textContent = 'AI TOWER';
+  el('rect', {x:-100, y:735, width:1800, height:200, fill:'#140d28'}, near);
+  [110, 300, 480, 1130, 1320, 1500].forEach(px => { const hh = 170 + rnd()*90, c = '#140d28';
+    el('rect', {x:px - 12, y:740 - hh, width:24, height:hh, rx:12, fill:c}, near);
+    const la = 60 + rnd()*40, ra = 50 + rnd()*50;
+    el('path', {d:`M${px - 12} ${740 - hh*.45}h-34a12 12 0 0 1-12-12v-${la}`, stroke:c, 'stroke-width':20, fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round'}, near);
+    el('path', {d:`M${px + 12} ${740 - hh*.6}h30a12 12 0 0 0 12-12v-${ra}`, stroke:c, 'stroke-width':18, fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round'}, near); });
+  for (let x = -20; x < 1620; x += 120){ if (x > 600 && x < 1000) continue; el('rect', {x, y:690, width:90, height:50, fill:'#1d1433'}, near); }
+})();
+const scaleG = (g, s, ox = 800, oy = 700, dx = 0) => g.setAttribute('transform', `translate(${ox+dx} ${oy}) scale(${s}) translate(${-ox} ${-oy})`);
+function drawCity(t, p){
+  const z = ease(seg(p, .4, .58)), dx = RM ? 0 : Math.sin(t/4000)*8;
+  scaleG($('cFar'), 1 + z*.5, 800, 700, dx*.3); scaleG($('cMid'), 1 + z*1.4, 800, 700, dx*.6); scaleG($('cHero'), 1 + z*2.6, 800, 600, dx*.6); scaleG($('cNear'), 1 + z*3.5, 800, 760, dx);
+}
+
+/* tower with floors */
+const tsvg = $('towerSvg'); let floor = 0, manual = false;
+(function buildTower(){
+  tsvg.innerHTML = `<defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f86"/><stop offset=".6" stop-color="#8a6fb0"/><stop offset="1" stop-color="#e8a7a0"/></linearGradient>
+    <linearGradient id="tbody" x1="0" x2="1"><stop offset="0" stop-color="#2a2747"/><stop offset=".55" stop-color="#3b3766"/><stop offset="1" stop-color="#22203d"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#tsky)"/><g id="tAll"></g>`;
+  const g = $('tAll');
+  for (let x = 0; x < 1600; x += 60 + rnd()*40){ if (x > 560 && x < 1040) continue; const hh = 120 + rnd()*200; el('rect', {x, y:900-hh, width:50 + rnd()*40, height:hh, fill:'#5a4a86', opacity:.7}, g); }
+  el('rect', {x:640, y:120, width:320, height:780, fill:'url(#tbody)'}, g);
+  el('path', {d:'M760 120V60A40 40 0 0 1 840 60V120', fill:'none', stroke:'#e8c37a', 'stroke-width':12}, g);
+  el('rect', {x:782, y:120, width:36, height:780, fill:'#e8d9b8', opacity:.85}, g);
+  P.forEach((q, i) => {
+    const y = 640 - i*96, fg = el('g', {class:'fl', 'data-i':i, style:'cursor:pointer'}, g);
+    el('rect', {x:640, y, width:320, height:94, fill:'transparent', class:'flbg'}, fg);
+    for (let r = 0; r < 3; r++) for (let col = 0; col < 8; col++){ const xx = 652 + col*38 + (col >= 4 ? 34 : 0); if (xx > 940) continue; el('rect', {x:xx, y:y+10+r*28, width:26, height:18, rx:2, class:'flw', fill:'#4b4680'}, fg); }
+    el('line', {x1:630, x2:970, y1:y+94, y2:y+94, stroke:'#cfc7dd', 'stroke-width':3, opacity:.5}, fg);
+    const lab = el('text', {x:990, y:y+44, fill:'#fff', 'font-family':'Inter,sans-serif', 'font-weight':800, 'font-size':22, class:'fllab'}, fg); lab.textContent = `Floor ${i+1} · ${q.org}`;
+    const sub = el('text', {x:990, y:y+68, fill:'#e9e3f5', 'font-family':'Inter,sans-serif', 'font-size':16, class:'fllab'}, fg); sub.textContent = `${q.role} · ${q.year}`;
+    fg.addEventListener('click', () => pickFloor(i, true, true));
+  });
+  const lb = el('text', {x:800, y:760, 'text-anchor':'middle', fill:'#e8d9b8', 'font-family':'Inter,sans-serif', 'font-weight':700, 'font-size':18}, g); lb.textContent = 'LOBBY · 4 GOVERNANCE GATES · PhD IN AI';
+  el('rect', {x:700, y:790, width:200, height:110, fill:'#ffd58a', opacity:.55}, g);
+  $('floors').innerHTML = P.map((q, i) => ({q, i})).reverse().map(({q, i}) => `<button class="floorbtn" data-i="${i}"><b>Floor ${i+1} · ${q.org}</b><span>${q.role} · ${q.year}</span></button>`).join('');
+  $('floors').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pickFloor(+b.dataset.i, true, true)));
+})();
+function paintFloors(){
+  tsvg.querySelectorAll('.fl').forEach(fg => { const on = +fg.dataset.i === floor;
+    fg.querySelectorAll('.flw').forEach((w, k) => w.setAttribute('fill', on ? (k % 5 === 0 ? '#ffb86b' : '#ffe2a0') : '#4b4680'));
+    fg.querySelector('.flbg').setAttribute('fill', on ? 'rgba(255,213,107,.18)' : 'transparent');
+    fg.querySelectorAll('.fllab').forEach(t => t.setAttribute('opacity', on ? 1 : .45)); });
+  $('floors').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === floor));
+}
+function drawTower(t, p){
+  if (!manual){ const fi = Math.min(P.length - 1, Math.floor(seg(p, .58, .71)*P.length)); if (fi !== floor){ floor = fi; paintFloors(); renderRoom(); } }
+  const z = ease(seg(p, .7, .77)), fy = 640 - floor*96 + 47;
+  scaleG($('tAll'), 1 + z*5.5, 800, fy);
+}
+
+/* room */
+const rchar = person.cloneNode(true); rchar.removeAttribute('id'); rchar.querySelector('.desk').remove(); rchar.setAttribute('viewBox', '60 84 210 430'); rchar.setAttribute('aria-label', 'Lakshmi explaining the diagram');
+$('rchar').appendChild(rchar);
+(function(){ const g = $('rwinCity'); for (let x = 0; x < 300; x += 22 + rnd()*20){ const hh = 50 + rnd()*120; el('rect', {x, y:220-hh, width:20 + rnd()*14, height:hh, fill:'#2d2554'}, g); for (let yy = 230-hh; yy < 215; yy += 10) if (rnd() < .4) el('rect', {x:x+5, y:yy, width:4, height:5, fill:'#ffd58a'}, g); } el('circle', {cx:250, cy:40, r:16, fill:'#fde9c8'}, g); })();
+$('rtabs').innerHTML = P.map((q, i) => `<button role="tab" data-i="${i}">F${i+1} · ${q.org}</button>`).join('');
+$('rtabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pickFloor(+b.dataset.i, true)));
+let rType = null;
+function renderRoom(){
+  const q = P[floor];
+  $('rtabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === floor));
+  $('stitle').textContent = `Floor ${floor+1} · ${q.org} · ${q.title}`;
+  $('sdiag').innerHTML = diagram(q);
+  $('rstats').innerHTML = q.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  clearInterval(rType); const box = $('rbubble'); let i = 0; box.textContent = '';
+  if (RM) { box.textContent = q.say; return; }
+  rchar.classList.add('talking');
+  rType = setInterval(() => { box.textContent = q.say.slice(0, ++i); if (i >= q.say.length){ clearInterval(rType); rchar.classList.remove('talking'); } }, 24);
+}
+function pickFloor(i, isManual, go){
+  floor = i; if (isManual) manual = true; paintFloors(); renderRoom(); select(P[i].id);
+  if (go) scrollToP(.88);
+}
+
+/* narration + rail */
+const STOPS = [['Sky', .04], ['Globe', .28], ['City', .47], ['Tower', .64], ['Inside', .9]];
+$('rail').innerHTML = STOPS.map(([n], i) => `<button data-i="${i}"><i></i><span>${n}</span></button>`).join('');
+const scrollToP = v => { const top = J.getBoundingClientRect().top + scrollY; scrollTo({top: top + v*(J.offsetHeight - innerHeight), behavior: RM ? 'auto' : 'smooth'}); };
+$('rail').querySelectorAll('button').forEach(b => b.addEventListener('click', () => scrollToP(STOPS[+b.dataset.i][1])));
+const NARR = [
+  ['Flight LN-2026 ✈️ now boarding', 'Every pull request deserves a co-pilot.', "I build AI agents that review, fix and ship code, with a human always in charge."],
+  ['Route: Tirupati → Michigan → Phoenix', 'From a temple town to enterprise AI.', 'Grew up in Tirupati · M.S. in Information Systems in Michigan (2022) · now Lead AI Engineer in Phoenix'],
+  ['Now landing: Phoenix 🌵', 'Where I build agentic AI.', "It's 110°F outside. My agents stay cool. 😎"],
+  ['Going up 🛗 Pick your floor', 'Every floor is a system I built.', 'Elevator music generated by AI. Just kidding. Tap a floor, or keep scrolling.'],
+]
+let scene = -1;
+function setScene(si){
+  if (si === scene) return; scene = si; const n = $('narr');
+  $('rail').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === si));
+  if (si === 4){ n.classList.add('hide'); return; }
+  n.classList.add('hide'); setTimeout(() => { if (scene !== si) return; const [k, tt, x] = NARR[si]; $('nk').textContent = k; $('nt').textContent = tt; $('nx').textContent = x; n.classList.remove('hide'); }, 250);
+}
+
+/* main loop */
+function frame(t){
+  const r = J.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight){
+    const p = clamp(-r.top/(r.height - innerHeight), 0, 1);
+    const o = {sky: 1 - seg(p, .15, .21), globe: seg(p, .15, .21)*(1 - seg(p, .37, .42)), city: seg(p, .37, .42)*(1 - seg(p, .54, .59)), tower: seg(p, .54, .59)*(1 - seg(p, .72, .77)), room: seg(p, .72, .77)};
+    setL(L.sky, o.sky); setL(L.globe, o.globe); setL(L.city, o.city); setL(L.tower, o.tower); setL(L.room, o.room);
+    const pd = ease(seg(p, .1, .19)); setL(L.plane, 1 - seg(p, .16, .2));
+    if (o.sky > 0){ drawSky(t, p); const bob = RM ? 0 : Math.sin(t/650)*10, rot = RM ? 0 : Math.sin(t/900)*2;
+      $('plane').style.transform = `translate(${pd*18}vw, ${bob + pd*28}vh) scale(${1 - pd*.8}) rotate(${rot + pd*16}deg)`; }
+    if (o.globe > 0) drawGlobe(t, p);
+    if (o.city > 0) drawCity(t, p);
+    if (o.tower > 0 || o.room > 0) drawTower(t, p);
+    if (p < .5) manual = false;
+    setScene(p < .17 ? 0 : p < .38 ? 1 : p < .56 ? 2 : p < .74 ? 3 : 4);
+    $('cue').style.opacity = p > .02 ? 0 : 1;
+  }
+  requestAnimationFrame(frame);
+}
+paintFloors(); renderRoom(); select(P[0].id, false); requestAnimationFrame(frame);
+
+/* ---------- hanging rail ---------- */
+let rc = 0;
+const BULLETS = {elf:['Dashboards in ~15 s','Lives in Slack','In production'], sasha:['5 checks in 1 review','Auto fix PRs','Human merges'], crash:['1 click to a fix','Tracked by ID','LLM analysis'], orch:['Creator ≠ reviewer','Devin + Copilot','Audit in Postgres'], nl:['Talk to change code','2 journeys live','No tickets'], cicd:['Build → scan → deploy','Blue/green + rollback','Human gate']};
+$('hangs').innerHTML = P.map((q, i) => `<button class="hang" data-i="${i}" aria-label="${q.org}, ${q.role}"><span class="hook"></span><span class="thread"></span>
+  <span class="tag" style="background:linear-gradient(160deg,${q.c1},${q.c2})"><div class="yr">${q.year}</div><div class="co">${q.org}</div><div class="ro">${q.role}</div><ul>${BULLETS[q.id].map(b => `<li>${b}</li>`).join('')}</ul></span><span class="shadow"></span></button>`).join('');
+const hangs = [...$('hangs').children];
+function railTo(i){
+  rc = (i + P.length) % P.length;
+  hangs.forEach((h, k) => h.classList.toggle('center', k === rc));
+  $('rNow').textContent = `0${rc+1} / 0${P.length}`;
+}
+hangs.forEach((h, k) => h.addEventListener('click', () => k === rc ? pickFloor(rc, true, true) : railTo(k)));
+$('rPrev').addEventListener('click', () => railTo(rc - 1)); $('rNext').addEventListener('click', () => railTo(rc + 1));
+$('rGo').addEventListener('click', () => pickFloor(rc, true, true));
+railTo(0); addEventListener('resize', () => railTo(rc));
+
+/* ---------- data logistics (side view → ocean) ---------- */
+const LS = $('lside');
+LS.innerHTML = `<defs><linearGradient id="lsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ef"/><stop offset="1" stop-color="#ebe5db"/></linearGradient>
+  <pattern id="rib" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="none"/><path d="M6 0V10" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern></defs>
+  <rect width="1600" height="900" fill="url(#lsk)"/><g id="lw"></g>`;
+const W = $('lw');
+const box = (x, y, w, h, fill, label, parent, id) => { const g = el('g', id ? {id} : {}, parent); el('rect', {x, y, width:w, height:h, fill, rx:3}, g); el('rect', {x, y, width:w, height:h, fill:'url(#rib)'}, g); el('rect', {x, y, width:w, height:h, fill:'none', stroke:'rgba(0,0,0,.25)', 'stroke-width':2, rx:3}, g); if (label){ const t = el('text', {x:x + w/2, y:y + h/2 + 5, 'text-anchor':'middle', 'font-family':'Inter,sans-serif', 'font-weight':800, 'font-size':Math.min(15, w/12), fill:'#fff'}, g); t.textContent = label; } return g; };
+const txt = (x, y, s, size, fill, parent, anchor = 'start', weight = 800) => { const t = el('text', {x, y, 'font-family':'Inter,sans-serif', 'font-weight':weight, 'font-size':size, fill, 'text-anchor':anchor, 'letter-spacing':1}, parent); t.textContent = s; return t; };
+// ground, road, sea
+el('rect', {x:-1500, y:700, width:4850, height:220, fill:'#e3ddd2'}, W);
+el('rect', {x:-1500, y:700, width:4850, height:56, fill:'#cfc8bc'}, W);
+const dash = el('g', {}, W); for (let x = -1500; x < 3350; x += 80) el('rect', {x, y:726, width:40, height:5, fill:'#fff'}, dash);
+el('rect', {x:3350, y:730, width:4000, height:200, fill:'#2f6fb3'}, W);
+for (let x = 3360; x < 7300; x += 90) el('path', {d:`M${x} 760q20-8 40 0t40 0`, stroke:'#7fb3e6', 'stroke-width':3, fill:'none', class:'twin'}, W);
+el('rect', {x:3300, y:690, width:60, height:240, fill:'#9b9286'}, W);
+// yard: source containers
+const SRC = [['NULL POINTER','#b91c1c'], ['TIMEOUT','#dc2626'], ['OUT OF MEMORY','#991b1b'], ['APP NOT RESPONDING','#ef4444'], ['HTTP 500','#7f1d1d']];
+SRC.forEach(([n, c], i) => box(-460 + (i % 3)*230, 600 - Math.floor(i/3)*100, 220, 100, c, n, W));
+txt(-460, 450, 'PRODUCTION · CRASH REPORTS', 16, '#6b7280', W);
+// phone billboard with a crash
+el('rect', {x:-760, y:330, width:170, height:300, rx:26, fill:'#111827'}, W); el('rect', {x:-748, y:350, width:146, height:262, rx:16, fill:'#fee2e2'}, W);
+txt(-675, 440, '😵', 54, '#000', W, 'middle', 400); txt(-675, 490, 'App stopped', 17, '#991b1b', W, 'middle'); el('rect', {x:-720, y:520, width:90, height:30, rx:15, fill:'#dc2626', class:'twin'}, W); txt(-675, 541, 'CRASH', 13, '#fff', W, 'middle');
+el('rect', {x:-680, y:630, width:10, height:70, fill:'#6b7280'}, W);
+// sign posts
+[[1500,'🔔 SLACK · FIX REQUEST →'], [2300,'🧠 LANGGRAPH: PLAN · ANALYZE · FIX'], [3000,'PORT OF GITHUB']].forEach(([x, t]) => { el('rect', {x, y:560, width:6, height:140, fill:'#6b7280'}, W); el('rect', {x:x - 10, y:520, width:330, height:44, rx:6, fill:'#1f2937'}, W); txt(x + 155, 549, t, 15, '#fde68a', W, 'middle'); });
+// SASHA robot (replaces the reach stacker)
+const ST = el('g', {id:'lst'}, W);
+el('rect', {x:0, y:600, width:230, height:70, rx:16, fill:'#0e7c74'}, ST);
+el('rect', {x:18, y:500, width:110, height:96, rx:24, fill:'#e2f3f1', stroke:'#0e7c74', 'stroke-width':4}, ST);
+el('circle', {cx:50, cy:545, r:15, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, ST); el('circle', {cx:96, cy:545, r:15, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, ST);
+el('circle', {cx:54, cy:547, r:7, fill:'#134e4a', class:'reye'}, ST); el('circle', {cx:100, cy:547, r:7, fill:'#134e4a', class:'reye'}, ST);
+el('path', {d:'M56 574q17 12 34 0', stroke:'#134e4a', 'stroke-width':4, fill:'none', 'stroke-linecap':'round'}, ST);
+el('rect', {x:70, y:470, width:6, height:30, fill:'#134e4a'}, ST); el('circle', {cx:73, cy:466, r:9, fill:'#f43f5e', class:'twin'}, ST);
+[45, 185].forEach(cx => { el('circle', {cx, cy:680, r:32, fill:'#111827'}, ST); el('circle', {cx, cy:680, r:12, fill:'#9ca3af'}, ST); });
+txt(165, 642, 'SASHA', 18, '#fff', ST, 'middle'); txt(165, 660, 'ANALYZE', 11, '#ccfbf1', ST, 'middle');
+const BOOM = el('line', {stroke:'#134e4a', 'stroke-width':18, 'stroke-linecap':'round'}, W);
+const SPR = el('rect', {width:236, height:14, rx:3, fill:'#f59e0b'}, W);
+// the hero container: a crash that becomes a fix
+const CT = box(0, 0, 220, 100, '#dc2626', 'PAYMENTS CRASH', W, 'lct');
+// truck with a Slack-style notification
+const TR = el('g', {id:'ltr'}, W);
+el('rect', {x:0, y:640, width:400, height:16, fill:'#374151'}, TR); txt(195, 700, 'FIX REQUEST', 13, '#374151', TR, 'middle');
+el('path', {d:'M410 560h90q30 0 40 40l10 40v32h-140z', fill:'#111827'}, TR); el('rect', {x:430, y:575, width:60, height:40, rx:5, fill:'#93c5fd'}, TR);
+[40, 90, 300, 350, 480].forEach(cx => { el('circle', {cx, cy:680, r:26, fill:'#111827'}, TR); el('circle', {cx, cy:680, r:9, fill:'#d1d5db'}, TR); });
+const NB = el('g', {class:'nbub'}, TR); el('rect', {x:250, y:410, width:330, height:64, rx:14, fill:'#fff', stroke:'#e5e7eb', 'stroke-width':2}, NB); el('path', {d:'M440 474l14 18 6-18z', fill:'#fff'}, NB);
+el('rect', {x:262, y:422, width:40, height:40, rx:9, fill:'#4a154b'}, NB); txt(282, 449, '#', 22, '#fff', NB, 'middle');
+txt(314, 438, 'sasha-alerts · just now', 11, '#6b7280', NB, 'start', 700); txt(314, 459, '@SASHA fix the payments crash 🔧', 14, '#111827', NB, 'start', 700);
+// gantry = coding agent
+const GX = 3080;
+el('rect', {x:GX, y:230, width:22, height:470, fill:'#7c3aed'}, W); el('rect', {x:GX + 300, y:230, width:22, height:470, fill:'#7c3aed'}, W);
+el('rect', {x:GX - 120, y:220, width:1150, height:26, fill:'#6d28d9'}, W); el('path', {d:`M${GX + 11} 230L${GX + 160} 120L${GX + 311} 230`, stroke:'#6d28d9', 'stroke-width':12, fill:'none'}, W);
+txt(GX + 450, 210, '🤖 CODING AGENT · WRITES THE FIX', 16, '#4c1d95', W);
+const TRL = el('rect', {width:70, height:34, rx:4, fill:'#1f2937'}, W);
+const CB1 = el('line', {stroke:'#374151', 'stroke-width':3}, W), CB2 = el('line', {stroke:'#374151', 'stroke-width':3}, W);
+// ship = pull request
+const SH = el('g', {id:'lsh'}, W);
+el('path', {d:'M0 650H1050L990 790H60Z', fill:'#1f2937'}, SH); el('rect', {x:0, y:650, width:1050, height:14, fill:'#0e7c74'}, SH);
+txt(520, 740, 'PULL REQUEST #242 · CHECKS ✓', 24, '#e2e8f0', SH, 'middle');
+el('rect', {x:900, y:520, width:110, height:130, fill:'#f1f5f9'}, SH); el('rect', {x:915, y:540, width:80, height:20, fill:'#1e293b'}, SH);
+const CHK = ['TESTS ✓','SECRET SCAN ✓','IMAGE SCAN ✓','CODE QUALITY ✓','SASHA REVIEW ✓','SIGNED ✓'], CC = ['#16a34a','#0e7c74','#2563eb','#15803d','#0891b2','#4d7c0f'];
+for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) if (!(r === 0 && c === 1)) box(60 + c*240, 550 - r*100, 220, 100, CC[r*3 + c], CHK[r*3 + c], SH);
+txt(1060, 600, '→ PRODUCTION', 20, '#1f2937', SH);
+
+
+const LOGI = $('logi');
+const LCAP = [
+  ['Step 1 · Detect', 'A crash lands in production', 'Mobile crash reports arrive from the error tracker. Nobody has to dig through stack traces by hand.'],
+  ['Step 2 · Analyze', 'SASHA picks it up', 'An engineer clicks Fix. My analysis workflow reads the crash and the code, and decides if it is safely fixable.'],
+  ['Step 3 · Notify', 'Everyone stays in the loop', 'Status flows as Kafka events: Slack and the UI update live, and Postgres keeps the audit trail.'],
+  ['Step 4 · Fix', 'A coding agent writes the fix', 'The red crash goes in, a green, tested fix comes out, packaged as a pull request.'],
+  ['Step 5 · Review & ship', 'Human-reviewed, then shipped', 'SASHA reviews the PR, checks run, a person approves and merges, and one-touch delivery takes it to production.'],
+]
+let lsc = -1;
+function setLCap(i, light){ const c = $('lcap'); c.classList.toggle('light', !!light); if (i === lsc) return; lsc = i; c.classList.add('hide'); setTimeout(() => { if (lsc !== i) return; const [k, t, x] = LCAP[i]; $('lk').textContent = k; $('lt').textContent = t; $('lx').textContent = x; c.classList.remove('hide'); }, 200); }
+function drawOcean(t, q){
+  const cv = $('ocean'), [c, w, h] = fit(cv);
+  c.fillStyle = '#1846a6'; c.fillRect(0, 0, w, h);
+  const off = (RM ? 0 : t*.06) + q*1600;
+  c.strokeStyle = 'rgba(160,200,255,.22)'; c.lineWidth = 2;
+  for (let y = -40; y < h + 40; y += 34){ c.beginPath(); for (let x = 0; x <= w; x += 24){ const yy = y + ((off*.6) % 34) + Math.sin(x/70 + y*.07 + off/90)*6; x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); }
+  const cx = w/2, sy = h*.5, sl = Math.min(h*.62, 520), sw = sl*.2;
+  for (let k = 0; k < 90; k++){ const d = (k*13 + (RM ? 0 : t*.12)) % (h - sy); const spread = d*.38; const a = 1 - d/(h - sy);
+    c.fillStyle = `rgba(255,255,255,${a*.5})`; const jitter = Math.sin(k*91.7)*8;
+    c.beginPath(); c.arc(cx - spread + jitter, sy + sl/2 + d, 3 + d*.02, 0, 7); c.fill(); c.beginPath(); c.arc(cx + spread - jitter, sy + sl/2 + d, 3 + d*.02, 0, 7); c.fill(); }
+  c.save(); c.translate(cx, sy);
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(0, -sl/2 - 6, sw*.7, 16, 0, 0, 7); c.fill();
+  c.fillStyle = '#e2e8f0'; c.beginPath(); c.moveTo(0, -sl/2 - 20); c.quadraticCurveTo(sw/2 + 8, -sl/2 + 30, sw/2, -sl/2 + 80); c.lineTo(sw/2, sl/2); c.lineTo(-sw/2, sl/2); c.lineTo(-sw/2, -sl/2 + 80); c.quadraticCurveTo(-sw/2 - 8, -sl/2 + 30, 0, -sl/2 - 20); c.fill();
+  const cols = ['#ef4444','#2563eb','#f59e0b','#16a34a','#ec4899','#f8fafc','#9333ea'];
+  const rows = Math.floor((sl - 140)/26), cw = (sw - 16)/4;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < 4; k++){ c.fillStyle = cols[(r*5 + k*3) % cols.length]; c.fillRect(-sw/2 + 8 + k*cw + 1, -sl/2 + 70 + r*26, cw - 2, 23); }
+  c.fillStyle = '#334155'; c.fillRect(-sw/2 + 4, sl/2 - 50, sw - 8, 40);
+  c.restore();
+}
+function logiFrame(t){
+  const r = LOGI.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
+  const q = clamp(-r.top/(r.height - innerHeight), 0, 1);
+  const a = ease(seg(q, 0, .1)), b = seg(q, .1, .28), cc = ease(seg(q, .28, .52)), d = seg(q, .52, .74), e = ease(seg(q, .74, .86)), o = seg(q, .84, .9);
+  const sx = lerp(-700, 160, a) + ease(seg(q, .1, .28))*120;
+  $('lst').setAttribute('transform', `translate(${sx} 0)`);
+  const tx = lerp(800, 2960, cc), shipX = 3400 + e*1400;
+  // container path
+  let x, y;
+  if (q < .1) { x = 500; y = 600; }
+  else if (q < .28) { const b1 = ease(seg(b, 0, .35)), b2 = ease(seg(b, .35, .75)), b3 = ease(seg(b, .75, 1)); x = lerp(500, tx + 40, b2); y = 600 - b1*190 + b3*130; }
+  else if (q < .52) { x = tx + 40; y = 540; }
+  else { const d1 = ease(seg(d, 0, .3)), d2 = ease(seg(d, .3, .7)), d3 = ease(seg(d, .7, 1)); const dest = shipX + 300; x = lerp(tx + 40, dest, d2); y = 540 - d1*230 + d3*240; if (q > .74) x = shipX + 300; }
+  $('lct').setAttribute('transform', `translate(${x} ${y})`);
+  const fixed = q > .62; const cr = $('lct').querySelector('rect'), ctt = $('lct').querySelector('text');
+  if (cr.dataset.f !== String(fixed)){ cr.dataset.f = fixed; cr.setAttribute('fill', fixed ? '#16a34a' : '#dc2626'); ctt.textContent = fixed ? 'FIX PATCH ✓' : 'PAYMENTS CRASH'; }
+  $('ltr').setAttribute('transform', `translate(${tx + (q > .74 ? -e*900 : 0)} 0)`);
+  $('lsh').setAttribute('transform', `translate(${shipX} 0)`);
+  // boom (only while stacker carries)
+  const carrying = q < .3; BOOM.style.display = SPR.style.display = carrying ? '' : 'none';
+  if (carrying){ const holding = q > .1 && q < .28 || q <= .1; BOOM.setAttribute('x1', sx + 200); BOOM.setAttribute('y1', 600); BOOM.setAttribute('x2', holding ? x + 110 : sx + 420); BOOM.setAttribute('y2', holding ? y - 8 : 470); SPR.setAttribute('x', (holding ? x : sx + 310) - 8); SPR.setAttribute('y', (holding ? y : 478) - 16); }
+  // gantry trolley + cables
+  const trolX = q < .52 ? GX + 140 : x + 75; TRL.setAttribute('x', trolX); TRL.setAttribute('y', 246);
+  const showC = q >= .52 && q <= .74; CB1.style.display = CB2.style.display = showC ? '' : 'none';
+  if (showC){ CB1.setAttribute('x1', trolX + 15); CB1.setAttribute('y1', 280); CB1.setAttribute('x2', x + 40); CB1.setAttribute('y2', y); CB2.setAttribute('x1', trolX + 55); CB2.setAttribute('y1', 280); CB2.setAttribute('x2', x + 180); CB2.setAttribute('y2', y); }
+  // camera
+  const cam = clamp(x + 110 - 800, -900, 4300);
+  W.setAttribute('transform', `translate(${-cam} 0)`);
+  dash.setAttribute('transform', `translate(${(RM ? 0 : -(t*.2) % 80)} 0)`);
+  // ocean crossfade + callouts
+  const oc = $('ocean'); oc.style.opacity = o; oc.style.visibility = o > 0 ? 'visible' : 'hidden';
+  if (o > 0) drawOcean(t, q);
+  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .88 + i*.025));
+  const step = q < .1 ? 0 : q < .28 ? 1 : q < .52 ? 2 : q < .8 ? 3 : 4; setLCap(step, o > .5);
+  const ST_ = ['DETECTED','ANALYZING','FIX REQUESTED','CODING','MERGED ✓'], SC_ = ['#dc2626','#0e7c74','#7c3aed','#f59e0b','#16a34a'];
+  $('lsv').textContent = ST_[step]; $('lsv').style.color = o > .5 ? '#bbf7d0' : SC_[step]; $('lspeed').style.color = o > .5 ? '#dbeafe' : '';
+  $('lsl').textContent = 'FIX REQUEST FX-1042'; $('lsu').textContent = step < 4 ? 'live status via Kafka' : 'reviewed & merged by a human';
+  const narrow = innerWidth < 700; ['t1','t2','t3','t4'].forEach((id, i) => $(id).classList.toggle('on', q > .24 + i*.12 && o < .5 && (!narrow || q < .36 + i*.12 || i === 3)));
+  ['t1','t2','t3','t4'].forEach((id, i) => { $(id).style.display = narrow && !(q > .24 + i*.12 && (q < .36 + i*.12 || i === 3)) ? 'none' : ''; });
+}
+(function loop2(t){ logiFrame(t); requestAnimationFrame(loop2); })(0);
+
+/* ---------- toolbox cord ---------- */
+makeCord($('toolCord'), () => { const t = $('tool'); const on = !t.classList.contains('lit'); t.classList.toggle('lit', on); $('tttl').textContent = on ? '✨ Lights on! Here is my toolbox' : "💡 It's dark in here… pull the cord"; if (on) { t.classList.remove('drop'); void t.offsetWidth; t.classList.add('drop'); } });
+new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { setTimeout(() => { const t = $('tool'); if (!t.classList.contains('lit')) { t.classList.add('lit','drop'); $('tttl').textContent = '✨ Lights on! Here is my toolbox'; } }, 3500); o.disconnect(); } }); }, {threshold:.6}).observe($('tool'));
+
+/* ---------- band counters ---------- */
+new IntersectionObserver((es, o) => { es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('[data-count]').forEach(el => { el.dataset.to = el.dataset.count; el.dataset.suf = el.dataset.suffix; }); countUp(e.target); o.disconnect(); } }); }, {threshold:.5}).observe($('band'));
+}
+</script>
+</body>
+</html>
