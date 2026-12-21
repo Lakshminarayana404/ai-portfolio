@@ -205,6 +205,13 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 .rail.dark button{color:var(--ink)}
 @media(max-width:700px){.rail{display:none}}
 .scrollcue{position:absolute;left:50%;top:5%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:13px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:999px;z-index:6;animation:nudge 1.8s infinite;transition:opacity .4s}
+.tzs{position:absolute;right:clamp(12px,4vw,60px);top:12%;display:grid;gap:8px;z-index:5;opacity:0;transition:opacity .4s;pointer-events:none}
+.tzs.on{opacity:1}
+.tzc{display:flex;align-items:center;gap:10px;background:rgba(10,12,40,.72);border:1px solid rgba(94,234,212,.35);border-radius:14px;padding:8px 12px;color:#e2e8f0;min-width:230px}
+.tzc .fl{font-size:22px}.tzc b{display:block;font:800 18px Inter,sans-serif;color:#fff}.tzc span{font-size:12px;opacity:.8}
+.tzc .st{margin-left:auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#134e4a;color:#5eead4}.tzc .st.off{background:#312e81;color:#c7d2fe}
+.tzlead{font:800 12px Inter,sans-serif;letter-spacing:.14em;color:#5eead4;text-align:right}
+@media(max-width:700px){.tzs{top:auto;bottom:30%;right:8px}.tzc{min-width:0;padding:6px 10px}.tzc b{font-size:15px}}
 /* ---------- hanging rail ---------- */
 .railsec{position:relative;padding:20px 0 10px;overflow:hidden}
 .rod{position:relative;height:14px;margin:30px 0 0;background:linear-gradient(#e5e7eb,#9ca3af);border-radius:7px;box-shadow:0 4px 8px rgba(0,0,0,.12)}
@@ -470,20 +477,22 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       <div class="layer plane-wrap" id="planeL" aria-hidden="true">
         <svg id="plane" viewBox="0 0 520 200">
           <path d="M8 100h70" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" opacity=".7"/>
-          <g id="banner"><path d="M-170 74h160l10 14-10 14h-160z" fill="#c2416b"/><text x="-90" y="93" text-anchor="middle" font-family="Inter" font-weight="800" font-size="15" fill="#fff">PR ✓ merged</text><path d="M0 88L92 96" stroke="#fff" stroke-width="1.5"/></g>
+          <g id="banner"><path d="M-170 74h160l10 14-10 14h-160z" fill="#c2416b"/><text x="-90" y="93" text-anchor="middle" font-family="Inter" font-weight="800" font-size="13" fill="#fff">Crew: 🇮🇳 🇬🇧 🇺🇸</text><path d="M0 88L92 96" stroke="#fff" stroke-width="1.5"/></g>
           <path d="M92 92C92 78 120 70 160 70H400C450 70 500 84 512 98C500 112 450 122 400 122H160C120 122 92 108 92 92Z" fill="#f8fafc"/>
           <path d="M400 70C450 70 500 84 512 98H430Z" fill="#dbe4f0"/>
-          <path d="M470 84c14 2 28 7 36 12h-30z" fill="#1e293b"/>
+          <path d="M490 86c8 2 14 6 18 10h-16z" fill="#1e293b"/>
           <path d="M120 72L96 22h34l52 50z" fill="#0e7c74"/><text x="122" y="56" font-family="Fraunces,Georgia" font-weight="800" font-size="18" fill="#fff">LN</text>
           <path d="M240 104L190 170h40l90-66z" fill="#cbd5e1"/><path d="M250 80L220 40h28l60 40z" fill="#e2e8f0"/>
           <rect x="230" y="150" width="46" height="16" rx="8" fill="#94a3b8"/>
-          <g fill="#93c5fd"><circle cx="200" cy="88" r="5"/><circle cx="222" cy="88" r="5"/><circle cx="244" cy="88" r="5"/><circle cx="266" cy="88" r="5"/><circle cx="334" cy="88" r="5"/><circle cx="356" cy="88" r="5"/><circle cx="378" cy="88" r="5"/><circle cx="400" cy="88" r="5"/></g>
-          <circle cx="300" cy="90" r="15" fill="#bfdbfe" stroke="#fff" stroke-width="3"/>
-          <g transform="translate(288 76) scale(.27)" id="planeFace"></g>
+          <g id="crew"></g>
+          <circle cx="470" cy="90" r="15" fill="#bfdbfe" stroke="#fff" stroke-width="3"/>
+          <g id="planeFace"></g><rect x="459" y="72" width="22" height="6" rx="2" fill="#1e293b"/><circle cx="470" cy="73" r="2.5" fill="#fbbf24"/>
+          <text x="470" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="10" fill="#0e7c74">CAPTAIN</text>
           <path d="M92 104h420" stroke="#c2416b" stroke-width="5"/>
         </svg>
       </div>
       <canvas id="globeCv" class="layer" aria-hidden="true"></canvas>
+      <div class="tzs" id="tzs" aria-hidden="true"></div>
       <div class="layer" id="cityL"><svg id="citySvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
       <div class="layer" id="towerL">
         <svg id="towerSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -807,7 +816,12 @@ function fit(cv){ const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !=
 let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 
 /* plane face */
-$('planeFace').outerHTML = face.replace('width="46" height="46"', 'x="287" y="76" width="26" height="29"');
+$('planeFace').outerHTML = face.replace('width="46" height="46"', 'x="457" y="76" width="26" height="29"');
+(function crew(){ const g = $('crew'), skins = ['#c98e6e','#e0a985','#8d5a3b','#f1c7a6','#b07452','#d9a07f','#a86b4b','#efc2a0'], hair = ['#1f1512','#3b2a20','#111','#7a4a2a','#1f1512','#5b3a24','#111','#2b1b17'], flags = ['🇮🇳','🇬🇧','🇺🇸','🇮🇳','🇬🇧','🇮🇳','🇺🇸','🇮🇳'];
+  [196,224,252,280,320,348,376,404].forEach((x, i) => { el('circle', {cx:x, cy:88, r:10, fill:'#bfdbfe', stroke:'#fff', 'stroke-width':2}, g);
+    el('circle', {cx:x, cy:90, r:6, fill:skins[i]}, g); el('path', {d:`M${x-6} 89q0-8 6-8t6 8q-3-4-6-4t-6 4z`, fill:hair[i]}, g);
+    el('circle', {cx:x-2, cy:90, r:.9, fill:'#111'}, g); el('circle', {cx:x+2, cy:90, r:.9, fill:'#111'}, g);
+    const t = el('text', {x, y:74, 'text-anchor':'middle', 'font-size':9}, g); t.textContent = flags[i]; }); })();
 
 /* sky clouds */
 const puffs = Array.from({length: 110}, () => ({x:(rnd()-.5)*7, y:.15 + rnd()*1.1, z:rnd()*10, r:.5 + rnd()*.9, w:rnd()}));
@@ -834,7 +848,8 @@ function drawSky(t, p){
 /* globe */
 const gpts = []; for (let lat = -78; lat <= 78; lat += 3.4) { const n = Math.max(6, Math.round(360*Math.cos(lat*Math.PI/180)/3.4)); for (let i = 0; i < n; i++) gpts.push([lat, i*360/n]); }
 const stars = Array.from({length: 160}, () => [rnd(), rnd(), rnd()]);
-const PINS = [{n:'Tirupati, India', s:'Where it all started', ll:[13.63, 79.42]}, {n:'Michigan', s:'M.S. Information Systems · 2022', ll:[43.6, -84.77]}, {n:'Phoenix', s:'Lead AI Engineer · American Express', ll:[33.45, -112.07]}];
+const PINS = [{n:'🇮🇳 India', s:'Hometown (Tirupati) · India engineers', ll:[13.63, 79.42], tz:'Asia/Kolkata'}, {n:'Michigan', s:'M.S. Information Systems · 2022', ll:[43.6, -84.77]}, {n:'🇺🇸 Phoenix', s:'Me · leading the crew', ll:[33.45, -112.07], tz:'America/Phoenix'}, {n:'🇬🇧 United Kingdom', s:'UK engineers', ll:[51.5, -0.12], tz:'Europe/London'}];
+const tzNow = tz => { try { return new Date().toLocaleTimeString('en-US', {timeZone:tz, hour:'numeric', minute:'2-digit'}); } catch(e){ return ''; } };
 const R2D = Math.PI/180;
 const vec = ([lat, lon]) => [Math.cos(lat*R2D)*Math.sin(lon*R2D), Math.sin(lat*R2D), Math.cos(lat*R2D)*Math.cos(lon*R2D)];
 function projV(v, lonC, latC, R, cx, cy, alt = 1){
@@ -866,12 +881,20 @@ function drawGlobe(t, p){
     for (let s = 0; s <= pr*N; s++){ const u = s/N, v = slerp(A[i], A[j], u); const [x, y, z] = projV(v, lonC, latC, R, cx, cy, 1 + .16*Math.sin(Math.PI*u)); if (z < 0) { last = null; continue; } if (!last) c.moveTo(x, y); else c.lineTo(x, y); last = [x, y]; }
     c.stroke(); if (last && pr < 1){ c.fillStyle = '#fff'; c.beginPath(); c.arc(last[0], last[1], 5, 0, 7); c.fill(); } c.shadowBlur = 0;
   });
+  // follow-the-sun team links: Phoenix ↔ UK ↔ India ↔ Phoenix
+  const tp = seg(p, .3, .36);
+  if (tp > 0) [[2, 3], [3, 0], [0, 2]].forEach(([i, j], n) => {
+    c.setLineDash([6, 7]); c.lineWidth = 2; c.strokeStyle = `rgba(94,234,212,${.85*tp})`; c.beginPath(); let started = false; const N = 50;
+    for (let s_ = 0; s_ <= N; s_++){ const u = s_/N, v = slerp(A[i], A[j], u); const [x, y, z] = projV(v, lonC, latC, R, cx, cy, 1 + .12*Math.sin(Math.PI*u)); if (z < 0){ started = false; continue; } if (!started){ c.moveTo(x, y); started = true; } else c.lineTo(x, y); }
+    c.stroke(); c.setLineDash([]);
+    const u = ((RM ? .5 : t/2400) + n/3) % 1, v = slerp(A[i], A[j], u), [x, y, z] = projV(v, lonC, latC, R, cx, cy, 1 + .12*Math.sin(Math.PI*u));
+    if (z > 0){ c.fillStyle = '#5eead4'; c.shadowColor = '#5eead4'; c.shadowBlur = 10; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); c.shadowBlur = 0; } });
   c.textAlign = 'left';
   PINS.forEach((q, i) => { const [x, y, z] = projV(A[i], lonC, latC, R, cx, cy); if (z <= .05) return;
     const pulse = RM ? 0 : (t/900 + i*.3) % 1;
     c.strokeStyle = `rgba(251,113,133,${1 - pulse})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 6 + pulse*16, 0, 7); c.stroke();
     c.fillStyle = '#fb7185'; c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill();
-    if (dive < .5){ c.globalAlpha = 1 - dive*2; c.fillStyle = 'rgba(10,10,30,.72)'; const t1 = q.n, t2 = q.s; c.font = '700 14px Inter,sans-serif'; const tw = Math.max(c.measureText(t1).width, (c.font = '12px Inter,sans-serif', c.measureText(t2).width)) + 20;
+    if (dive < .5){ c.globalAlpha = 1 - dive*2; c.fillStyle = 'rgba(10,10,30,.72)'; const t1 = q.n, t2 = q.tz ? `${q.s} · ${tzNow(q.tz)}` : q.s; c.font = '700 14px Inter,sans-serif'; const tw = Math.max(c.measureText(t1).width, (c.font = '12px Inter,sans-serif', c.measureText(t2).width)) + 20;
       c.beginPath(); c.roundRect ? c.roundRect(x + 12, y - 34, tw, 42, 8) : c.rect(x + 12, y - 34, tw, 42); c.fill();
       c.fillStyle = '#fff'; c.font = '700 14px Inter,sans-serif'; c.fillText(t1, x + 22, y - 15); c.fillStyle = '#fcd34d'; c.font = '12px Inter,sans-serif'; c.fillText(t2, x + 22, y); c.globalAlpha = 1; }
   });
@@ -975,8 +998,8 @@ $('rail').innerHTML = STOPS.map(([n], i) => `<button data-i="${i}"><i></i><span>
 const scrollToP = v => { const top = J.getBoundingClientRect().top + scrollY; scrollTo({top: top + v*(J.offsetHeight - innerHeight), behavior: RM ? 'auto' : 'smooth'}); };
 $('rail').querySelectorAll('button').forEach(b => b.addEventListener('click', () => scrollToP(STOPS[+b.dataset.i][1])));
 const NARR = [
-  ['Flight LN-2026 ✈️ now boarding', 'Every pull request deserves a co-pilot.', "I build AI agents that review, fix and ship code, with a human always in charge."],
-  ['Route: Tirupati → Michigan → Phoenix', 'From a temple town to enterprise AI.', 'Grew up in Tirupati · M.S. in Information Systems in Michigan (2022) · now Lead AI Engineer in Phoenix'],
+  ['Flight LN-2026 ✈️ · Captain Lakshmi speaking', 'One crew. Three time zones.', 'I lead a team of 7–8 engineers across India, the UK and the US, building AI agents that review, fix and ship code.'],
+  ['Follow the sun 🌍 India → UK → US', 'My team never stops. (I do sleep.)', 'India hands off to the UK, the UK hands off to the US. Born in Tirupati, M.S. in Michigan, now leading from Phoenix.'],
   ['Now landing: Phoenix 🌵', 'Where I build agentic AI.', "It's 110°F outside. My agents stay cool. 😎"],
   ['Going up 🛗 Pick your floor', 'Every floor is a system I built.', 'Elevator music generated by AI. Just kidding. Tap a floor, or keep scrolling.'],
 ]
@@ -988,6 +1011,12 @@ function setScene(si){
   n.classList.add('hide'); setTimeout(() => { if (scene !== si) return; const [k, tt, x] = NARR[si]; $('nk').textContent = k; $('nt').textContent = tt; $('nx').textContent = x; n.classList.remove('hide'); }, 250);
 }
 
+
+/* live team clocks on the globe */
+const TZS = [['🇮🇳','India','Asia/Kolkata'],['🇬🇧','United Kingdom','Europe/London'],['🇺🇸','Phoenix (me)','America/Phoenix']];
+function paintTz(){ $('tzs').innerHTML = '<div class="tzlead">MY CREW · LIVE</div>' + TZS.map(([f, n, tz]) => { let h = 12; try { h = +new Date().toLocaleString('en-US', {timeZone:tz, hour:'numeric', hour12:false}); } catch(e){} const on = h >= 9 && h < 19;
+  return `<div class="tzc"><span class="fl">${f}</span><div><b>${tzNow(tz)}</b><span>${n}</span></div><span class="st ${on ? '' : 'off'}">${on ? 'on shift' : 'handed off 🌙'}</span></div>`; }).join(''); }
+paintTz(); setInterval(paintTz, 30000);
 /* main loop */
 function frame(t){
   const r = J.getBoundingClientRect();
@@ -999,6 +1028,7 @@ function frame(t){
     if (o.sky > 0){ drawSky(t, p); const bob = RM ? 0 : Math.sin(t/650)*10, rot = RM ? 0 : Math.sin(t/900)*2;
       $('plane').style.transform = `translate(${pd*18}vw, ${bob + pd*28}vh) scale(${1 - pd*.8}) rotate(${rot + pd*16}deg)`; }
     if (o.globe > 0) drawGlobe(t, p);
+    $('tzs').classList.toggle('on', o.globe > .6 && p > .22);
     if (o.city > 0) drawCity(t, p);
     if (o.tower > 0 || o.room > 0) drawTower(t, p);
     if (p < .5) manual = false;
