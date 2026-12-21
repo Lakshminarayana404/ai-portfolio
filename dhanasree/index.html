@@ -205,6 +205,46 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 .rail.dark button{color:var(--ink)}
 @media(max-width:700px){.rail{display:none}}
 .scrollcue{position:absolute;left:50%;top:5%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:13px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:999px;z-index:6;animation:nudge 1.8s infinite;transition:opacity .4s}
+/* ---------- hanging rail ---------- */
+.railsec{position:relative;padding:20px 0 10px;overflow:hidden}
+.rod{position:relative;height:14px;margin:30px 0 0;background:linear-gradient(#e5e7eb,#9ca3af);border-radius:7px;box-shadow:0 4px 8px rgba(0,0,0,.12)}
+.rod:before,.rod:after{content:"";position:absolute;top:-30px;width:3px;height:30px;background:#9ca3af}.rod:before{left:8%}.rod:after{right:8%}
+.hangs{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,28px);margin-top:-7px;min-height:430px;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.hang{flex:none;width:clamp(170px,19vw,230px);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite;cursor:pointer;transition:width .5s,opacity .5s,filter .5s;filter:saturate(.7);opacity:.75;background:none;border:0;padding:0;font:inherit;color:inherit}
+.hang:nth-child(2n){animation-delay:-1.2s}.hang:nth-child(3n){animation-delay:-2.1s}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.hang.center{width:clamp(220px,26vw,310px);opacity:1;filter:none;animation-duration:4.5s}
+.hang .hook{width:26px;height:30px;border:4px solid #6b7280;border-bottom:none;border-radius:14px 14px 0 0;margin-bottom:-2px}
+.hang .thread{width:2px;height:40px;background:#6b7280}
+.hang .tag{width:100%;border-radius:18px;padding:18px 18px 16px;color:#fff;text-align:left;box-shadow:0 26px 40px -18px rgba(30,20,50,.45);position:relative}
+.hang .tag:before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f5efe6;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.hang .tag .yr{font:800 46px/1 var(--serif);opacity:.95;margin-top:14px}
+.hang .tag .co{font-weight:800;font-size:18px;margin-top:8px}.hang .tag .ro{font-size:13px;opacity:.85}
+.hang .tag ul{margin:12px 0 0;padding:0 0 0 16px;font-size:12.5px;opacity:.92}
+.hang .shadow{width:60%;height:12px;border-radius:50%;background:rgba(30,20,50,.18);filter:blur(4px);margin-top:24px}
+.railnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+.railnav .now{font-weight:800;white-space:nowrap}
+@media(max-width:700px){.hangs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;min-height:400px}.hang{scroll-snap-align:center}.lspeed{display:none}}
+.railnav .explore{width:auto;border-radius:999px;padding:0 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+/* ---------- data logistics ---------- */
+#logi{height:620vh;position:relative}
+.lstage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f4f1ec}
+.lstage svg.side,.lstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lcap{position:absolute;left:clamp(16px,5vw,70px);top:8%;max-width:min(460px,82vw);z-index:3;transition:opacity .3s;background:rgba(244,241,236,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px 20px;border-radius:18px}
+.lcap .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.lcap .t{font:800 clamp(28px,4vw,52px)/1.02 var(--sans);letter-spacing:-1px;margin:6px 0 8px;text-transform:uppercase}
+.lcap .x{color:var(--muted);font-size:15px}
+.lcap.light{background:rgba(8,30,90,.4)}.lcap.light .t{color:#fff}.lcap.light .x{color:#dbeafe}.lcap.light .k{color:#fde68a}
+.lcap.hide{opacity:0}
+.lspeed{position:absolute;right:clamp(16px,4vw,60px);top:9%;font:700 12px ui-monospace,Menlo,monospace;color:#6b7280;z-index:3;text-align:right}
+.lspeed b{display:block;font:800 30px var(--sans);color:var(--ink)}
+.callout{position:absolute;width:min(260px,40vw);color:#fff;z-index:3;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.callout.on{opacity:1;transform:none}
+.callout b{display:block;font-size:clamp(15px,1.8vw,20px);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 4px}
+.callout span{font-size:13px;color:#dbeafe}
+.callout i{font-style:normal;font-size:24px}
+@media(max-width:700px){.callout{width:42vw}.callout span{display:none}}
 /* ---------- toolbox ---------- */
 .tool{position:relative;border-radius:26px;background:#2a2536;padding:112px clamp(16px,3vw,34px) 34px;overflow:hidden;transition:background .6s}
 .tool .tbulb{position:absolute;left:50%;top:-10px;transform:translateX(-50%);text-align:center;pointer-events:none}
@@ -241,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
 <div class="wrap">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top">Dhanasree<span>.</span></a>
-    <a href="#journey">Journey</a><a href="#toolbox" class="hide-sm">Toolbox</a><a href="#contact">Contact</a>
+    <a href="#journey">Journey</a><a href="#rail-sec" class="hide-sm">Projects</a><a href="#logi" class="hide-sm">Pipeline</a><a href="#contact">Contact</a>
     <span class="time hide-sm" id="clock">Los Angeles</span>
   </nav>
 
@@ -349,6 +389,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     <div><b>GCP · Azure</b><span>both clouds, in production</span></div>
   </div>
 
+  <section class="railsec" id="rail-sec" aria-label="My projects on the rail">
+    <div class="sec-h"><div><div class="kick">The collection</div><h2>My work, on the rail</h2></div><p>Four companies, four data platforms. Slide the rail, then explore a project.</p></div>
+    <div class="rod"></div>
+    <div class="hangs" id="hangs"></div>
+    <div class="railnav"><button id="rPrev" aria-label="Previous project">‹</button><span class="now" id="rNow">04 / 04</span><button id="rNext" aria-label="Next project">›</button><button class="explore" id="rGo">Explore this floor →</button></div>
+  </section>
   <!-- ================= JOURNEY ================= -->
   </div>
   <section id="journey" aria-label="My career journey, told as a flight">
@@ -393,6 +439,20 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
   <div class="wrap">
   <section id="work"><article class="detail" id="detail" aria-live="polite"></article></section>
 
+  </div>
+  <section id="logi" aria-label="How my data travels, told as logistics">
+    <div class="lstage" id="lstage">
+      <svg class="side" id="lside" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <canvas id="ocean" aria-hidden="true"></canvas>
+      <div class="lcap" id="lcap"><div class="k" id="lk"></div><div class="t" id="lt"></div><div class="x" id="lx"></div></div>
+      <div class="lspeed" id="lspeed"><span id="lsl">INGESTION RATE</span><b id="lsv">0</b><span id="lsu">events / sec</span></div>
+      <div class="callout" id="co1" style="left:6%;top:30%"><i>🔁</i><b>Reliable reruns</b><span>Lookback window + MERGE instead of append, so reruns never duplicate.</span></div>
+      <div class="callout" id="co2" style="right:6%;top:30%;text-align:right"><i>⏰</i><b>Always on time</b><span>Airflow DAGs with dependencies, retries and error handling.</span></div>
+      <div class="callout" id="co3" style="left:6%;top:62%"><i>🔒</i><b>Governed cargo</b><span>HIPAA and PHI handled under strict access controls.</span></div>
+      <div class="callout" id="co4" style="right:6%;top:62%;text-align:right"><i>📦</i><b>Delivered</b><span>Curated BigQuery data for 200+ analysts, plus SQL Server and SFTP.</span></div>
+    </div>
+  </section>
+  <div class="wrap">
   <!-- ================= TOOLBOX ================= -->
   <section id="toolbox">
     <div class="sec-h"><div><div class="kick">Toolbox</div><h2>Switch on my skills</h2></div><p>The tools I use every day, from streaming to warehouses to GenAI data.</p></div>
@@ -817,6 +877,141 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 paintFloors(); renderRoom(); select('cvs', false); requestAnimationFrame(frame);
+
+/* ---------- hanging rail ---------- */
+let rc = 3;
+const BULLETS = {paypal:['2B+ events a day','Fraud detection < 1s','Pub/Sub · Dataflow'], jpm:['Batch time −40%','Cloud cost −20%','Event Hubs · Spark'], dhs:['Bronze → Silver → Gold','Public DHS dashboards','Databricks · ADF'], cvs:['200+ analysts served','Lumina & Artey GenAI data','Kafka · Dataproc · BigQuery']};
+$('hangs').innerHTML = P.map((q, i) => `<button class="hang" data-i="${i}" aria-label="${q.org}, ${q.role}"><span class="hook"></span><span class="thread"></span>
+  <span class="tag" style="background:linear-gradient(160deg,${q.c1},${q.c2})"><div class="yr">${q.year}</div><div class="co">${q.org}</div><div class="ro">${q.role}</div><ul>${BULLETS[q.id].map(b => `<li>${b}</li>`).join('')}</ul></span><span class="shadow"></span></button>`).join('');
+const hangs = [...$('hangs').children];
+function railTo(i){
+  rc = (i + P.length) % P.length;
+  hangs.forEach((h, k) => h.classList.toggle('center', k === rc));
+  $('rNow').textContent = `0${rc+1} / 0${P.length}`;
+}
+hangs.forEach((h, k) => h.addEventListener('click', () => k === rc ? pickFloor(rc, true, true) : railTo(k)));
+$('rPrev').addEventListener('click', () => railTo(rc - 1)); $('rNext').addEventListener('click', () => railTo(rc + 1));
+$('rGo').addEventListener('click', () => pickFloor(rc, true, true));
+railTo(3); addEventListener('resize', () => railTo(rc));
+
+/* ---------- data logistics (side view → ocean) ---------- */
+const LS = $('lside');
+LS.innerHTML = `<defs><linearGradient id="lsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ef"/><stop offset="1" stop-color="#ebe5db"/></linearGradient>
+  <pattern id="rib" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="none"/><path d="M6 0V10" stroke="rgba(0,0,0,.18)" stroke-width="2"/></pattern></defs>
+  <rect width="1600" height="900" fill="url(#lsk)"/><g id="lw"></g>`;
+const W = $('lw');
+const box = (x, y, w, h, fill, label, parent, id) => { const g = el('g', id ? {id} : {}, parent); el('rect', {x, y, width:w, height:h, fill, rx:3}, g); el('rect', {x, y, width:w, height:h, fill:'url(#rib)'}, g); el('rect', {x, y, width:w, height:h, fill:'none', stroke:'rgba(0,0,0,.25)', 'stroke-width':2, rx:3}, g); if (label){ const t = el('text', {x:x + w/2, y:y + h/2 + 5, 'text-anchor':'middle', 'font-family':'Inter,sans-serif', 'font-weight':800, 'font-size':Math.min(15, w/12), fill:'#fff'}, g); t.textContent = label; } return g; };
+const txt = (x, y, s, size, fill, parent, anchor = 'start', weight = 800) => { const t = el('text', {x, y, 'font-family':'Inter,sans-serif', 'font-weight':weight, 'font-size':size, fill, 'text-anchor':anchor, 'letter-spacing':1}, parent); t.textContent = s; return t; };
+// ground, road, sea
+el('rect', {x:-1500, y:700, width:4850, height:220, fill:'#e3ddd2'}, W);
+el('rect', {x:-1500, y:700, width:4850, height:56, fill:'#cfc8bc'}, W);
+const dash = el('g', {}, W); for (let x = -1500; x < 3350; x += 80) el('rect', {x, y:726, width:40, height:5, fill:'#fff'}, dash);
+el('rect', {x:3350, y:730, width:4000, height:200, fill:'#2f6fb3'}, W);
+for (let x = 3360; x < 7300; x += 90) el('path', {d:`M${x} 760q20-8 40 0t40 0`, stroke:'#7fb3e6', 'stroke-width':3, fill:'none', class:'twin'}, W);
+el('rect', {x:3300, y:690, width:60, height:240, fill:'#9b9286'}, W);
+// yard: source containers
+const SRC = [['SALESFORCE','#2563eb'], ['REST APIs','#16a34a'], ['SFTP FILES','#9333ea'], ['SHAREPOINT','#0891b2'], ['SQL SERVER','#ca8a04']];
+SRC.forEach(([n, c], i) => box(-460 + (i % 3)*230, 600 - Math.floor(i/3)*100, 220, 100, c, n, W));
+txt(-460, 450, 'DATA YARD · SOURCES', 16, '#6b7280', W);
+// sign posts
+[[1500,'KAFKA + EDM INGESTION →'], [2300,'⏰ AIRFLOW SCHEDULE · 02:00'], [3000,'PORT OF DATAPROC']].forEach(([x, s]) => { el('rect', {x, y:560, width:6, height:140, fill:'#6b7280'}, W); el('rect', {x:x - 10, y:520, width:290, height:44, rx:6, fill:'#1f2937'}, W); txt(x + 135, 549, s, 15, '#fde68a', W, 'middle'); });
+// reach stacker
+const ST = el('g', {id:'lst'}, W);
+el('rect', {x:0, y:610, width:230, height:60, rx:10, fill:'#38bdf8'}, ST); el('rect', {x:20, y:540, width:80, height:74, rx:8, fill:'#0f172a'}, ST); el('rect', {x:30, y:550, width:60, height:40, rx:4, fill:'#7dd3fc'}, ST);
+[45, 185].forEach(cx => { el('circle', {cx, cy:680, r:32, fill:'#111827'}, ST); el('circle', {cx, cy:680, r:12, fill:'#9ca3af'}, ST); });
+txt(140, 650, 'SCHEMA CHECK', 13, '#0c4a6e', ST, 'middle');
+const BOOM = el('line', {stroke:'#1f2937', 'stroke-width':20, 'stroke-linecap':'round'}, W);
+const SPR = el('rect', {width:236, height:14, rx:3, fill:'#f59e0b'}, W);
+// the hero container
+const CT = box(0, 0, 220, 100, '#e8532f', 'SALESFORCE DATA', W, 'lct');
+// truck
+const TR = el('g', {id:'ltr'}, W);
+el('rect', {x:0, y:640, width:400, height:16, fill:'#374151'}, TR); txt(200, 690, 'KAFKA · EDM', 14, '#374151', TR, 'middle');
+el('path', {d:'M410 560h90q30 0 40 40l10 40v32h-140z', fill:'#111827'}, TR); el('rect', {x:430, y:575, width:60, height:40, rx:5, fill:'#93c5fd'}, TR);
+[40, 90, 300, 350, 480].forEach(cx => { el('circle', {cx, cy:680, r:26, fill:'#111827'}, TR); el('circle', {cx, cy:680, r:9, fill:'#d1d5db'}, TR); });
+// gantry crane
+const GX = 3080;
+el('rect', {x:GX, y:230, width:22, height:470, fill:'#dc2626'}, W); el('rect', {x:GX + 300, y:230, width:22, height:470, fill:'#dc2626'}, W);
+el('rect', {x:GX - 120, y:220, width:1150, height:26, fill:'#b91c1c'}, W); el('path', {d:`M${GX + 11} 230L${GX + 160} 120L${GX + 311} 230`, stroke:'#b91c1c', 'stroke-width':12, fill:'none'}, W);
+txt(GX + 450, 210, 'AIRFLOW (CLOUD COMPOSER)', 16, '#7f1d1d', W);
+const TRL = el('rect', {width:70, height:34, rx:4, fill:'#1f2937'}, W);
+const CB1 = el('line', {stroke:'#374151', 'stroke-width':3}, W), CB2 = el('line', {stroke:'#374151', 'stroke-width':3}, W);
+// ship (side view)
+const SH = el('g', {id:'lsh'}, W);
+el('path', {d:'M0 650H1050L990 790H60Z', fill:'#1e3a5f'}, SH); el('rect', {x:0, y:650, width:1050, height:14, fill:'#c2416b'}, SH);
+txt(520, 740, 'DATAPROC · PYSPARK', 24, '#e2e8f0', SH, 'middle');
+el('rect', {x:900, y:520, width:110, height:130, fill:'#f1f5f9'}, SH); el('rect', {x:915, y:540, width:80, height:20, fill:'#1e293b'}, SH);
+const SCOL = ['#2563eb','#16a34a','#ca8a04','#9333ea','#0891b2','#e11d48','#475569'];
+for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) if (!(r === 0 && c === 1)) box(60 + c*240 + (c > 0 ? 40 : 0) + (c === 0 ? 0 : 0) + (c * 0), 550 - r*100, 220, 100, SCOL[(r*3 + c) % 7], ['OPPORTUNITY','CASE','ACCOUNT','CONTACT','TASK','EVENT'][r*3 + c], SH);
+txt(1060, 600, '→ BIGQUERY', 20, '#1e3a5f', SH);
+
+const LOGI = $('logi');
+const LCAP = [
+  ['Step 1 · Collect', 'Raw data waits in the yard', 'Salesforce objects, APIs, SFTP and SQL sources. At CVS Health I onboarded about 10 new Salesforce objects.'],
+  ['Step 2 · Check & load', 'Picked up, checked, loaded', 'Schema and field changes are handled before anything moves, so nothing breaks downstream.'],
+  ['Step 3 · Ingest', 'Kafka + EDM keep it moving', 'Incremental loads with a lookback window, so late-arriving data is never silently lost.'],
+  ['Step 4 · Transform', 'Airflow loads the Spark ship', 'PySpark on Dataproc, orchestrated by Airflow DAGs, with MERGE so reruns never duplicate.'],
+  ['Step 5 · Deliver', 'Full speed to BigQuery', 'Curated, governed data for 200+ analysts, the reports they run, and the GenAI assistants.'],
+];
+let lsc = -1;
+function setLCap(i, light){ const c = $('lcap'); c.classList.toggle('light', !!light); if (i === lsc) return; lsc = i; c.classList.add('hide'); setTimeout(() => { if (lsc !== i) return; const [k, t, x] = LCAP[i]; $('lk').textContent = k; $('lt').textContent = t; $('lx').textContent = x; c.classList.remove('hide'); }, 200); }
+function drawOcean(t, q){
+  const cv = $('ocean'), [c, w, h] = fit(cv);
+  c.fillStyle = '#1846a6'; c.fillRect(0, 0, w, h);
+  const off = (RM ? 0 : t*.06) + q*1600;
+  c.strokeStyle = 'rgba(160,200,255,.22)'; c.lineWidth = 2;
+  for (let y = -40; y < h + 40; y += 34){ c.beginPath(); for (let x = 0; x <= w; x += 24){ const yy = y + ((off*.6) % 34) + Math.sin(x/70 + y*.07 + off/90)*6; x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); }
+  const cx = w/2, sy = h*.5, sl = Math.min(h*.62, 520), sw = sl*.2;
+  for (let k = 0; k < 90; k++){ const d = (k*13 + (RM ? 0 : t*.12)) % (h - sy); const spread = d*.38; const a = 1 - d/(h - sy);
+    c.fillStyle = `rgba(255,255,255,${a*.5})`; const jitter = Math.sin(k*91.7)*8;
+    c.beginPath(); c.arc(cx - spread + jitter, sy + sl/2 + d, 3 + d*.02, 0, 7); c.fill(); c.beginPath(); c.arc(cx + spread - jitter, sy + sl/2 + d, 3 + d*.02, 0, 7); c.fill(); }
+  c.save(); c.translate(cx, sy);
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(0, -sl/2 - 6, sw*.7, 16, 0, 0, 7); c.fill();
+  c.fillStyle = '#e2e8f0'; c.beginPath(); c.moveTo(0, -sl/2 - 20); c.quadraticCurveTo(sw/2 + 8, -sl/2 + 30, sw/2, -sl/2 + 80); c.lineTo(sw/2, sl/2); c.lineTo(-sw/2, sl/2); c.lineTo(-sw/2, -sl/2 + 80); c.quadraticCurveTo(-sw/2 - 8, -sl/2 + 30, 0, -sl/2 - 20); c.fill();
+  const cols = ['#ef4444','#2563eb','#f59e0b','#16a34a','#ec4899','#f8fafc','#9333ea'];
+  const rows = Math.floor((sl - 140)/26), cw = (sw - 16)/4;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < 4; k++){ c.fillStyle = cols[(r*5 + k*3) % cols.length]; c.fillRect(-sw/2 + 8 + k*cw + 1, -sl/2 + 70 + r*26, cw - 2, 23); }
+  c.fillStyle = '#334155'; c.fillRect(-sw/2 + 4, sl/2 - 50, sw - 8, 40);
+  c.restore();
+}
+function logiFrame(t){
+  const r = LOGI.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
+  const q = clamp(-r.top/(r.height - innerHeight), 0, 1);
+  const a = ease(seg(q, 0, .1)), b = seg(q, .1, .28), cc = ease(seg(q, .28, .52)), d = seg(q, .52, .74), e = ease(seg(q, .74, .86)), o = seg(q, .84, .9);
+  const sx = lerp(-700, 160, a) + ease(seg(q, .1, .28))*120;
+  $('lst').setAttribute('transform', `translate(${sx} 0)`);
+  const tx = lerp(800, 2960, cc), shipX = 3400 + e*1400;
+  // container path
+  let x, y;
+  if (q < .1) { x = 500; y = 600; }
+  else if (q < .28) { const b1 = ease(seg(b, 0, .35)), b2 = ease(seg(b, .35, .75)), b3 = ease(seg(b, .75, 1)); x = lerp(500, tx + 40, b2); y = 600 - b1*190 + b3*130; }
+  else if (q < .52) { x = tx + 40; y = 540; }
+  else { const d1 = ease(seg(d, 0, .3)), d2 = ease(seg(d, .3, .7)), d3 = ease(seg(d, .7, 1)); const dest = shipX + 300; x = lerp(tx + 40, dest, d2); y = 540 - d1*230 + d3*240; if (q > .74) x = shipX + 300; }
+  $('lct').setAttribute('transform', `translate(${x} ${y})`);
+  $('ltr').setAttribute('transform', `translate(${tx + (q > .74 ? -e*900 : 0)} 0)`);
+  $('lsh').setAttribute('transform', `translate(${shipX} 0)`);
+  // boom (only while stacker carries)
+  const carrying = q < .3; BOOM.style.display = SPR.style.display = carrying ? '' : 'none';
+  if (carrying){ const holding = q > .1 && q < .28 || q <= .1; BOOM.setAttribute('x1', sx + 200); BOOM.setAttribute('y1', 600); BOOM.setAttribute('x2', holding ? x + 110 : sx + 420); BOOM.setAttribute('y2', holding ? y - 8 : 470); SPR.setAttribute('x', (holding ? x : sx + 310) - 8); SPR.setAttribute('y', (holding ? y : 478) - 16); }
+  // gantry trolley + cables
+  const trolX = q < .52 ? GX + 140 : x + 75; TRL.setAttribute('x', trolX); TRL.setAttribute('y', 246);
+  const showC = q >= .52 && q <= .74; CB1.style.display = CB2.style.display = showC ? '' : 'none';
+  if (showC){ CB1.setAttribute('x1', trolX + 15); CB1.setAttribute('y1', 280); CB1.setAttribute('x2', x + 40); CB1.setAttribute('y2', y); CB2.setAttribute('x1', trolX + 55); CB2.setAttribute('y1', 280); CB2.setAttribute('x2', x + 180); CB2.setAttribute('y2', y); }
+  // camera
+  const cam = clamp(x + 110 - 800, -900, 4300);
+  W.setAttribute('transform', `translate(${-cam} 0)`);
+  dash.setAttribute('transform', `translate(${(RM ? 0 : -(t*.2) % 80)} 0)`);
+  // ocean crossfade + callouts
+  const oc = $('ocean'); oc.style.opacity = o; oc.style.visibility = o > 0 ? 'visible' : 'hidden';
+  if (o > 0) drawOcean(t, q);
+  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .88 + i*.025));
+  const step = q < .1 ? 0 : q < .28 ? 1 : q < .52 ? 2 : q < .8 ? 3 : 4; setLCap(step, o > .5);
+  const rate = Math.round(q < .28 ? q*3e4 : q < .52 ? lerp(8400, 23148, cc) : 23148);
+  $('lsv').textContent = rate.toLocaleString('en-US'); $('lspeed').style.color = o > .5 ? '#dbeafe' : ''; $('lsv').style.color = o > .5 ? '#fff' : '';
+  $('lsl').textContent = step < 2 ? 'LOADING' : step < 4 ? 'INGESTION RATE' : 'DELIVERED TO BIGQUERY';
+  $('lsu').textContent = step === 4 ? 'events / sec ≈ 2B / day' : 'events / sec';
+}
+(function loop2(t){ logiFrame(t); requestAnimationFrame(loop2); })(0);
 
 /* ---------- toolbox cord ---------- */
 makeCord($('toolCord'), () => { const t = $('tool'); const on = !t.classList.contains('lit'); t.classList.toggle('lit', on); $('tttl').textContent = on ? '✨ Lights on! Here is my toolbox' : "💡 It's dark in here… pull the cord"; if (on) { t.classList.remove('drop'); void t.offsetWidth; t.classList.add('drop'); } });
