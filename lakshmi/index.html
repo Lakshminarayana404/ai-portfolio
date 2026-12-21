@@ -228,7 +228,7 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 @media(max-width:700px){.hangs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;min-height:400px}.hang{scroll-snap-align:center}.lspeed{display:none}}
 .railnav .explore{width:auto;border-radius:999px;padding:0 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
 /* ---------- data logistics ---------- */
-#logi{height:620vh;position:relative}
+#logi{height:900vh;position:relative}
 .lstage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f4f1ec}
 .lstage svg.side,.lstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lcap{position:absolute;left:clamp(16px,5vw,70px);top:8%;max-width:min(460px,82vw);z-index:3;transition:opacity .3s;background:rgba(244,241,236,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px 20px;border-radius:18px}
@@ -249,6 +249,42 @@ canvas.smoke{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-
 .callout span{font-size:13px;color:#dbeafe}
 .callout i{font-style:normal;font-size:24px}
 @media(max-width:700px){.callout{width:42vw}.callout span{display:none}}
+/* ---------- bot playground ---------- */
+.slk{display:grid;grid-template-columns:220px minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(40,20,60,.45);background:#fff;height:min(640px,82vh);font:14.5px/1.45 -apple-system,"Segoe UI",Inter,sans-serif;color:#1d1c1d}
+@media(max-width:760px){.slk{grid-template-columns:1fr}.slk .sb{display:none}}
+.slk .sb{background:#3f0e40;color:#cfc3cf;padding:14px 10px;font-size:14px}
+.slk .ws{color:#fff;font-weight:800;font-size:16px;padding:0 8px 12px;border-bottom:1px solid #5a2d5b;margin-bottom:10px}
+.slk .sec{font-size:12px;opacity:.75;margin:12px 8px 4px}
+.slk .ch{padding:5px 8px;border-radius:6px}.slk .ch.on{background:#1164a3;color:#fff}
+.slk .ch .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2bac76;margin-right:6px}
+.slk .main{display:flex;flex-direction:column;min-height:0}
+.slk .top{border-bottom:1px solid #e8e8e8;padding:12px 16px;font-weight:800;display:flex;gap:10px;align-items:center}
+.slk .top span{font-weight:400;color:#616061;font-size:13px}.slk .top button{margin-left:auto;border:1px solid #ddd;background:#fff;border-radius:6px;padding:3px 10px;font-size:12.5px}
+.slk .msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.slk .m{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slk .av{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.slk .nm{font-weight:800;margin-right:6px}.slk .app{font-size:10.5px;background:#e8e8e8;color:#616061;padding:1px 4px;border-radius:3px;font-weight:700;margin-right:6px}.slk .tm{color:#616061;font-size:12px}
+.slk .card{border:1px solid #e1e1e1;border-left:4px solid #0e7c74;border-radius:8px;padding:10px 12px;margin-top:6px;background:#fafafa}
+.slk .card h5{margin:0 0 6px;font-size:14.5px}
+.slk .rows div{display:flex;gap:8px;align-items:center;padding:3px 0;opacity:.35;transition:opacity .3s}.slk .rows div.done{opacity:1}
+.slk .rows i{font-style:normal;width:20px;text-align:center}
+.slk .sev{font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px;color:#fff}
+.slk .bt{display:inline-block;border:1px solid #bbb;border-radius:6px;padding:4px 12px;font-weight:700;font-size:13px;margin:8px 6px 0 0;background:#fff;cursor:pointer}
+.slk .bt.p{background:#007a5a;border-color:#007a5a;color:#fff}
+.slk .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:8px 0 4px}.slk .bar i{display:block;height:100%;width:0;background:#0e7c74;transition:width .25s linear}
+.slk .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.slk .pnl{background:#0f172a;border-radius:6px;padding:6px;height:62px;display:flex;align-items:flex-end;gap:2px;position:relative}
+.slk .pnl span{position:absolute;left:6px;top:4px;font-size:9.5px;color:#94a3b8}
+.slk .pnl b{flex:1;background:#38bdf8;border-radius:1px;animation:grow .8s ease-out both}
+@keyframes grow{from{height:0!important}}
+.slk .typing{color:#616061;font-size:12.5px;font-style:italic;padding:0 16px 4px;height:18px}
+.slk .cmds{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px}
+.slk .cmds button{border:1px solid #d7c9e0;background:#f8f4fb;color:#4a154b;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.slk .cmds button:disabled{opacity:.45;cursor:default}
+.slk .comp{margin:0 16px 14px;border:1px solid #bbb;border-radius:8px;padding:10px 12px;color:#1d1c1d;min-height:42px;display:flex;align-items:center;gap:8px}
+.slk .comp .ph{color:#9a9a9a}.slk .comp .send{margin-left:auto;width:30px;height:30px;border-radius:6px;background:#007a5a;color:#fff;display:grid;place-items:center;font-size:14px}
+.play-note{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
 /* ---------- toolbox ---------- */
 .tool{position:relative;border-radius:26px;background:#2a2536;padding:112px clamp(16px,3vw,34px) 34px;overflow:hidden;transition:background .6s}
 .tool .tbulb{position:absolute;left:50%;top:-10px;transform:translateX(-50%);text-align:center;pointer-events:none}
@@ -285,7 +321,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
 <div class="wrap">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top">Lakshmi<span>.</span></a>
-    <a href="#journey">Journey</a><a href="#rail-sec" class="hide-sm">Projects</a><a href="#logi" class="hide-sm">Pipeline</a><a href="#contact">Contact</a>
+    <a href="#journey">Journey</a><a href="#rail-sec" class="hide-sm">Projects</a><a href="#logi" class="hide-sm">Fix Factory</a><a href="#play" class="hide-sm">Try my bots</a><a href="#contact">Contact</a>
     <span class="time hide-sm" id="clock">Phoenix</span>
   </nav>
 
@@ -451,10 +487,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       <div class="lcap" id="lcap"><div class="k" id="lk"></div><div class="t" id="lt"></div><div class="x" id="lx"></div></div>
       <div class="lspeed" id="lspeed"><span id="lsl">FIX REQUEST</span><b id="lsv">DETECTED</b><span id="lsu">live status</span></div>
       <div class="toasts" aria-hidden="true">
-        <div class="toast" id="t1"><i style="background:#0e7c74">🤖</i><div><b>SASHA</b><span>Fix request FX-1042 received</span></div></div>
-        <div class="toast" id="t2"><i style="background:#2563eb">🔍</i><div><b>Analysis</b><span>Fixable · null check missing in CardClient</span></div></div>
-        <div class="toast" id="t3"><i style="background:#7c3aed">🧑‍💻</i><div><b>Coding agent</b><span>Working on the fix…</span></div></div>
-        <div class="toast" id="t4"><i style="background:#16a34a">✅</i><div><b>GitHub</b><span>PR #242 opened · checks passing · awaiting review</span></div></div>
+        <div class="toast" id="t1"><i style="background:#0e7c74">🚦</i><div><b>SASHA API</b><span>202 Accepted · request FX-1042</span></div></div>
+        <div class="toast" id="t2"><i style="background:#4338ca">🧠</i><div><b>LangGraph</b><span>Fixable · missing null check in CardClient</span></div></div>
+        <div class="toast" id="t3"><i style="background:#ea580c">📮</i><div><b>Issue orchestrator</b><span>GitHub issue #318 created</span></div></div>
+        <div class="toast" id="t4"><i style="background:#7c3aed">🧑‍💻</i><div><b>Devin</b><span>Working on issue #318…</span></div></div>
+        <div class="toast" id="t5"><i style="background:#f59e0b">📡</i><div><b>Kafka → Slack</b><span>pr.created · PR #242 ready for review</span></div></div>
       </div>
       <div class="callout" id="co1" style="left:6%;top:46%"><i>👀</i><b>Human in the loop</b><span>Every AI change is reviewed and merged by a person.</span></div>
       <div class="callout" id="co2" style="right:6%;top:46%;text-align:right"><i>🛡️</i><b>Governed</b><span>Model risk, AI review board, architecture and security approvals.</span></div>
@@ -463,6 +500,26 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
     </div>
   </section>
   <div class="wrap">
+  <section id="play">
+    <div class="sec-h"><div><div class="kick">Try it yourself</div><h2>Chat with my bots</h2></div><p>Pick a command and watch what my agents do, step by step, just like in real Slack.</p></div>
+    <div class="slk">
+      <div class="sb"><div class="ws">AI Lab ▾</div><div class="sec">Channels</div><div class="ch on"># sasha-alerts</div><div class="ch"># observability</div><div class="ch"># payments-team</div>
+        <div class="sec">Apps</div><div class="ch"><span class="dot"></span>SASHA bot</div><div class="ch"><span class="dot"></span>ELF Copilot</div></div>
+      <div class="main">
+        <div class="top"># sasha-alerts <span>AI agents for every team</span><button id="pClear">↺ Clear</button></div>
+        <div class="msgs" id="pMsgs" aria-live="polite"></div>
+        <div class="typing" id="pTyping"></div>
+        <div class="cmds" id="pCmds">
+          <button data-s="review">🛡️ /sasha review PR #241</button>
+          <button data-s="elf">📊 @ELF build a dashboard</button>
+          <button data-s="crash">🔧 @SASHA fix the payments crash</button>
+          <button data-s="safe">🔐 How do you keep AI safe?</button>
+        </div>
+        <div class="comp"><span id="pComp" class="ph">Message #sasha-alerts</span><span class="send">➤</span></div>
+      </div>
+    </div>
+    <p class="play-note">Scripted demo with illustrative data. It shows how my real systems behave, without connecting to anything internal.</p>
+  </section>
   <!-- ================= TOOLBOX ================= -->
   <section id="toolbox">
     <div class="sec-h"><div><div class="kick">Toolbox</div><h2>Switch on my skills</h2></div><p>What I use to design, build and govern AI systems in production.</p></div>
@@ -946,63 +1003,91 @@ const dash = el('g', {}, W); for (let x = -1500; x < 3350; x += 80) el('rect', {
 el('rect', {x:3350, y:730, width:4000, height:200, fill:'#2f6fb3'}, W);
 for (let x = 3360; x < 7300; x += 90) el('path', {d:`M${x} 760q20-8 40 0t40 0`, stroke:'#7fb3e6', 'stroke-width':3, fill:'none', class:'twin'}, W);
 el('rect', {x:3300, y:690, width:60, height:240, fill:'#9b9286'}, W);
-// yard: source containers
+// production yard with crash reports + phone
 const SRC = [['NULL POINTER','#b91c1c'], ['TIMEOUT','#dc2626'], ['OUT OF MEMORY','#991b1b'], ['APP NOT RESPONDING','#ef4444'], ['HTTP 500','#7f1d1d']];
 SRC.forEach(([n, c], i) => box(-460 + (i % 3)*230, 600 - Math.floor(i/3)*100, 220, 100, c, n, W));
 txt(-460, 450, 'PRODUCTION · CRASH REPORTS', 16, '#6b7280', W);
-// phone billboard with a crash
 el('rect', {x:-760, y:330, width:170, height:300, rx:26, fill:'#111827'}, W); el('rect', {x:-748, y:350, width:146, height:262, rx:16, fill:'#fee2e2'}, W);
 txt(-675, 440, '😵', 54, '#000', W, 'middle', 400); txt(-675, 490, 'App stopped', 17, '#991b1b', W, 'middle'); el('rect', {x:-720, y:520, width:90, height:30, rx:15, fill:'#dc2626', class:'twin'}, W); txt(-675, 541, 'CRASH', 13, '#fff', W, 'middle');
 el('rect', {x:-680, y:630, width:10, height:70, fill:'#6b7280'}, W);
-// sign posts
-[[1500,'🔔 SLACK · FIX REQUEST →'], [2300,'🧠 LANGGRAPH: PLAN · ANALYZE · FIX'], [3000,'PORT OF GITHUB']].forEach(([x, t]) => { el('rect', {x, y:560, width:6, height:140, fill:'#6b7280'}, W); el('rect', {x:x - 10, y:520, width:330, height:44, rx:6, fill:'#1f2937'}, W); txt(x + 155, 549, t, 15, '#fde68a', W, 'middle'); });
-// SASHA robot (replaces the reach stacker)
-const ST = el('g', {id:'lst'}, W);
-el('rect', {x:0, y:600, width:230, height:70, rx:16, fill:'#0e7c74'}, ST);
-el('rect', {x:18, y:500, width:110, height:96, rx:24, fill:'#e2f3f1', stroke:'#0e7c74', 'stroke-width':4}, ST);
-el('circle', {cx:50, cy:545, r:15, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, ST); el('circle', {cx:96, cy:545, r:15, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, ST);
-el('circle', {cx:54, cy:547, r:7, fill:'#134e4a', class:'reye'}, ST); el('circle', {cx:100, cy:547, r:7, fill:'#134e4a', class:'reye'}, ST);
-el('path', {d:'M56 574q17 12 34 0', stroke:'#134e4a', 'stroke-width':4, fill:'none', 'stroke-linecap':'round'}, ST);
-el('rect', {x:70, y:470, width:6, height:30, fill:'#134e4a'}, ST); el('circle', {cx:73, cy:466, r:9, fill:'#f43f5e', class:'twin'}, ST);
-[45, 185].forEach(cx => { el('circle', {cx, cy:680, r:32, fill:'#111827'}, ST); el('circle', {cx, cy:680, r:12, fill:'#9ca3af'}, ST); });
-txt(165, 642, 'SASHA', 18, '#fff', ST, 'middle'); txt(165, 660, 'ANALYZE', 11, '#ccfbf1', ST, 'middle');
+const station = (x, w, h, color, title, sub) => { const g = el('g', {}, W); el('rect', {x, y:700 - h, width:w, height:h, fill:color, rx:6}, g); el('rect', {x:x - 8, y:700 - h - 14, width:w + 16, height:16, rx:4, fill:'#1f2937'}, g); el('rect', {x:x + w/2 - 150, y:700 - h - 66, width:300, height:46, rx:8, fill:'#1f2937'}, g); txt(x + w/2, 700 - h - 37, title, 16, '#fde68a', g, 'middle'); if (sub) txt(x + w/2, 700 - h - 76, sub, 13, '#6b7280', g, 'middle', 700); return g; };
+// station 1: SASHA API gate (FastAPI) with a barrier
+station(1600, 150, 170, '#0e7c74', 'SASHA API · FastAPI', 'POST /fix');
+el('rect', {x:1625, y:560, width:100, height:50, rx:6, fill:'#ccfbf1'}, W); txt(1675, 591, '🔐 auth', 14, '#134e4a', W, 'middle');
+el('rect', {x:1560, y:600, width:14, height:100, fill:'#374151'}, W);
+const BAR = el('g', {}, W); el('rect', {x:1567, y:600, width:240, height:14, rx:7, fill:'#ef4444'}, BAR); for (let i = 0; i < 6; i++) el('rect', {x:1590 + i*36, y:600, width:16, height:14, fill:'#fff'}, BAR);
+const APIB = el('g', {opacity:0}, W); el('rect', {x:1510, y:360, width:330, height:52, rx:12, fill:'#fff', stroke:'#99f6e4', 'stroke-width':2}, APIB); txt(1675, 392, '202 Accepted · FX-1042 ✓', 17, '#0f766e', APIB, 'middle');
+// station 2: LangGraph factory with live graph + SASHA robot
+const LG = station(1960, 420, 260, '#312e81', 'LANGGRAPH · SASHA AGENT', 'analysis workflow');
+el('path', {d:'M1960 440l70-40v40l70-40v40l70-40v40l70-40v40l70-40v40l70-40v40', fill:'#3730a3'}, W);
+const LGN = [['plan',2010],['analyze',2105],['fixable?',2200],['route',2295]];
+LGN.forEach(([n, x], i) => { if (i) el('line', {x1:x - 70, y1:520, x2:x - 25, y2:520, stroke:'#a5b4fc', 'stroke-width':3}, W); });
+const LGC = LGN.map(([n, x]) => { const c = el('circle', {cx:x, cy:520, r:24, fill:'#4338ca', stroke:'#a5b4fc', 'stroke-width':3}, W); txt(x, 568, n, 13, '#e0e7ff', W, 'middle'); return c; });
+// robot on the roof
+const RB = el('g', {transform:'translate(170 -6)'}, W);
+el('rect', {x:2120, y:368, width:90, height:72, rx:18, fill:'#e2f3f1', stroke:'#0e7c74', 'stroke-width':4}, RB);
+el('circle', {cx:2148, cy:402, r:12, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, RB); el('circle', {cx:2182, cy:402, r:12, fill:'#fff', stroke:'#134e4a', 'stroke-width':3}, RB);
+const RE1 = el('circle', {cx:2148, cy:405, r:6, fill:'#134e4a'}, RB), RE2 = el('circle', {cx:2182, cy:405, r:6, fill:'#134e4a'}, RB);
+el('path', {d:'M2150 425q15 9 30 0', stroke:'#134e4a', 'stroke-width':3, fill:'none'}, RB); el('rect', {x:2162, y:344, width:6, height:24, fill:'#134e4a'}, RB); el('circle', {cx:2165, cy:340, r:8, fill:'#f43f5e', class:'twin'}, RB);
+txt(2165, 335 - 18, 'SASHA', 14, '#0e7c74', RB, 'middle');
+const BEAM = el('path', {d:'M2320 434L2050 700H2270L2350 434Z', fill:'rgba(94,234,212,.25)', opacity:0}, W);
+// station 3: Issue Orchestrator post office
+station(2560, 300, 200, '#7c2d12', 'ISSUE ORCHESTRATOR', 'creates a GitHub issue');
+el('rect', {x:2600, y:560, width:80, height:100, rx:6, fill:'#fed7aa'}, W); el('rect', {x:2740, y:540, width:80, height:60, rx:8, fill:'#ea580c'}, W); txt(2780, 576, '📮', 24, '#000', W, 'middle', 400);
+const ISS = el('g', {opacity:0}, W); el('rect', {x:0, y:0, width:190, height:48, rx:8, fill:'#fff', stroke:'#d0d7de', 'stroke-width':2}, ISS); el('circle', {cx:22, cy:24, r:9, fill:'none', stroke:'#1a7f37', 'stroke-width':3}, ISS); el('circle', {cx:22, cy:24, r:2.5, fill:'#1a7f37'}, ISS); txt(40, 30, 'Issue #318 · open', 15, '#1f2328', ISS, 'start', 700);
+// the hero container
 const BOOM = el('line', {stroke:'#134e4a', 'stroke-width':18, 'stroke-linecap':'round'}, W);
 const SPR = el('rect', {width:236, height:14, rx:3, fill:'#f59e0b'}, W);
-// the hero container: a crash that becomes a fix
+const ST = el('g', {id:'lst'}, W);
+el('rect', {x:0, y:600, width:230, height:70, rx:16, fill:'#4a154b'}, ST); el('rect', {x:18, y:520, width:96, height:80, rx:14, fill:'#611f69'}, ST); txt(66, 572, '#', 40, '#fff', ST, 'middle');
+[45, 185].forEach(cx => { el('circle', {cx, cy:680, r:32, fill:'#111827'}, ST); el('circle', {cx, cy:680, r:12, fill:'#9ca3af'}, ST); });
+txt(170, 642, 'SLACK', 16, '#fff', ST, 'middle'); txt(170, 660, 'BOT', 11, '#f5d0fe', ST, 'middle');
 const CT = box(0, 0, 220, 100, '#dc2626', 'PAYMENTS CRASH', W, 'lct');
-// truck with a Slack-style notification
+// truck + slack bubble
 const TR = el('g', {id:'ltr'}, W);
 el('rect', {x:0, y:640, width:400, height:16, fill:'#374151'}, TR); txt(195, 700, 'FIX REQUEST', 13, '#374151', TR, 'middle');
 el('path', {d:'M410 560h90q30 0 40 40l10 40v32h-140z', fill:'#111827'}, TR); el('rect', {x:430, y:575, width:60, height:40, rx:5, fill:'#93c5fd'}, TR);
 [40, 90, 300, 350, 480].forEach(cx => { el('circle', {cx, cy:680, r:26, fill:'#111827'}, TR); el('circle', {cx, cy:680, r:9, fill:'#d1d5db'}, TR); });
-const NB = el('g', {class:'nbub'}, TR); el('rect', {x:250, y:410, width:330, height:64, rx:14, fill:'#fff', stroke:'#e5e7eb', 'stroke-width':2}, NB); el('path', {d:'M440 474l14 18 6-18z', fill:'#fff'}, NB);
+const NB = el('g', {}, TR); el('rect', {x:250, y:410, width:330, height:64, rx:14, fill:'#fff', stroke:'#e5e7eb', 'stroke-width':2}, NB); el('path', {d:'M440 474l14 18 6-18z', fill:'#fff'}, NB);
 el('rect', {x:262, y:422, width:40, height:40, rx:9, fill:'#4a154b'}, NB); txt(282, 449, '#', 22, '#fff', NB, 'middle');
 txt(314, 438, 'sasha-alerts · just now', 11, '#6b7280', NB, 'start', 700); txt(314, 459, '@SASHA fix the payments crash 🔧', 14, '#111827', NB, 'start', 700);
-// gantry = coding agent
+// Devin gantry
 const GX = 3080;
 el('rect', {x:GX, y:230, width:22, height:470, fill:'#7c3aed'}, W); el('rect', {x:GX + 300, y:230, width:22, height:470, fill:'#7c3aed'}, W);
 el('rect', {x:GX - 120, y:220, width:1150, height:26, fill:'#6d28d9'}, W); el('path', {d:`M${GX + 11} 230L${GX + 160} 120L${GX + 311} 230`, stroke:'#6d28d9', 'stroke-width':12, fill:'none'}, W);
-txt(GX + 450, 210, '🤖 CODING AGENT · WRITES THE FIX', 16, '#4c1d95', W);
+txt(GX + 450, 210, '🤖 DEVIN · CODING AGENT', 16, '#4c1d95', W);
 const TRL = el('rect', {width:70, height:34, rx:4, fill:'#1f2937'}, W);
 const CB1 = el('line', {stroke:'#374151', 'stroke-width':3}, W), CB2 = el('line', {stroke:'#374151', 'stroke-width':3}, W);
+const SPARK = el('g', {opacity:0}, W); for (let i = 0; i < 10; i++) el('line', {x1:0, y1:0, x2:Math.cos(i*.63)*34, y2:Math.sin(i*.63)*34, stroke:'#fde047', 'stroke-width':4, 'stroke-linecap':'round'}, SPARK);
 // ship = pull request
 const SH = el('g', {id:'lsh'}, W);
 el('path', {d:'M0 650H1050L990 790H60Z', fill:'#1f2937'}, SH); el('rect', {x:0, y:650, width:1050, height:14, fill:'#0e7c74'}, SH);
-txt(520, 740, 'PULL REQUEST #242 · CHECKS ✓', 24, '#e2e8f0', SH, 'middle');
+txt(520, 740, 'GITHUB · PULL REQUEST #242', 24, '#e2e8f0', SH, 'middle');
 el('rect', {x:900, y:520, width:110, height:130, fill:'#f1f5f9'}, SH); el('rect', {x:915, y:540, width:80, height:20, fill:'#1e293b'}, SH);
-const CHK = ['TESTS ✓','SECRET SCAN ✓','IMAGE SCAN ✓','CODE QUALITY ✓','SASHA REVIEW ✓','SIGNED ✓'], CC = ['#16a34a','#0e7c74','#2563eb','#15803d','#0891b2','#4d7c0f'];
+const CHK = ['TESTS ✓','SECRET SCAN ✓','IMAGE SCAN ✓','CODE QUALITY ✓','SASHA REVIEW ✓','COPILOT REVIEW ✓'], CC = ['#16a34a','#0e7c74','#2563eb','#15803d','#0891b2','#4d7c0f'];
 for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) if (!(r === 0 && c === 1)) box(60 + c*240, 550 - r*100, 220, 100, CC[r*3 + c], CHK[r*3 + c], SH);
-txt(1060, 600, '→ PRODUCTION', 20, '#1f2937', SH);
-
+// Kafka lighthouse
+const KX = 6150;
+el('rect', {x:KX - 90, y:700, width:180, height:40, rx:6, fill:'#6b7280'}, W);
+el('path', {d:`M${KX - 40} 700L${KX - 24} 420H${KX + 24}L${KX + 40} 700Z`, fill:'#f8fafc', stroke:'#e2e8f0', 'stroke-width':2}, W);
+[470, 560, 640].forEach(yy => el('rect', {x:KX - 36, y:yy, width:72, height:24, fill:'#ef4444'}, W));
+el('rect', {x:KX - 34, y:380, width:68, height:40, rx:6, fill:'#fde68a'}, W); el('path', {d:`M${KX - 40} 380L${KX} 340L${KX + 40} 380Z`, fill:'#1f2937'}, W);
+txt(KX, 320, 'KAFKA', 22, '#1f2937', W, 'middle'); txt(KX, 296, 'event: pr.created', 14, '#6b7280', W, 'middle', 700);
+const RINGS = el('g', {}, W); const rings = [0, 1, 2].map(() => el('circle', {cx:KX, cy:400, r:10, fill:'none', stroke:'#f59e0b', 'stroke-width':4, opacity:0}, RINGS));
+const KB = el('g', {opacity:0}, W); el('rect', {x:KX - 520, y:250, width:360, height:64, rx:14, fill:'#fff', stroke:'#e5e7eb', 'stroke-width':2}, KB); el('rect', {x:KX - 508, y:262, width:40, height:40, rx:9, fill:'#4a154b'}, KB); txt(KX - 488, 289, '#', 22, '#fff', KB, 'middle');
+txt(KX - 456, 278, 'sasha-alerts · SASHA bot', 11, '#6b7280', KB, 'start', 700); txt(KX - 456, 299, '✅ PR #242 opened · ready for review', 14, '#111827', KB, 'start', 700);
+el('path', {d:`M${KX - 30} 400Q${KX - 200} 330 ${KX - 160} 315`, stroke:'#f59e0b', 'stroke-width':3, fill:'none', 'stroke-dasharray':'8 8'}, W);
 
 const LOGI = $('logi');
 const LCAP = [
-  ['Step 1 · Detect', 'A crash lands in production', 'Mobile crash reports arrive from the error tracker. Nobody has to dig through stack traces by hand.'],
-  ['Step 2 · Analyze', 'SASHA picks it up', 'An engineer clicks Fix. My analysis workflow reads the crash and the code, and decides if it is safely fixable.'],
-  ['Step 3 · Notify', 'Everyone stays in the loop', 'Status flows as Kafka events: Slack and the UI update live, and Postgres keeps the audit trail.'],
-  ['Step 4 · Fix', 'A coding agent writes the fix', 'The red crash goes in, a green, tested fix comes out, packaged as a pull request.'],
-  ['Step 5 · Review & ship', 'Human-reviewed, then shipped', 'SASHA reviews the PR, checks run, a person approves and merges, and one-touch delivery takes it to production.'],
-]
+  ['Step 1 · Ask', 'A crash, a Slack message', 'An engineer sees a payments crash and just asks in Slack: "@SASHA fix the payments crash".'],
+  ['Step 2 · Accept', 'The SASHA API lets it in', 'FastAPI checks the caller, gives the request an ID (FX-1042) and answers 202 Accepted right away.'],
+  ['Step 3 · Think', 'LangGraph decides', 'SASHA’s LangGraph workflow plans, reads the crash and the code, and decides if it can be fixed safely.'],
+  ['Step 4 · Plan', 'An issue is created', 'The issue orchestrator turns the request into a tracked GitHub issue with everything the coding agent needs.'],
+  ['Step 5 · Build', 'Devin writes the fix', 'The coding agent works the issue: the red crash goes in, and a green pull request comes out.'],
+  ['Step 6 · Broadcast', 'Kafka tells everyone', 'A pr.created event flows through Kafka: Slack and the UI update live, and Postgres keeps the audit trail.'],
+  ['Step 7 · Review & ship', 'A human merges', 'SASHA and Copilot review, checks pass, a person approves, and one-touch delivery ships it to production.'],
+];
 let lsc = -1;
 function setLCap(i, light){ const c = $('lcap'); c.classList.toggle('light', !!light); if (i === lsc) return; lsc = i; c.classList.add('hide'); setTimeout(() => { if (lsc !== i) return; const [k, t, x] = LCAP[i]; $('lk').textContent = k; $('lt').textContent = t; $('lx').textContent = x; c.classList.remove('hide'); }, 200); }
 function drawOcean(t, q){
@@ -1024,47 +1109,120 @@ function drawOcean(t, q){
   c.fillStyle = '#334155'; c.fillRect(-sw/2 + 4, sl/2 - 50, sw - 8, 40);
   c.restore();
 }
+// truck path: stop at the API gate, LangGraph and the orchestrator, then the port
+const TK = [[.2,800],[.26,1020],[.3,1020],[.35,1960],[.41,1960],[.46,2580],[.53,2580],[.6,2960]];
+function truckX(q){ if (q <= TK[0][0]) return TK[0][1]; for (let i = 1; i < TK.length; i++) if (q <= TK[i][0]) return lerp(TK[i-1][1], TK[i][1], ease(seg(q, TK[i-1][0], TK[i][0]))); return TK[TK.length-1][1]; }
+const CSTATE = [[0,'#dc2626','PAYMENTS CRASH'],[.29,'#ea580c','FX-1042'],[.53,'#2563eb','ISSUE #318'],[.69,'#16a34a','PR #242 · FIX ✓']];
 function logiFrame(t){
   const r = LOGI.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
   const q = clamp(-r.top/(r.height - innerHeight), 0, 1);
-  const a = ease(seg(q, 0, .1)), b = seg(q, .1, .28), cc = ease(seg(q, .28, .52)), d = seg(q, .52, .74), e = ease(seg(q, .74, .86)), o = seg(q, .84, .9);
-  const sx = lerp(-700, 160, a) + ease(seg(q, .1, .28))*120;
+  const a = ease(seg(q, 0, .08)), b = seg(q, .08, .2), d = seg(q, .6, .76), e = ease(seg(q, .76, .86)), o = seg(q, .86, .91);
+  const sx = lerp(-700, 160, a) + ease(b)*120;
   $('lst').setAttribute('transform', `translate(${sx} 0)`);
-  const tx = lerp(800, 2960, cc), shipX = 3400 + e*1400;
-  // container path
+  const tx = truckX(q), shipX = 3400 + e*1400;
   let x, y;
-  if (q < .1) { x = 500; y = 600; }
-  else if (q < .28) { const b1 = ease(seg(b, 0, .35)), b2 = ease(seg(b, .35, .75)), b3 = ease(seg(b, .75, 1)); x = lerp(500, tx + 40, b2); y = 600 - b1*190 + b3*130; }
-  else if (q < .52) { x = tx + 40; y = 540; }
-  else { const d1 = ease(seg(d, 0, .3)), d2 = ease(seg(d, .3, .7)), d3 = ease(seg(d, .7, 1)); const dest = shipX + 300; x = lerp(tx + 40, dest, d2); y = 540 - d1*230 + d3*240; if (q > .74) x = shipX + 300; }
+  if (q < .08) { x = 500; y = 600; }
+  else if (q < .2) { const b1 = ease(seg(b, 0, .35)), b2 = ease(seg(b, .35, .75)), b3 = ease(seg(b, .75, 1)); x = lerp(500, tx + 40, b2); y = 600 - b1*190 + b3*130; }
+  else if (q < .6) { x = tx + 40; y = 540; }
+  else { const d1 = ease(seg(d, 0, .3)), d2 = ease(seg(d, .3, .7)), d3 = ease(seg(d, .7, 1)); x = lerp(tx + 40, shipX + 300, d2); y = 540 - d1*230 + d3*240; if (q > .76) x = shipX + 300; }
   $('lct').setAttribute('transform', `translate(${x} ${y})`);
-  const fixed = q > .62; const cr = $('lct').querySelector('rect'), ctt = $('lct').querySelector('text');
-  if (cr.dataset.f !== String(fixed)){ cr.dataset.f = fixed; cr.setAttribute('fill', fixed ? '#16a34a' : '#dc2626'); ctt.textContent = fixed ? 'FIX PATCH ✓' : 'PAYMENTS CRASH'; }
-  $('ltr').setAttribute('transform', `translate(${tx + (q > .74 ? -e*900 : 0)} 0)`);
+  const cs = CSTATE.filter(c => q >= c[0]).pop(), cr = $('lct').querySelector('rect'), ctt = $('lct').querySelector('text');
+  if (ctt.textContent !== cs[2]){ cr.setAttribute('fill', cs[1]); ctt.textContent = cs[2]; }
+  $('ltr').setAttribute('transform', `translate(${tx - (q > .76 ? e*900 : 0)} 0)`);
   $('lsh').setAttribute('transform', `translate(${shipX} 0)`);
-  // boom (only while stacker carries)
-  const carrying = q < .3; BOOM.style.display = SPR.style.display = carrying ? '' : 'none';
-  if (carrying){ const holding = q > .1 && q < .28 || q <= .1; BOOM.setAttribute('x1', sx + 200); BOOM.setAttribute('y1', 600); BOOM.setAttribute('x2', holding ? x + 110 : sx + 420); BOOM.setAttribute('y2', holding ? y - 8 : 470); SPR.setAttribute('x', (holding ? x : sx + 310) - 8); SPR.setAttribute('y', (holding ? y : 478) - 16); }
-  // gantry trolley + cables
-  const trolX = q < .52 ? GX + 140 : x + 75; TRL.setAttribute('x', trolX); TRL.setAttribute('y', 246);
-  const showC = q >= .52 && q <= .74; CB1.style.display = CB2.style.display = showC ? '' : 'none';
+  const carrying = q < .21; BOOM.style.display = SPR.style.display = carrying ? '' : 'none';
+  if (carrying){ BOOM.setAttribute('x1', sx + 200); BOOM.setAttribute('y1', 600); BOOM.setAttribute('x2', x + 110); BOOM.setAttribute('y2', y - 8); SPR.setAttribute('x', x - 8); SPR.setAttribute('y', y - 16); }
+  // station activity
+  BAR.setAttribute('transform', `rotate(${-80*ease(seg(q, .265, .295))} 1567 607)`);
+  APIB.setAttribute('opacity', q > .27 && q < .36 ? 1 : 0); NB.setAttribute('opacity', q < .24 ? 1 : 0);
+  const lk = seg(q, .355, .405)*4; LGC.forEach((c, i) => { const on = lk > i; c.setAttribute('fill', on ? '#22c55e' : '#4338ca'); c.setAttribute('r', on && lk < i + 1.2 ? 28 : 24); });
+  BEAM.setAttribute('opacity', q > .35 && q < .41 ? .9 : 0);
+  const look = q > .33 && q < .42 ? 3 : 0; RE1.setAttribute('cy', 405 + look); RE2.setAttribute('cy', 405 + look);
+  const f = ease(seg(q, .47, .525)); ISS.setAttribute('opacity', q > .465 && q < .56 ? 1 : 0); ISS.setAttribute('transform', `translate(${lerp(2640, x + 15, f)} ${lerp(470, y - 56, f)})`);
+  const trolX = q < .6 ? GX + 140 : x + 75; TRL.setAttribute('x', trolX); TRL.setAttribute('y', 246);
+  const showC = q >= .6 && q <= .76; CB1.style.display = CB2.style.display = showC ? '' : 'none';
   if (showC){ CB1.setAttribute('x1', trolX + 15); CB1.setAttribute('y1', 280); CB1.setAttribute('x2', x + 40); CB1.setAttribute('y2', y); CB2.setAttribute('x1', trolX + 55); CB2.setAttribute('y1', 280); CB2.setAttribute('x2', x + 180); CB2.setAttribute('y2', y); }
+  SPARK.setAttribute('opacity', q > .66 && q < .7 ? 1 : 0); SPARK.setAttribute('transform', `translate(${x + 110} ${y + 50}) rotate(${(t/5) % 360})`);
+  const kOn = q > .8 && q < .9; rings.forEach((c, i) => { const k = ((t/1200) + i/3) % 1; c.setAttribute('r', 20 + k*160); c.setAttribute('opacity', kOn ? (1 - k) : 0); });
+  KB.setAttribute('opacity', q > .82 ? 1 : 0);
   // camera
-  const cam = clamp(x + 110 - 800, -900, 4300);
-  W.setAttribute('transform', `translate(${-cam} 0)`);
+  const camX = q > .78 ? lerp(x + 110 - 800, KX - 700, ease(seg(q, .78, .82))) : x + 110 - 800;
+  W.setAttribute('transform', `translate(${-clamp(camX, -900, 6000)} 0)`);
   dash.setAttribute('transform', `translate(${(RM ? 0 : -(t*.2) % 80)} 0)`);
-  // ocean crossfade + callouts
   const oc = $('ocean'); oc.style.opacity = o; oc.style.visibility = o > 0 ? 'visible' : 'hidden';
   if (o > 0) drawOcean(t, q);
-  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .88 + i*.025));
-  const step = q < .1 ? 0 : q < .28 ? 1 : q < .52 ? 2 : q < .8 ? 3 : 4; setLCap(step, o > .5);
-  const ST_ = ['DETECTED','ANALYZING','FIX REQUESTED','CODING','MERGED ✓'], SC_ = ['#dc2626','#0e7c74','#7c3aed','#f59e0b','#16a34a'];
+  ['co1','co2','co3','co4'].forEach((id, i) => $(id).classList.toggle('on', q > .91 + i*.02));
+  const step = q < .2 ? 0 : q < .3 ? 1 : q < .43 ? 2 : q < .6 ? 3 : q < .77 ? 4 : q < .87 ? 5 : 6; setLCap(step, o > .5);
+  const ST_ = ['ASKED IN SLACK','ACCEPTED · 202','ANALYZING','ISSUE #318','CODING','PR #242 OPEN','MERGED ✓'], SC_ = ['#4a154b','#0e7c74','#4338ca','#ea580c','#7c3aed','#f59e0b','#16a34a'];
   $('lsv').textContent = ST_[step]; $('lsv').style.color = o > .5 ? '#bbf7d0' : SC_[step]; $('lspeed').style.color = o > .5 ? '#dbeafe' : '';
-  $('lsl').textContent = 'FIX REQUEST FX-1042'; $('lsu').textContent = step < 4 ? 'live status via Kafka' : 'reviewed & merged by a human';
-  const narrow = innerWidth < 700; ['t1','t2','t3','t4'].forEach((id, i) => $(id).classList.toggle('on', q > .24 + i*.12 && o < .5 && (!narrow || q < .36 + i*.12 || i === 3)));
-  ['t1','t2','t3','t4'].forEach((id, i) => { $(id).style.display = narrow && !(q > .24 + i*.12 && (q < .36 + i*.12 || i === 3)) ? 'none' : ''; });
+  $('lsl').textContent = 'FIX REQUEST FX-1042'; $('lsu').textContent = step < 6 ? 'live status via Kafka' : 'reviewed & merged by a human';
+  const narrow = innerWidth < 700, TS = [.27, .37, .48, .64, .8];
+  TS.forEach((ts, i) => { const id = 't' + (i + 1), on = q > ts && o < .5, last = !TS.some((u, j) => j > i && q > u); $(id).classList.toggle('on', on && (!narrow || last)); $(id).style.display = narrow && !(on && last) ? 'none' : ''; });
 }
 (function loop2(t){ logiFrame(t); requestAnimationFrame(loop2); })(0);
+
+/* ---------- bot playground ---------- */
+const PM = $('pMsgs'), PT = $('pTyping'), PC = $('pComp');
+const AV = {me:['LN','#c8371e','Lakshmi'], sasha:['🛡️','#0e7c74','SASHA bot'], elf:['📊','#2563eb','ELF Copilot']};
+const wait = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 60) : ms));
+const now = () => new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+function post(who, html){ const [a, c, n] = AV[who]; const d = document.createElement('div'); d.className = 'm';
+  d.innerHTML = `<div class="av" style="background:${c}">${a}</div><div><span class="nm">${n}</span>${who !== 'me' ? '<span class="app">APP</span>' : ''}<span class="tm">${now()}</span><div>${html}</div></div>`;
+  PM.appendChild(d); PM.scrollTop = PM.scrollHeight; return d; }
+async function typeCmd(text){ PC.classList.remove('ph'); PC.textContent = ''; for (const ch of text){ PC.textContent += ch; await wait(28); } await wait(250); PC.textContent = 'Message #sasha-alerts'; PC.classList.add('ph'); post('me', text); }
+async function typing(who, ms){ PT.textContent = `${AV[who][2]} is typing…`; await wait(ms); PT.textContent = ''; }
+async function tickRows(rows, ms){ for (const r of rows){ await wait(ms); r.classList.add('done'); r.querySelector('i').textContent = r.dataset.ok || '✅'; PM.scrollTop = PM.scrollHeight; } }
+const SCRIPTS = {
+  async review(){
+    await typeCmd('/sasha review PR #241 in payments-api'); await typing('sasha', 900);
+    const m = post('sasha', `<div class="card"><h5>🛡️ SASHA review · payments-api #241</h5><div class="rows">
+      <div><i>⏳</i>Vulnerability scan</div><div><i>⏳</i>Health checks</div><div data-ok="⚠️"><i>⏳</i>Resiliency</div><div><i>⏳</i>Observability</div><div><i>⏳</i>Readiness</div></div></div>`);
+    await tickRows(m.querySelectorAll('.rows div'), 650);
+    await typing('sasha', 700);
+    post('sasha', `<div class="card" style="border-left-color:#dc2626"><h5>2 findings · 1 fix PR raised</h5>
+      <div><span class="sev" style="background:#dc2626">CRITICAL</span> CVEs in <code>spring-boot 2.7</code> and <code>jackson-databind</code></div>
+      <div style="margin-top:4px"><span class="sev" style="background:#ea580c">HIGH</span> HTTP call without a timeout in <code>CardClient.java</code></div>
+      <div style="margin-top:8px">🔧 <b>Fix PR #242</b> raised: safe upgrades + a 3-second timeout. Needs a human approval.</div>
+      <span class="bt">View PR</span><span class="bt p" data-act="approve">Approve & merge</span></div>`);
+  },
+  async elf(){
+    await typeCmd('@ELF Copilot build a dashboard for payments-api: errors, latency, top endpoints'); await typing('elf', 800);
+    const m = post('elf', `<div class="card" style="border-left-color:#2563eb"><h5>📊 On it! Building your dashboard…</h5><div class="bar"><i></i></div><div class="tm"><span class="sec2">0.0</span> s · understanding request → validating config → building panels</div></div>`);
+    const bar = m.querySelector('.bar i'), sec = m.querySelector('.sec2');
+    for (let k = 1; k <= 30; k++){ await wait(70); bar.style.width = (k/30*100) + '%'; sec.textContent = (k*.493).toFixed(1); }
+    const names = ['Requests / min','Status codes','Top errors','p95 latency','Slowest endpoints','Hosts','Log volume','Exceptions','Error rate'];
+    const panels = names.map(n => `<div class="pnl"><span>${n}</span>${Array.from({length:12}, (_, i) => `<b style="height:${15 + Math.round(Math.abs(Math.sin(n.length*3 + i))*38)}px;animation-delay:${i*40}ms;${n.includes('error') || n.includes('Exce') ? 'background:#f87171' : ''}"></b>`).join('')}</div>`).join('');
+    await typing('elf', 400);
+    post('elf', `<div class="card" style="border-left-color:#2563eb"><h5>✅ Done in 14.8 s · payments-api overview</h5><div class="dash">${panels}</div><span class="bt">Open dashboard ↗</span><div class="tm" style="margin-top:6px">Used to take about 4 hours by hand.</div></div>`);
+  },
+  async crash(){
+    await typeCmd('@SASHA fix the payments crash'); await typing('sasha', 700);
+    const m = post('sasha', `<div class="card"><h5>🔧 Fix request FX-1042 · live status</h5><div class="rows">
+      <div><i>⏳</i>SASHA API: 202 Accepted · request FX-1042</div><div><i>⏳</i>LangGraph: fixable · missing null check in CardClient</div>
+      <div><i>⏳</i>Issue orchestrator: GitHub issue #318 created</div><div><i>⏳</i>Devin: coding the fix on issue #318</div>
+      <div><i>⏳</i>Kafka: pr.created → PR #242 opened</div><div data-ok="👀"><i>⏳</i>Waiting for a human reviewer</div></div></div>`);
+    await tickRows(m.querySelectorAll('.rows div'), 900);
+    post('sasha', `<div class="card" style="border-left-color:#16a34a"><h5>✅ PR #242 is ready for review</h5>Copilot review: approved · tests ✓ · scans ✓<br><span class="bt">View PR #242</span><span class="bt p" data-act="approve">Approve & merge</span></div>`);
+  },
+  async safe(){
+    await typeCmd('How do you keep AI safe?'); await typing('sasha', 900);
+    post('sasha', `<div class="card" style="border-left-color:#7c3aed"><h5>🔐 Guardrails I build into every agent</h5><div class="rows">
+      <div class="done"><i>👤</i>A human reviews and merges every AI change. Agents never merge.</div>
+      <div class="done"><i>🤖</i>Creator ≠ reviewer: a second, independent AI reviews agent-written code.</div>
+      <div class="done"><i>🧱</i>An AI firewall checks prompts and answers; secrets live only in a vault.</div>
+      <div class="done"><i>📋</i>4 governance gates: model risk, AI review board, architecture, security.</div>
+      <div class="done"><i>🧾</i>Every step is logged with a request ID for a full audit trail.</div></div></div>`);
+  }
+};
+let busy = false;
+$('pCmds').querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
+  if (busy) return; busy = true; $('pCmds').querySelectorAll('button').forEach(x => x.disabled = true);
+  try { await SCRIPTS[b.dataset.s](); } finally { busy = false; $('pCmds').querySelectorAll('button').forEach(x => x.disabled = false); }
+}));
+PM.addEventListener('click', e => { if (e.target.dataset.act === 'approve'){ e.target.textContent = '✅ Merged by you'; e.target.removeAttribute('data-act'); post('sasha', 'Thanks! 🙌 That is exactly the point: <b>a human made the call</b>, not the AI.'); } });
+$('pClear').addEventListener('click', () => { if (!busy) PM.innerHTML = ''; welcome(); });
+function welcome(){ post('sasha', `👋 Hi! I'm <b>SASHA</b>, Lakshmi's SRE agent. Pick a command below to see what I do.`); }
+welcome();
 
 /* ---------- toolbox cord ---------- */
 makeCord($('toolCord'), () => { const t = $('tool'); const on = !t.classList.contains('lit'); t.classList.toggle('lit', on); $('tttl').textContent = on ? '✨ Lights on! Here is my toolbox' : "💡 It's dark in here… pull the cord"; if (on) { t.classList.remove('drop'); void t.offsetWidth; t.classList.add('drop'); } });
